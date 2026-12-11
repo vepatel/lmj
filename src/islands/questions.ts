@@ -51,9 +51,9 @@ function show(a: Answers) {
 
 const saved = store.get<Answers>(KEY);
 if (saved) {
-  for (const [n, v] of Object.entries(saved)) {
-    const el = form.querySelector<HTMLInputElement>(`input[name="${n}"][value="${v}"]`);
-    if (el) el.checked = true;
+  // Match saved answers against the radio buttons directly, so stored text never becomes a selector.
+  for (const el of form.querySelectorAll<HTMLInputElement>('input[type=radio]')) {
+    el.checked = saved[el.name] === el.value;
   }
   save.checked = true;
   clear.hidden = false;
