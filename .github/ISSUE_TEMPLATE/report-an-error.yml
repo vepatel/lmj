@@ -1,0 +1,28 @@
+name: Report an error
+description: Tell us about a wrong figure, date, link or statement on lostmyjob.uk.
+title: "Error on "
+labels: [error-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Anyone can read it. Describe the error on the page, not your own situation. Do not include your name, employer, dates or money details.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: For example https://lostmyjob.uk/money/redundancy-pay/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the sentence or figure and say what you think it should be.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source, if you know one
+      description: A link to legislation, GOV.UK, Acas or another official page.

@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Fact from '../../components/Fact.astro';
+import FactsData from '../../components/FactsData.astro';
+import { Refs } from '../../lib/refs.ts';
+import { SECTIONS } from '../../lib/sections.ts';
+
+const R = new Refs();
+const outgoings = [
+  ['rent', 'Rent or mortgage', true],
+  ['council-tax', 'Council Tax', true],
+  ['energy', 'Gas and electricity', true],
+  ['water', 'Water', true],
+  ['food', 'Food and household', true],
+  ['transport', 'Transport', false],
+  ['phone', 'Phone and internet', false],
+  ['childcare', 'Childcare', true],
+  ['insurance', 'Insurance', false],
+  ['debt', 'Minimum debt payments', true],
+  ['other', 'Anything else', false],
+] as const;
+const lump = [
+  ['rw-statutory', 'Statutory redundancy pay', 'After tax. The redundancy pay calculator can fill this in.'],
+  ['rw-extra', 'Extra redundancy pay from your contract', 'Only if your contract or employer gives more than the legal minimum.'],
+  ['rw-pilon', 'Pay instead of working your notice (pay in lieu of notice)', 'After tax, as on your final payslip.'],
+  ['rw-holiday', 'Pay for holiday you have not taken', 'After tax, as on your final payslip.'],
+  ['rw-final', 'Final wages', 'After tax, if not already in your bank account.'],
+] as const;
+---
+<Layout
+  title="How long will my money last?"
+  description="Work out how many months your money lasts after losing your job, with Universal Credit savings rules and New Style JSA."
+  appliesTo={['england', 'wales', 'scotland']}
+  lastChecked="2026-12-10"
+  reviewBy="2027-04-05"
+  kind="tool"
+  section={SECTIONS.money}
+  refs={R}
+>
+  <div class="answer">
+    <p class="label">Short answer</p>
+    <p>Enter what you have, what comes in and what goes out. The tool shows the month your money runs out and which benefit rules change that date.</p>
+  </div>
+  <p>Every field is optional except your last paid day and one outgoing. Nothing you type leaves this device.</p>
+
+  <form id="rw-form" novalidate tabindex="-1">
+    <fieldset>
+      <legend>Dates</legend>
+      <div class="field">
+        <label for="rw-last">Last day your employer pays you</label>
+        <span class="hint" id="rw-last-h">Your projection starts the day after.</span>
+        <input type="date" id="rw-last" aria-describedby="rw-last-h">
+      </div>
+      <div class="field">
+        <label for="rw-nation">Where you live</label>
+        <select id="rw-nation">
+          <option value="england">England</option>
+          <option value="wales">Wales</option>
+          <option value="scotland">Scotland</option>
+          <option value="northern-ireland">Northern Ireland</option>
+        </select>
+        <p id="rw-ni" class="hint" hidden>This tool uses the rules for England, Wales and Scotland. <a href="/northern-ireland/">Where to go in Northern Ireland</a>.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Lump sums</legend>
+      <p class="hint">Amounts after tax, as on your final payslip.</p>
+      {lump.map(([id, label, hint]) => (
+        <div class="field">
+          <label for={id}>{label}</label>
+          <span class="hint" id={id + '-h'}>{hint}</span>
+          <div class="money"><input type="text" inputmode="decimal" id={id} aria-describedby={id + '-h'}></div>
+        </div>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>Savings</legend>
+      <div class="field">
+        <label for="rw-savings">Cash and savings accounts</label>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-savings"></div>
+      </div>
+      <div class="field">
+        <label for="rw-savings-other">ISAs and other savings</label>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-savings-other"></div>
+      </div>
+      <div class="tick"><label><input type="checkbox" id="rw-couple"> I would claim benefits as a couple</label></div>
+      <div class="field">
+        <label for="rw-partner-savings">Your partner's savings</label>
+        <span class="hint" id="rw-ps-h">Used only for the Universal Credit savings test.</span>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-partner-savings" aria-describedby="rw-ps-h"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Money that keeps coming in each month</legend>
+      <div class="field">
+        <label for="rw-partner-pay">Partner's take-home pay</label>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-partner-pay"></div>
+      </div>
+      <div class="field">
+        <label for="rw-other-income">Other regular income</label>
+        <span class="hint" id="rw-oi-h">For example rent from a lodger or a pension you already draw.</span>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-other-income" aria-describedby="rw-oi-h"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Monthly outgoings</legend>
+      <p class="hint">Tick "essential" for costs you cannot cut. The tool also shows a scenario with essentials only.</p>
+      {outgoings.map(([id, label, essential]) => (
+        <div class="field row" data-out={id} data-label={label}>
+          <div>
+            <label for={'rw-o-' + id}>{label}</label>
+            <div class="money"><input type="text" inputmode="decimal" id={'rw-o-' + id}></div>
+          </div>
+          <div class="tick"><label><input type="checkbox" id={'rw-e-' + id} checked={essential}> Essential</label></div>
+        </div>
+      ))}
+    </fieldset>
+
+    <fieldset id="rw-benefits">
+      <legend>Benefits</legend>
+      <div class="field radios" role="radiogroup" aria-labelledby="rw-jsa-q">
+        <span class="q" id="rw-jsa-q">Will you get New Style Jobseeker's Allowance (JSA)?</span>
+        <span class="hint">New Style JSA lasts up to <Fact k="jsa.max_days" refs={R} />. Savings and a partner's income do not affect it in this tool.</span>
+        <label><input type="radio" name="jsa" value="yes"> Yes</label>
+        <label><input type="radio" name="jsa" value="no"> No</label>
+        <label><input type="radio" name="jsa" value="unsure" checked> Not sure</label>
+      </div>
+      <div class="field">
+        <label for="rw-age">Your age</label>
+        <span class="hint" id="rw-age-h">The JSA rate is <Fact k="jsa.weekly_rate_under_25" refs={R} /> a week under <Fact k="jsa.age_threshold" noref /> and <Fact k="jsa.weekly_rate_25_plus" refs={R} /> a week from <Fact k="jsa.age_threshold" noref />.</span>
+        <input type="number" id="rw-age" min="16" max="100" aria-describedby="rw-age-h" class="short">
+      </div>
+      <div class="field">
+        <label for="rw-uc">Universal Credit each month, from a benefits calculator</label>
+        <span class="hint" id="rw-uc-h">Use the amount for someone with savings under <Fact k="uc.savings_lower" refs={R} />. The tool applies the savings reduction of <Fact k="uc.tariff_amount" refs={R} /> a month for every <Fact k="uc.tariff_step" noref /> over that, and stops it above <Fact k="uc.savings_upper" refs={R} />.</span>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-uc" aria-describedby="rw-uc-h"></div>
+      </div>
+      <div class="field radios" role="radiogroup" aria-labelledby="rw-h-q">
+        <span class="q" id="rw-h-q">Your home</span>
+        <label><input type="radio" name="housing" value="rent"> I rent</label>
+        <label><input type="radio" name="housing" value="own"> I own it with a mortgage</label>
+        <label><input type="radio" name="housing" value="other" checked> Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>If you find a new job</legend>
+      <div class="field">
+        <label for="rw-job-start">Start date</label>
+        <input type="date" id="rw-job-start">
+      </div>
+      <div class="field">
+        <label for="rw-job-pay">Take-home pay each month</label>
+        <div class="money"><input type="text" inputmode="decimal" id="rw-job-pay"></div>
+      </div>
+    </fieldset>
+
+    <div class="tick"><label><input type="checkbox" id="rw-save"> Save my numbers on this device</label></div>
+    <p class="err" id="rw-err" role="alert"></p>
+    <div class="btns">
+      <button class="btn" type="submit">Work out my runway</button>
+      <button class="btn btn2" type="button" id="rw-clear" hidden>Clear my data</button>
+    </div>
+  </form>
+
+  <div id="rw-out" class="results" aria-live="polite" tabindex="-1">
+    <noscript><p>The calculator needs JavaScript. The worksheet below has the same steps on paper.</p></noscript>
+  </div>
+
+  <details>
+    <summary>Work it out on paper</summary>
+    <ol>
+      <li>Add up your lump sums after tax and your savings. This is your starting balance.</li>
+      <li>Add up what you spend each month.</li>
+      <li>Add up what still comes in each month.</li>
+      <li>Take step 3 away from step 2. This is how much your balance falls each month.</li>
+      <li>Divide step 1 by step 4. This is roughly how many months your money lasts.</li>
+    </ol>
+    <p>Universal Credit is not paid while your savings are over <Fact k="uc.savings_upper" refs={R} />.</p>
+  </details>
+
+  <FactsData prefixes={['uc', 'jsa', 'smi']} />
+  <script>
+    import '../../islands/runway.ts';
+  </script>
+</Layout>

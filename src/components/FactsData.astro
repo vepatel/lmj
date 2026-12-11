@@ -1,0 +1,16 @@
+---
+// Embeds the facts a calculator needs as JSON in the page, so there is no extra request.
+// Same data as /facts.json: verified facts only, unless this is a draft build.
+import { publishableFacts, getSource } from '../lib/data.ts';
+
+interface Props { prefixes: string[] }
+const { prefixes } = Astro.props;
+const facts = publishableFacts().filter((f) => prefixes.some((p) => f.key === p || f.key.startsWith(p + '.')));
+const sources: Record<string, { publisher: string; title: string; url: string; last_checked: string | null }> = {};
+for (const f of facts) {
+  const s = getSource(f.source);
+  sources[s.id] = { publisher: s.publisher, title: s.title.replace(/\*/g, ''), url: s.url, last_checked: s.last_checked };
+}
+const json = JSON.stringify({ facts, sources }).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="lmj-facts" is:inline set:html={json}></script>

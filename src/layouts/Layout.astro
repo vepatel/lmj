@@ -1,0 +1,137 @@
+---
+import '../styles/site.css';
+import References from '../components/References.astro';
+import { DRAFT, SITE, REPO, getFact, getSource } from '../lib/data.ts';
+import { longDate } from '../lib/facts-core.ts';
+import { Refs } from '../lib/refs.ts';
+
+type Nation = 'england' | 'wales' | 'scotland' | 'northern-ireland';
+interface Props {
+  title: string;
+  description: string;
+  appliesTo: Nation[];
+  lastChecked: string;
+  reviewBy: string;
+  kind?: 'home' | 'content' | 'tool' | 'info';
+  section?: { label: string; href: string };
+  status?: 'ready' | 'draft';
+  /** Ordered source ids from remark-refs (MDX pages) or a Refs collector (.astro pages). */
+  refs?: string[] | Refs;
+  backlinks?: Record<string, string[]>;
+  extraSources?: string[];
+  noindex?: boolean;
+  usesUnverified?: boolean;
+}
+
+const p = Astro.props;
+const kind = p.kind ?? 'content';
+
+// Render the body first so every citation number exists before the References list is built.
+const body = await Astro.slots.render('default');
+
+let refIds: string[] = [];
+let backlinks: Record<string, string[]> = {};
+if (p.refs instanceof Refs) { refIds = [...p.refs.order]; backlinks = p.refs.backlinks; }
+else if (Array.isArray(p.refs)) { refIds = [...p.refs]; backlinks = p.backlinks ?? {}; }
+for (const id of p.extraSources ?? []) if (!refIds.includes(id)) refIds.push(id);
+const unverifiedSources = refIds.filter((id) => getSource(id).status !== 'verified');
+
+const NAMES: Record<Nation, string> = { england: 'England', wales: 'Wales', scotland: 'Scotland', 'northern-ireland': 'Northern Ireland' };
+const names = p.appliesTo.map((n) => NAMES[n]);
+const appliesText = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0];
+
+const path = Astro.url.pathname;
+const canonical = SITE + path;
+const mdPath = path === '/' ? '/index.md' : path.replace(/\/$/, '') + '.md';
+const today = new Date().toISOString().slice(0, 10);
+const outOfDate = p.reviewBy < today;
+const pageTitle = kind === 'home' ? 'Lost My Job: help after redundancy in England, Wales and Scotland' : `${p.title} | Lost My Job`;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: p.title,
+  description: p.description,
+  url: canonical,
+  inLanguage: 'en-GB',
+  dateModified: p.lastChecked,
+  lastReviewed: p.lastChecked,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  spatialCoverage: names.map((name) => ({ '@type': 'Place', name })),
+  citation: refIds.map((id) => {
+    const s = getSource(id);
+    return { '@type': 'CreativeWork', name: s.title.replace(/\*/g, ''), url: s.url, publisher: { '@type': 'Organization', name: s.publisher } };
+  }),
+  isPartOf: { '@type': 'WebSite', name: 'Lost My Job', url: SITE + '/' },
+};
+
+const speculation = {
+  prerender: [{ source: 'document', where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.md' } }] }, eagerness: 'moderate' }],
+  prefetch: [{ source: 'document', where: { selector_matches: '.mainlinks a' }, eagerness: 'eager' }],
+};
+
+const sam = getFact('helpline.samaritans_number');
+const samHours = getFact('helpline.samaritans_hours');
+const samSrc = getSource(sam.source);
+const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifiedSources.length > 0);
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{pageTitle}</title>
+<meta name="description" content={p.description}>
+<link rel="icon" href="data:,">
+<link rel="canonical" href={canonical}>
+{!p.noindex && <link rel="alternate" type="text/markdown" href={mdPath}>}
+<link rel="alternate" type="application/atom+xml" title="Changes and corrections" href="/changelog.xml">
+{p.noindex && <meta name="robots" content="noindex">}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)}></script>
+<script type="speculationrules" is:inline set:html={JSON.stringify(speculation)}></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="wrap">
+  <div class="hdr">
+    <a class="wordmark" href="/" aria-label="lostmyjob.uk home">lostmyjob<span>.uk</span></a>
+    <a class="talk" href="/support/">Talk to someone</a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  {showDraft && (
+    <p class="banner"><strong>Draft.</strong> Parts of this page are not yet checked against their sources. Items marked "unverified" are left out of the published site.</p>
+  )}
+  {outOfDate && (
+    <p class="banner"><strong>This page may be out of date.</strong> It was last checked on {longDate(p.lastChecked)}.</p>
+  )}
+  {p.section && <p class="crumb noprint"><a href={p.section.href}>{p.section.label}</a></p>}
+  {kind !== 'home' && (
+    <>
+      <h1>{p.title}</h1>
+      <p class="meta">Applies to {appliesText}. Last checked {longDate(p.lastChecked)}.</p>
+      {!p.appliesTo.includes('northern-ireland') && (
+        <p class="meta">In Northern Ireland the law is different. <a href="/northern-ireland/">Where to go instead</a>.</p>
+      )}
+    </>
+  )}
+  <Fragment set:html={body} />
+  <References ids={refIds} backlinks={backlinks} />
+</main>
+<footer class="site wrap">
+  <p>General information for England, Wales and Scotland, not legal or financial advice. <a href="/support/">Free advice services</a>.</p>
+  <p>If you are struggling to cope, Samaritans answer on <a href={`tel:${String(sam.value).replace(/\s/g, '')}`}>{String(sam.value)}</a>, {String(samHours.value)} (<a href={samSrc.url}>source</a>, checked {longDate(sam.last_checked ?? '')}).</p>
+  <p><strong>Run independently. Not a government service.</strong></p>
+  <nav class="mainlinks" aria-label="Site">
+    <a href="/about/">About</a>
+    <a href="/sources/">Sources</a>
+    <a href="/changelog/">Changes</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/accessibility/">Accessibility</a>
+    <a href={`${REPO}/issues/new?template=report-an-error.yml&title=${encodeURIComponent('Error on ' + path)}`}>Report an error</a>
+  </nav>
+  <p>Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code MIT. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</footer>
+</body>
+</html>

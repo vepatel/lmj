@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Fact from '../components/Fact.astro';
+import FactsData from '../components/FactsData.astro';
+import { Refs } from '../lib/refs.ts';
+import { SECTIONS } from '../lib/sections.ts';
+
+const R = new Refs();
+---
+<Layout
+  title="What are my deadlines?"
+  description="Work out your tribunal time limit, notice and qualifying service from your own dates, with the rules in force on those dates."
+  appliesTo={['england', 'wales', 'scotland']}
+  lastChecked="2026-12-10"
+  reviewBy="2027-01-31"
+  kind="tool"
+  section={SECTIONS.start}
+  refs={R}
+>
+  <div class="answer">
+    <p class="label">Short answer</p>
+    <p>For most claims about losing your job, you must contact Acas within <Fact k="tribunal.time_limit_months" refs={R} /> of your last day, if that day was on or after <Fact k="tribunal.six_month_limit_from" refs={R} />.</p>
+    <p>Before that date the limit was <Fact k="tribunal.time_limit_months" date="2026-09-30" refs={R} />. Enter your dates to see your own deadline.</p>
+  </div>
+
+  <form id="kd-form" novalidate>
+    <div class="field">
+      <label for="kd-last">Your last day of employment</label>
+      <input type="date" id="kd-last">
+    </div>
+    <div class="field">
+      <label for="kd-notice">Date you were given notice</label>
+      <input type="date" id="kd-notice">
+    </div>
+    <div class="field">
+      <label for="kd-start">Date you started this job</label>
+      <input type="date" id="kd-start">
+    </div>
+    <div class="field">
+      <label for="kd-dob">Date of birth</label>
+      <span class="hint" id="kd-dob-h">Optional. Used for redundancy pay on the redundancy pay page.</span>
+      <input type="date" id="kd-dob" aria-describedby="kd-dob-h">
+    </div>
+    <div class="tick"><label><input type="checkbox" id="kd-save"> Save my dates on this device</label></div>
+    <p class="err" id="kd-err" role="alert"></p>
+    <div class="btns">
+      <button class="btn" type="submit">Show my dates</button>
+      <button class="btn btn2" type="button" id="kd-clear" hidden>Clear my dates</button>
+    </div>
+  </form>
+  <div id="kd-out" class="results" aria-live="polite">
+    <noscript><p>This tool needs JavaScript. The rules are listed below.</p></noscript>
+  </div>
+
+  <h2>The rules the tool uses</h2>
+  <ul>
+    <li>Unfair dismissal: most claims need <Fact k="unfair_dismissal.qualifying_months" date="2026-12-31" refs={R} /> of service if your job ends before <Fact k="unfair_dismissal.six_months_from" noref />, and <Fact k="unfair_dismissal.qualifying_months" refs={R} /> if it ends on or after that date.</li>
+    <li>Statutory redundancy pay needs <Fact k="redundancy.qualifying_service_years" refs={R} /> of service.</li>
+    <li>Statutory notice from your employer is <Fact k="notice.weeks_under_2_years" refs={R} /> once you have worked <Fact k="notice.min_service_months" noref />. From <Fact k="notice.per_year_from_years" noref /> of service it is <Fact k="notice.weeks_per_year" noref /> for each full year, up to <Fact k="notice.max_weeks" noref />.</li>
+    <li>Paid time off to look for work needs <Fact k="jobsearch.qualifying_years" refs={R} /> of service by the end of your notice.</li>
+  </ul>
+  <p>Where sources count a limit in different ways, the tool shows the earlier date. Acas can confirm your date on <Fact k="helpline.acas_number" refs={R} />.</p>
+
+  <FactsData prefixes={['tribunal', 'unfair_dismissal', 'redundancy', 'notice', 'jobsearch']} />
+  <script>
+    import '../islands/key-dates.ts';
+  </script>
+</Layout>

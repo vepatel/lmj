@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'inline-speculation-rules' __SCRIPT_HASHES__; style-src 'self' __STYLE_HASHES__; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.md
+  Content-Type: text/markdown; charset=utf-8

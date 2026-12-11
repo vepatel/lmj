@@ -1,0 +1,19 @@
+---
+// A reference marker for a statement that is not a single figure. s is one or more source ids, comma separated.
+import { getSource, DRAFT } from '../lib/data.ts';
+import { markerHtml } from '../lib/cite-html.ts';
+import type { Refs } from '../lib/refs.ts';
+
+interface Props { s: string; n?: string; mid?: string; refs?: Refs }
+const { s, refs } = Astro.props;
+let { n, mid } = Astro.props;
+const ids = s.split(',').map((x) => x.trim()).filter(Boolean);
+for (const id of ids) {
+  const src = getSource(id);
+  if (src.status !== 'verified' && !DRAFT) throw new Error(`Source "${id}" is not verified yet.`);
+}
+if (!n && refs) ({ n, mid } = refs.mark(ids));
+const unverified = ids.some((id) => getSource(id).status !== 'verified');
+const html = n ? (unverified ? `<span class="unv" title="Source not yet checked">${markerHtml(n, mid)}</span>` : markerHtml(n, mid)) : '';
+---
+<Fragment set:html={html} />

@@ -1,0 +1,23 @@
+---
+import { getSource } from '../lib/data.ts';
+import { referenceHtml } from '../lib/cite-html.ts';
+
+interface Props { ids: string[]; backlinks: Record<string, string[]> }
+const { ids, backlinks } = Astro.props;
+const items = ids.map((id, i) => ({ n: i + 1, src: getSource(id), back: backlinks[String(i + 1)] ?? [] }));
+---
+{items.length > 0 && (
+  <section class="refs" aria-labelledby="refs-h">
+    <h2 id="refs-h">References</h2>
+    <ol>
+      {items.map(({ n, src, back }) => (
+        <li id={`ref-${n}`}>
+          <Fragment set:html={referenceHtml(src)} />
+          {back.map((mid, j) => (
+            <> <a class="back" href={`#${mid}`}><span aria-hidden="true">&#8617;</span><span class="vh">Back to where reference {n} is cited{back.length > 1 ? ', place ' : ''}</span>{back.length > 1 ? String.fromCharCode(97 + j) : ''}</a></>
+          ))}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

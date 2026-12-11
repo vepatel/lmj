@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { DRAFT, getFact } from '../lib/data.ts';
+import { formatFact } from '../lib/facts-core.ts';
+import { SECTIONS } from '../lib/sections.ts';
+
+const pages = (await getCollection('pages')).filter((p) => DRAFT || p.data.status === 'ready');
+const bySection = (s: string) => pages.filter((p) => p.data.section === s).sort((a, b) => a.data.order - b.data.order);
+const groups = (['money', 'rights', 'people', 'help', 'about'] as const).map((k) => ({ key: k, label: SECTIONS[k].label, pages: bySection(k) }));
+const has48 = pages.some((p) => p.id === 'first-48-hours');
+const publishedPaths = JSON.stringify(['/key-dates/', '/money/runway/', '/support/', ...pages.map((p) => `/${p.id}/`)]);
+const questions = [
+  ['nation', 'Where do you work?', [['england', 'England'], ['wales', 'Wales'], ['scotland', 'Scotland'], ['northern-ireland', 'Northern Ireland']]],
+  ['stage', 'Where are you in the process?', [['at-risk', 'At risk or in consultation'], ['notice', 'Given notice'], ['left', 'Already left'], ['bust', 'My employer went bust']]],
+  ['contract', 'How are you employed?', [['employee', 'Employee'], ['worker', 'Worker, zero-hours or agency'], ['contractor', 'Contractor through my own company'], ['umbrella', 'Through an umbrella company'], ['unsure', 'Not sure']]],
+  ['employer', 'Who employs you?', [['private', 'A private company'], ['public', 'The public sector'], ['charity', 'A charity']]],
+  ['parent', `Are you pregnant, on family leave, or back from it in the last ${formatFact(getFact('parents.protected_period_months'))}?`, [['yes', 'Yes'], ['no', 'No']]],
+  ['union', 'Is there a union where you work?', [['member', 'Yes, and I am a member'], ['recognised', 'Yes, but I am not a member'], ['none', 'No, or I do not know']]],
+  ['visa', 'Are you on a sponsored work visa?', [['yes', 'Yes'], ['no', 'No']]],
+] as const;
+
+const checklist = [
+  ['sign', 'Do not sign anything today, including a settlement agreement.', '/rights/settlement-agreements/'],
+  ['writing', 'Ask for the reason and your dates in writing.', '/first-48-hours/'],
+  ['papers', 'Keep a copy of your contract, payslips and any letters.', '/first-48-hours/'],
+  ['union', 'Check if there is a union where you work.', '/unions/'],
+  ['dates', 'Work out your deadlines.', '/key-dates/'],
+] as const;
+---
+<Layout
+  title="Lost your job, or about to?"
+  description="A free guide for people in England, Wales and Scotland who have lost their job or are about to. Every figure has a source."
+  appliesTo={['england', 'wales', 'scotland']}
+  lastChecked="2026-12-10"
+  reviewBy="2027-04-05"
+  kind="home"
+>
+  <h1>Lost your job, or about to?</h1>
+  <p>Your rights, your money and your deadlines after redundancy or dismissal, with a source for every figure.</p>
+  <p class="meta">For England, Wales and Scotland. In Northern Ireland the law is different. <a href="/northern-ireland/">Where to go instead</a>.</p>
+
+  <details class="box">
+    <summary>Answer a few questions to see what applies to you (optional)</summary>
+    <form id="oq-form" novalidate data-pages={publishedPaths}>
+      {questions.map(([name, q, opts]) => (
+        <fieldset class="radios">
+          <legend class="q">{q}</legend>
+          {opts.map(([value, label]) => <label><input type="radio" name={name} value={value}> {label}</label>)}
+        </fieldset>
+      ))}
+      <div class="tick"><label><input type="checkbox" id="oq-save"> Save my answers on this device</label></div>
+      <div class="btns">
+        <button class="btn" type="submit">Show what applies to me</button>
+        <button class="btn btn2" type="button" id="oq-clear" hidden>Clear my answers</button>
+      </div>
+    </form>
+  </details>
+  <div id="oq-out" aria-live="polite"></div>
+
+  <section id="start" aria-labelledby="first-h">
+    <h2 id="first-h">Do these first</h2>
+    <p class="count" id="ck-count" aria-live="polite">0 of {checklist.length} done</p>
+    <ul class="check" data-checklist="first" data-count="ck-count" data-clear="ck-clear">
+      {checklist.map(([id, text, href]) => (
+        <li><label><input type="checkbox" value={id}> <span>{text} <a href={href}>Why</a></span></label></li>
+      ))}
+    </ul>
+    <p class="hint">Ticks are saved on this device only.</p>
+    <div class="btns">
+      {has48 && <a class="btn" href="/first-48-hours/">Read the first 48 hours</a>}
+      <button class="btn btn2" type="button" id="ck-clear" hidden>Clear ticks</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="numbers-h">
+    <h2 id="numbers-h">Work out your numbers</h2>
+    <div class="blocks mainlinks">
+      <a class="block" href="/key-dates/"><strong>Key dates</strong>Your tribunal time limit, notice and qualifying service from your own dates.</a>
+      <a class="block" href="/money/runway/"><strong>How long will my money last?</strong>Months of money left, with Universal Credit and JSA rules.</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="else-h">
+    <h2 id="else-h">Everything else</h2>
+    {groups.filter((g) => g.pages.length).map((g) => (
+      <>
+        <h3 id={g.key}>{g.label}</h3>
+        <ul class="inline-links">
+          {g.key === 'money' && <li><a href="/money/runway/">Runway calculator</a></li>}
+          {g.pages.map((p) => <li><a href={`/${p.id}/`}>{p.data.nav}</a></li>)}
+        </ul>
+      </>
+    ))}
+  </section>
+
+  <script>
+    import '../islands/checklist.ts';
+    import '../islands/questions.ts';
+  </script>
+</Layout>

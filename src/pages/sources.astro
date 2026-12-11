@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { sources, DRAFT } from '../lib/data.ts';
+import { referenceHtml } from '../lib/cite-html.ts';
+import { SECTIONS } from '../lib/sections.ts';
+
+const shown = sources.filter((s) => DRAFT || s.status === 'verified');
+const tiers = [
+  [1, 'Official sources', 'Legislation, GOV.UK, Acas and other public bodies. These decide what the site says.'],
+  [2, 'Charities, unions and advice services', 'Linked and summarised in our own words.'],
+  [3, 'Law firms and press', 'Used only to cross-check.'],
+] as const;
+---
+<Layout
+  title="Sources"
+  description="Every source cited on lostmyjob.uk, grouped by type, with the date each one was last checked."
+  appliesTo={['england', 'wales', 'scotland']}
+  lastChecked="2026-12-10"
+  reviewBy="2027-04-05"
+  kind="info"
+  section={SECTIONS.about}
+>
+  <p>Every page ends with a numbered list of its sources. This page lists all of them. Where sources disagree, the legislation decides, and the disagreement is logged on the <a href="/changelog/">changes page</a>.</p>
+  {tiers.map(([tier, heading, text]) => {
+    const list = shown.filter((s) => s.tier === tier);
+    return list.length > 0 && (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+        <ul>
+          {list.map((s) => <li id={s.id}><Fragment set:html={referenceHtml(s)} /></li>)}
+        </ul>
+      </section>
+    );
+  })}
+  <p>The figures themselves are in <a href="/facts.json">facts.json</a>, licensed CC BY 4.0.</p>
+</Layout>

@@ -1,0 +1,14 @@
+// Static assets only. No "main" script, so no Worker code runs and requests are not billed.
+// Confirm key names against the current Wrangler docs before the first deploy.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lostmyjob-uk",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": false,
+  "preview_urls": true
+}

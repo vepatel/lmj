@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Fact from '../components/Fact.astro';
+import Cite from '../components/Cite.astro';
+import Answer from '../components/Answer.astro';
+import Steps from '../components/Steps.astro';
+import Deadline from '../components/Deadline.astro';
+import NotYou from '../components/NotYou.astro';
+import RedundancyCalc from '../components/RedundancyCalc.astro';
+import { DRAFT, getFact } from '../lib/data.ts';
+import { SECTIONS } from '../lib/sections.ts';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  // Draft pages are only built in draft mode (npm run dev, npm run local).
+  return pages
+    .filter((p) => DRAFT || p.data.status === 'ready')
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, remarkPluginFrontmatter: fm } = await render(entry);
+const d = entry.data;
+const usesUnverified = (fm.factsUsed ?? []).some((u: { key: string; date?: string }) => getFact(u.key, u.date).status !== 'verified');
+---
+<Layout
+  title={d.title}
+  description={d.description}
+  appliesTo={d.applies_to}
+  lastChecked={d.last_checked}
+  reviewBy={d.review_by}
+  kind={d.kind === 'info' ? 'info' : 'content'}
+  section={SECTIONS[d.section]}
+  status={d.status}
+  refs={fm.refs ?? []}
+  backlinks={fm.backlinks ?? {}}
+  extraSources={d.sources}
+  usesUnverified={usesUnverified}
+>
+  <Content components={{ Fact, Cite, Answer, Steps, Deadline, NotYou, RedundancyCalc }} />
+</Layout>

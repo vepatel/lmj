@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+# Owner's planning notes and agent instructions stay local for now.
+docs/
+CLAUDE.md
+.claude/
+data/source-hashes.json
+test-results/
+playwright-report/
+.lighthouseci/
+# Screenshot baselines are made on Linux in CI. Local Windows baselines stay local.
+tests/e2e/**/*-win32.png

@@ -1,0 +1,73 @@
+---
+// Design direction A2: tokens and components. Not in the sitemap and not indexed.
+import Layout from '../layouts/Layout.astro';
+import Answer from '../components/Answer.astro';
+import Steps from '../components/Steps.astro';
+import Deadline from '../components/Deadline.astro';
+import NotYou from '../components/NotYou.astro';
+
+const tokens = ['bg', 'text', 'muted', 'rule', 'border', 'tint', 'accent', 'accent-hover', 'on-accent'];
+---
+<Layout
+  title="Style guide"
+  description="Design tokens and components for lostmyjob.uk, direction A2 in grey and blue. For people working on the site."
+  appliesTo={['england', 'wales', 'scotland']}
+  lastChecked="2026-12-10"
+  reviewBy="2027-12-31"
+  kind="info"
+  noindex
+>
+  <p>Direction A2. Switch your device between light and dark mode to see both sets of values.</p>
+
+  <h2>Colour tokens</h2>
+  <ul class="swatches">
+    {tokens.map((t) => <li><span class={`sw sw-${t}`}></span><code>--{t}</code></li>)}
+  </ul>
+
+  <h2>Type</h2>
+  <p class="headline">42 px headline</p>
+  <p class="h1-sample">32 px page title</p>
+  <h2>21 px section heading</h2>
+  <h3>18 px sub-heading</h3>
+  <p>17 px body text with a line height of 1.5. <a href="#top">A link</a>.</p>
+  <p class="meta">14 px meta line</p>
+  <p class="label">Short answer label</p>
+
+  <h2>Components</h2>
+  <Answer><p>Answer-first lead in 20 px semibold.</p><p>One plain paragraph of detail.</p></Answer>
+  <Deadline>the date and one action.</Deadline>
+  <Steps><ol><li><p>A numbered step.</p></li><li><p>Another numbered step.</p></li></ol></Steps>
+  <div class="btns">
+    <button class="btn" type="button">Main button</button>
+    <button class="btn btn2" type="button">Secondary button</button>
+  </div>
+  <NotYou><p>Who the page does not cover and where to go.</p></NotYou>
+  <div class="box"><p>Bordered box, used for benefits and calculator results.</p></div>
+  <p class="banner"><strong>Banner.</strong> Out-of-date and draft notices.</p>
+  <ul class="check">
+    <li><label><input type="checkbox"> <span>Checklist item</span></label></li>
+    <li><label><input type="checkbox" checked> <span>Ticked item</span></label></li>
+  </ul>
+  <div class="field">
+    <label for="sg-money">Money field</label>
+    <span class="hint" id="sg-money-h">One line of help under the label.</span>
+    <div class="money"><input type="text" id="sg-money" aria-describedby="sg-money-h"></div>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Month</th><th scope="col">End</th></tr></thead>
+    <tbody><tr><td>January 2027</td><td class="num">£4,000<div class="bar bar-sample"></div></td></tr></tbody>
+  </table>
+  <details><summary>Expanding section</summary><p>Uses the HTML details element, with no script.</p></details>
+  <div class="refs"><h2>References</h2><ol><li>Publisher. "Title." site. URL. Checked 10 December 2026.</li></ol></div>
+</Layout>
+
+<style>
+  .swatches{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:12px}
+  .swatches li{display:flex;align-items:center;gap:8px;font-size:14px}
+  .sw{width:32px;height:32px;border-radius:4px;border:1px solid var(--border);flex:none}
+  .sw-bg{background:var(--bg)}.sw-text{background:var(--text)}.sw-muted{background:var(--muted)}.sw-rule{background:var(--rule)}
+  .sw-border{background:var(--border)}.sw-tint{background:var(--tint)}.sw-accent{background:var(--accent)}
+  .sw-accent-hover{background:var(--accent-hover)}.sw-on-accent{background:var(--on-accent)}
+  .h1-sample{font-size:32px;font-weight:800;letter-spacing:-.01em;margin:0}
+  .bar-sample{width:60%}
+</style>

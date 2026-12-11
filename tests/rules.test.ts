@@ -1,0 +1,193 @@
+import { describe, expect, it } from 'vitest';
+import { facts } from '../src/lib/data.ts';
+import { makeLookup } from '../src/lib/facts-core.ts';
+import { ucSavings } from '../src/lib/rules/uc-savings.ts';
+import { redundancyPay } from '../src/lib/rules/redundancy-pay.ts';
+import { statutoryNoticeWeeks } from '../src/lib/rules/notice.ts';
+import { keyDates } from '../src/lib/rules/key-dates.ts';
+import { runway, type RunwayInput } from '../src/lib/rules/runway.ts';
+import { addMonths, fullYears } from '../src/lib/rules/dates.ts';
+
+const L = makeLookup(facts);
+
+describe('Universal Credit savings', () => {
+  // Worked examples published by Shelter and Turn2us (see docs/plan.md).
+  it('£7,000 of savings cuts UC by £17.40 a month', () => {
+    expect(ucSavings(700000, L)).toEqual({ band: 'reduced', reductionPence: 1740, steps: 4 });
+  });
+  it('£6,500 of savings cuts UC by £8.70 a month', () => {
+    expect(ucSavings(650000, L).reductionPence).toBe(870);
+  });
+  it('part of a £250 step counts as a whole step', () => {
+    expect(ucSavings(600001, L).reductionPence).toBe(435);
+  });
+  it('savings at or below the lower limit are ignored', () => {
+    expect(ucSavings(600000, L).band).toBe('ignored');
+  });
+  it('savings over the upper limit mean no UC', () => {
+    expect(ucSavings(1600001, L).band).toBe('over_limit');
+    expect(ucSavings(1600000, L).band).toBe('reduced');
+  });
+});
+
+describe('Statutory redundancy pay', () => {
+  it('needs 2 full years of service', () => {
+    const r = redundancyPay({ dateOfBirth: '1990-01-01', startDate: '2025-01-01', leaveDate: '2026-12-31', weeklyPayPence: 50000 }, L);
+    expect(r.eligible).toBe(false);
+  });
+
+  it('pays the age bands and caps weekly pay', () => {
+    // Born 1 June 1980, started 1 June 2016, leaving 31 December 2026: 10 full years.
+    const r = redundancyPay({ dateOfBirth: '1980-06-01', startDate: '2016-06-01', leaveDate: '2026-12-31', weeklyPayPence: 100000 }, L);
+    if (!r.eligible) throw new Error('should be eligible');
+    expect(r.countedYears).toBe(10);
+    expect(r.cappedWeeklyPence).toBe(75100);
+    // Years starting at age 41 or over: from 31 Dec 2021 onwards (age 41 on 1 June 2021).
+    const high = r.lines.filter((l) => l.multiplier === 1.5).length;
+    expect(high).toBe(5);
+    expect(r.weeks).toBe(5 * 1.5 + 5 * 1);
+    expect(r.totalPence).toBe(Math.round(12.5 * 75100));
+  });
+
+  it('counts at most 20 years and never exceeds the published maximum', () => {
+    const r = redundancyPay({ dateOfBirth: '1960-01-01', startDate: '1990-01-01', leaveDate: '2026-12-31', weeklyPayPence: 200000 }, L);
+    if (!r.eligible) throw new Error('should be eligible');
+    expect(r.countedYears).toBe(20);
+    expect(r.totalPence).toBe(Math.round(L('redundancy.max_total') * 100));
+  });
+
+  it('pays half a week for years under 22', () => {
+    const r = redundancyPay({ dateOfBirth: '2003-01-01', startDate: '2023-01-01', leaveDate: '2026-12-31', weeklyPayPence: 40000 }, L);
+    if (!r.eligible) throw new Error('should be eligible');
+    expect(r.lines.map((l) => l.multiplier)).toEqual([1, 0.5, 0.5]);
+  });
+});
+
+describe('Statutory notice', () => {
+  it('1 week from 1 month to 2 years', () => {
+    expect(statutoryNoticeWeeks('2025-06-01', '2026-12-01', L)).toBe(1);
+  });
+  it('1 week per full year from 2 years', () => {
+    expect(statutoryNoticeWeeks('2019-11-01', '2026-12-01', L)).toBe(7);
+  });
+  it('12 weeks at most', () => {
+    expect(statutoryNoticeWeeks('2000-01-01', '2026-12-01', L)).toBe(12);
+  });
+  it('none under 1 month', () => {
+    expect(statutoryNoticeWeeks('2026-11-15', '2026-12-01', L)).toBe(0);
+  });
+});
+
+describe('Key dates', () => {
+  it('uses 6 months less 1 day for a last day on or after 1 October 2026', () => {
+    const items = keyDates({ lastDay: '2026-12-15', today: '2026-12-10' }, L);
+    expect(items.find((i) => i.id === 'tribunal')?.date).toBe('2027-06-14');
+  });
+  it('takes the earlier date when the month has no matching day', () => {
+    // 31 December plus 6 months has no 31 June, so it clamps to 30 June, less 1 day.
+    const items = keyDates({ lastDay: '2026-12-31', today: '2026-12-10' }, L);
+    expect(items.find((i) => i.id === 'tribunal')?.date).toBe('2027-06-29');
+  });
+  it('uses 3 months less 1 day before 1 October 2026', () => {
+    const items = keyDates({ lastDay: '2026-09-15', today: '2026-09-01' }, L);
+    expect(items.find((i) => i.id === 'tribunal')?.date).toBe('2026-12-14');
+  });
+  it('picks the unfair dismissal qualifying period by leaving date', () => {
+    const before = keyDates({ startDate: '2026-01-01', lastDay: '2026-12-31', today: '2026-12-10' }, L);
+    const after = keyDates({ startDate: '2026-01-01', lastDay: '2027-01-31', today: '2026-12-10' }, L);
+    expect(before.find((i) => i.id === 'unfair-dismissal')?.title).toMatch(/do not have/);
+    expect(after.find((i) => i.id === 'unfair-dismissal')?.title).toMatch(/You have/);
+  });
+});
+
+describe('Date helpers', () => {
+  it('clamps to the end of a short month', () => {
+    expect(addMonths('2027-01-31', 1)).toBe('2027-02-28');
+  });
+  it('counts full years', () => {
+    expect(fullYears('2000-03-01', '2026-02-28')).toBe(25);
+  });
+});
+
+const base: RunwayInput = {
+  lastDay: '2026-12-31',
+  lumpSumsPence: 0,
+  savingsPence: 0,
+  partnerSavingsPence: 0,
+  couple: false,
+  monthlyIncomePence: 0,
+  outgoings: [],
+  jsa: 'no',
+  ucMonthlyPence: 0,
+  housing: 'rent',
+};
+
+const personas: Record<string, RunwayInput> = {
+  'single renter with redundancy pay': {
+    ...base,
+    lumpSumsPence: 900000,
+    savingsPence: 300000,
+    jsa: 'yes',
+    age: 34,
+    outgoings: [
+      { id: 'rent', label: 'Rent', pence: 95000, essential: true },
+      { id: 'food', label: 'Food', pence: 30000, essential: true },
+      { id: 'phone', label: 'Phone', pence: 4000, essential: false },
+    ],
+  },
+  'homeowner couple': {
+    ...base,
+    couple: true,
+    housing: 'own',
+    lumpSumsPence: 1500000,
+    savingsPence: 500000,
+    partnerSavingsPence: 200000,
+    monthlyIncomePence: 180000,
+    ucMonthlyPence: 40000,
+    jsa: 'yes',
+    age: 48,
+    outgoings: [
+      { id: 'mortgage', label: 'Mortgage', pence: 120000, essential: true },
+      { id: 'food', label: 'Food', pence: 60000, essential: true },
+      { id: 'other', label: 'Other', pence: 50000, essential: false },
+    ],
+  },
+  'zero-hours worker with no redundancy pay': {
+    ...base,
+    savingsPence: 80000,
+    ucMonthlyPence: 60000,
+    jsa: 'unsure',
+    outgoings: [{ id: 'rent', label: 'Rent', pence: 70000, essential: true }],
+  },
+  'parent on maternity leave': {
+    ...base,
+    savingsPence: 400000,
+    monthlyIncomePence: 70000,
+    outgoings: [
+      { id: 'rent', label: 'Rent', pence: 85000, essential: true },
+      { id: 'childcare', label: 'Childcare', pence: 40000, essential: false },
+    ],
+  },
+  'contractor through own company': {
+    ...base,
+    savingsPence: 2500000,
+    outgoings: [{ id: 'all', label: 'Everything', pence: 250000, essential: true }],
+    job: { startDate: '2027-05-01', monthlyPence: 350000 },
+  },
+};
+
+describe('Runway personas', () => {
+  for (const [name, input] of Object.entries(personas)) {
+    it(name, () => {
+      const r = runway(input, L, input.job ? 'with_job' : 'as_entered');
+      expect({ runsOut: r.runsOut, ucNote: r.ucNote, events: r.events.map((e) => `${e.date} ${e.id}`), first: r.months[0] }).toMatchSnapshot();
+    });
+  }
+
+  it('essentials only lasts at least as long', () => {
+    const p = personas['single renter with redundancy pay'];
+    const a = runway(p, L, 'as_entered');
+    const b = runway(p, L, 'essentials');
+    expect((b.runsOut ?? '9999') >= (a.runsOut ?? '9999')).toBe(true);
+  });
+});

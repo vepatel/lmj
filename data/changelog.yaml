@@ -1,0 +1,30 @@
+# Factual changes and corrections, newest first.
+- date: 2026-12-10
+  title: "Weekly pay cap before 6 April 2026"
+  body: "The cap of £719 a week for redundancies from 6 April 2025 to 5 April 2026 is now taken from the Employment Rights (Increase of Limits) Order 2026, which lists it as the old limit. The current cap of £751 is taken from the same order."
+  sources: [src.limits-order-2026]
+
+- date: 2026-12-10
+  title: "Helplines checked"
+  body: "Numbers and opening times for Acas, Citizens Advice in England, Wales and Scotland, Samaritans, Shout, Breathing Space, CALL and the Labour Relations Agency were checked on each service's own site. Pregnant Then Screwed's pages show no advice line number, so none is listed."
+  sources: [src.acas-helpline, src.citizens-advice-england, src.citizens-advice-wales, src.citizens-advice-scotland]
+
+- date: 2026-12-10
+  title: "Settlement agreement time to consider"
+  body: "Acas recommends that employers allow at least 10 days to consider a settlement agreement. Acas does not say whether these are calendar or working days."
+  sources: [src.acas-settlement]
+
+- date: 2026-12-10
+  title: "Employer duty to tell workers they can join a union"
+  body: "A law firm said no start date was set. Acas, in its page updated on 4 December 2026, gives 1 January 2027. The site uses the Acas date until the commencement regulations are checked."
+  sources: [src.acas-era-2025]
+
+- date: 2026-12-10
+  title: "Tribunal time limit for most claims"
+  body: "A business.gov.uk page said claims must usually be made within 3 months less 1 day. Acas, updated on 4 December 2026, says the limit rose to 6 months on 1 October 2026. The site uses the Acas date until the commencement regulations are checked."
+  sources: [src.acas-era-2025]
+
+- date: 2026-12-10
+  title: "First facts checked"
+  body: "Redundancy pay, notice, Universal Credit savings, New Style JSA, Support for Mortgage Interest, Breathing Space, parents' protection and Employment Rights Act 2025 dates checked against GOV.UK and Acas."
+  sources: [src.govuk-redundancy-pay, src.govuk-uc-savings, src.acas-era-2025]

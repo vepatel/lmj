@@ -1,0 +1,97 @@
+# Helplines and services shown on the site. The monthly job opens an issue listing each one to check by hand.
+# Numbers and hours live in facts.yaml, so a change is one edit there.
+- id: acas
+  name: Acas helpline
+  url: https://www.acas.org.uk/contact/get-advice
+  number: helpline.acas_number
+  hours: helpline.acas_hours
+  nations: [england, wales, scotland]
+  pages: [/support/, /first-48-hours/]
+
+- id: citizens-advice-england
+  name: Citizens Advice Adviceline (England)
+  url: https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/contact-us/
+  number: helpline.citizens_advice_england_number
+  hours: helpline.citizens_advice_england_hours
+  nations: [england]
+  pages: [/support/]
+
+- id: citizens-advice-wales
+  name: Citizens Advice Advicelink (Wales)
+  url: https://www.citizensadvice.org.uk/wales/about-us/contact-us/
+  number: helpline.citizens_advice_wales_number
+  hours: helpline.citizens_advice_wales_hours
+  nations: [wales]
+  pages: [/support/]
+
+- id: citizens-advice-scotland
+  name: Citizens Advice Scotland
+  url: https://www.citizensadvice.org.uk/scotland/about-us/contact-us/
+  number: helpline.citizens_advice_scotland_number
+  hours: null
+  nations: [scotland]
+  pages: [/support/]
+
+- id: samaritans
+  name: Samaritans
+  url: https://www.samaritans.org/how-we-can-help/contact-samaritan/
+  number: helpline.samaritans_number
+  hours: helpline.samaritans_hours
+  nations: [england, wales, scotland]
+  pages: [every page footer, /support/]
+
+- id: shout
+  name: Shout
+  url: https://giveusashout.org/
+  number: helpline.shout_number
+  hours: helpline.shout_hours
+  nations: [england, wales, scotland]
+  pages: [/support/]
+
+- id: nhs-111
+  name: NHS 111 mental health option (England)
+  url: https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/
+  number: helpline.nhs_111
+  hours: null
+  nations: [england]
+  pages: [/support/]
+
+- id: call
+  name: CALL mental health helpline (Wales)
+  url: https://callhelpline.org.uk/
+  number: helpline.call_number
+  hours: helpline.call_hours
+  nations: [wales]
+  pages: [/support/]
+
+- id: breathing-space
+  name: Breathing Space (Scotland)
+  url: https://breathingspace.scot/
+  number: helpline.breathing_space_number
+  hours: helpline.breathing_space_hours
+  nations: [scotland]
+  pages: [/support/]
+
+- id: report-fraud
+  name: Report Fraud (England and Wales)
+  url: https://www.gov.uk/report-suspicious-emails-websites-phishing
+  number: helpline.report_fraud_number
+  hours: null
+  nations: [england, wales]
+  pages: [/scams/]
+
+- id: police-scotland
+  name: Police Scotland non-emergency
+  url: https://www.scotland.police.uk/contact-us/
+  number: helpline.police_scotland_number
+  hours: null
+  nations: [scotland]
+  pages: [/scams/]
+
+- id: lra
+  name: Labour Relations Agency Workplace Information Service (Northern Ireland)
+  url: https://www.lra.org.uk/contact
+  number: helpline.lra_number
+  hours: null
+  nations: [northern-ireland]
+  pages: [/northern-ireland/]

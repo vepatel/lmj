@@ -1,0 +1,35 @@
+---
+import FactsData from './FactsData.astro';
+---
+<section aria-labelledby="rp-h">
+  <h2 id="rp-h">Work out your statutory redundancy pay</h2>
+  <form id="rp-form" novalidate>
+    <div class="field">
+      <label for="rp-dob">Date of birth</label>
+      <input type="date" id="rp-dob" name="dob" autocomplete="bday" required>
+    </div>
+    <div class="field">
+      <label for="rp-start">Date you started this job</label>
+      <input type="date" id="rp-start" name="start" required>
+    </div>
+    <div class="field">
+      <label for="rp-leave">Your last day of employment</label>
+      <span class="hint" id="rp-leave-hint">The date your notice ends, or your last day if you are paid instead of working your notice.</span>
+      <input type="date" id="rp-leave" name="leave" aria-describedby="rp-leave-hint" required>
+    </div>
+    <div class="field">
+      <label for="rp-pay">Weekly pay before tax</label>
+      <span class="hint" id="rp-pay-hint">Your pay for one week, before tax and other deductions.</span>
+      <div class="money"><input type="text" inputmode="decimal" id="rp-pay" name="pay" aria-describedby="rp-pay-hint" required></div>
+    </div>
+    <p class="err" id="rp-err" role="alert"></p>
+    <button class="btn" type="submit">Work out my redundancy pay</button>
+  </form>
+  <div id="rp-out" class="results" aria-live="polite">
+    <noscript><p>This calculator needs JavaScript. The rules on this page let you work it out on paper.</p></noscript>
+  </div>
+</section>
+<FactsData prefixes={['redundancy']} />
+<script>
+  import '../islands/redundancy-pay.ts';
+</script>

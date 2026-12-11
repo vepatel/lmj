@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cite from '../components/Cite.astro';
+import { changelog } from '../lib/data.ts';
+import { longDate } from '../lib/facts-core.ts';
+import { Refs } from '../lib/refs.ts';
+import { SECTIONS } from '../lib/sections.ts';
+
+const R = new Refs();
+---
+<Layout
+  title="Changes and corrections"
+  description="Every factual change and correction on lostmyjob.uk, newest first, with the source for each."
+  appliesTo={['england', 'wales', 'scotland']}
+  lastChecked="2026-12-10"
+  reviewBy="2027-04-05"
+  kind="info"
+  section={SECTIONS.about}
+  refs={R}
+>
+  <p>Newest first. You can follow this list as a <a href="/changelog.xml">feed</a>.</p>
+  {changelog.map((c) => (
+    <section>
+      <h2>{c.title}</h2>
+      <p class="meta">{longDate(c.date)}</p>
+      <p>{c.body} <Cite s={c.sources.join(',')} refs={R} /></p>
+    </section>
+  ))}
+</Layout>

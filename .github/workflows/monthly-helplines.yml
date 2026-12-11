@@ -1,0 +1,26 @@
+name: Monthly helpline check
+
+# Opens an issue listing every helpline to check by hand: number, hours, still open.
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  helplines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Open the checklist issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/helpline-issue.ts --issue

@@ -1,0 +1,21 @@
+---
+// Prints a fact from data/facts.yaml with its reference marker.
+import { getFact, DRAFT } from '../lib/data.ts';
+import { formatFact } from '../lib/facts-core.ts';
+import { markerHtml } from '../lib/cite-html.ts';
+import type { Refs } from '../lib/refs.ts';
+
+interface Props { k: string; date?: string; bare?: boolean; noref?: boolean; n?: string; mid?: string; refs?: Refs }
+const { k, date, bare, noref, refs } = Astro.props;
+let { n, mid } = Astro.props;
+const f = getFact(k, date);
+if (f.status !== 'verified' && !DRAFT) {
+  throw new Error(`Fact "${k}" is ${f.status}. Only verified facts can be published.`);
+}
+if (!n && refs && !noref) ({ n, mid } = refs.mark([f.source]));
+const unverified = f.status !== 'verified';
+const html = (unverified
+  ? `<span class="fig unv" title="Not yet verified">${formatFact(f, bare)}</span>`
+  : `<span class="fig">${formatFact(f, bare)}</span>`) + (n && !noref ? markerHtml(n, mid) : '');
+---
+<Fragment set:html={html} />

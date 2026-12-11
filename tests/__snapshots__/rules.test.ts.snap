@@ -1,0 +1,96 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Runway personas > contractor through own company 1`] = `
+{
+  "events": [
+    "2027-05-01 below-upper",
+    "2027-05-01 job",
+  ],
+  "first": {
+    "close": 2250000,
+    "from": "2027-01-01",
+    "moneyIn": 0,
+    "moneyOut": 250000,
+    "open": 2500000,
+    "to": "2027-01-31",
+    "ucBand": "over_limit",
+  },
+  "runsOut": null,
+  "ucNote": "not_while_over_limit",
+}
+`;
+
+exports[`Runway personas > homeowner couple 1`] = `
+{
+  "events": [
+    "2027-07-02 jsa-ends",
+    "2028-06-01 below-upper",
+    "2028-09-01 smi",
+  ],
+  "first": {
+    "close": 1992315,
+    "from": "2027-01-01",
+    "moneyIn": 222315,
+    "moneyOut": 230000,
+    "open": 2000000,
+    "to": "2027-01-31",
+    "ucBand": "over_limit",
+  },
+  "runsOut": null,
+  "ucNote": "not_while_over_limit",
+}
+`;
+
+exports[`Runway personas > parent on maternity leave 1`] = `
+{
+  "events": [],
+  "first": {
+    "close": 345000,
+    "from": "2027-01-01",
+    "moneyIn": 70000,
+    "moneyOut": 125000,
+    "open": 400000,
+    "to": "2027-01-31",
+    "ucBand": "ignored",
+  },
+  "runsOut": "2027-08-09",
+  "ucNote": "likely",
+}
+`;
+
+exports[`Runway personas > single renter with redundancy pay 1`] = `
+{
+  "events": [
+    "2027-07-02 jsa-ends",
+    "2027-08-01 below-lower",
+  ],
+  "first": {
+    "close": 1113315,
+    "from": "2027-01-01",
+    "moneyIn": 42315,
+    "moneyOut": 129000,
+    "open": 1200000,
+    "to": "2027-01-31",
+    "ucBand": "reduced",
+  },
+  "runsOut": "2027-12-08",
+  "ucNote": "reduced",
+}
+`;
+
+exports[`Runway personas > zero-hours worker with no redundancy pay 1`] = `
+{
+  "events": [],
+  "first": {
+    "close": 70000,
+    "from": "2027-01-01",
+    "moneyIn": 60000,
+    "moneyOut": 70000,
+    "open": 80000,
+    "to": "2027-01-31",
+    "ucBand": "ignored",
+  },
+  "runsOut": "2027-09-01",
+  "ucNote": "likely",
+}
+`;

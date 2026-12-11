@@ -1,0 +1,11 @@
+# One phrase per line. check:copy ignores these exact strings (titles of laws, services and organisations).
+Universal Credit: money, savings and investments
+Redundancy: your rights
+Making staff redundant
+Options for paying off your debts
+Paternity pay and leave
+United Tech and Allied Workers
+Pregnant Then Screwed
+The Dad Shift
+Breathing Space
+Pension Wise

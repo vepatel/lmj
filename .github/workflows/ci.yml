@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Commits use the GitHub noreply address
+        if: github.event_name == 'pull_request'
+        run: |
+          bad=$(git log --format='%h %ae' "origin/${{ github.base_ref }}..HEAD" | grep -v ' 64591391+vepatel@users.noreply.github.com$' || true)
+          if [ -n "$bad" ]; then
+            echo "These commits use another email address:"
+            echo "$bad"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+
+      # check:facts, check:copy, astro build, Markdown copies, internal link check and the 14 KB budget
+      - run: npm run build
+
+      - name: Accessibility and screenshot tests (light and dark, phone and desktop)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: Lighthouse budgets
+        run: npx lhci autorun
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            test-results/
+            playwright-report/
+            .lighthouseci/
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7

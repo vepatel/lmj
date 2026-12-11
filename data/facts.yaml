@@ -1,0 +1,936 @@
+# Every figure, date and rule used on the site.
+# status: verified | to_verify | disputed. Only verified facts are published.
+# A key can have several entries with different effective dates. Tools pick the one in force on the reader's date.
+# unit: GBP, GBP_per_week, GBP_per_month, days, weeks, months, years, age, percent, multiplier, date, month, phone, text, boolean
+# display: optional wording used instead of the formatted value.
+
+# Statutory redundancy pay
+- key: redundancy.qualifying_service_years
+  value: 2
+  unit: years
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: redundancy.max_years_counted
+  value: 20
+  unit: years
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: redundancy.age_band_lower
+  value: 22
+  unit: age
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "Years worked while under this age count at the lower multiplier."
+
+- key: redundancy.age_band_upper
+  value: 41
+  unit: age
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "Years worked at this age or over count at the higher multiplier."
+
+- key: redundancy.multiplier_lower
+  value: 0.5
+  unit: multiplier
+  display: "half a week's pay"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: redundancy.multiplier_middle
+  value: 1
+  unit: multiplier
+  display: "1 week's pay"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: redundancy.multiplier_upper
+  value: 1.5
+  unit: multiplier
+  display: "1 and a half weeks' pay"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: redundancy.weekly_pay_cap
+  value: 751
+  unit: GBP_per_week
+  nations: [england, wales, scotland]
+  effective_from: 2026-04-06
+  effective_to: null
+  source: src.limits-order-2026
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "SI 2026/310, new limit for section 227(1), in force 6 April 2026. GOV.UK gives the same figure."
+
+- key: redundancy.weekly_pay_cap
+  value: 719
+  unit: GBP_per_week
+  nations: [england, wales, scotland]
+  effective_from: 2025-04-06
+  effective_to: 2026-04-05
+  source: src.limits-order-2026
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "The old limit column of SI 2026/310, inserted by SI 2025/348. Start date from the 2025 order's timeline; check its commencement article."
+
+- key: redundancy.rates_from
+  value: 2026-04-06
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "Date the current cap and maximum apply from."
+
+- key: redundancy.max_total
+  value: 22530
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: 2026-04-06
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Tax
+- key: tax.statutory_redundancy_tax_free
+  value: 30000
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-tax
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "GOV.UK wording covers statutory redundancy pay under this amount. It does not say how other payments share the threshold."
+
+# Notice
+- key: notice.min_service_months
+  value: 1
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-notice-periods
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: notice.weeks_under_2_years
+  value: 1
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-notice-periods
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: notice.per_year_from_years
+  value: 2
+  unit: years
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-notice-periods
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: notice.weeks_per_year
+  value: 1
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-notice-periods
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: notice.max_weeks
+  value: 12
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-notice-periods
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# The redundancy process
+- key: jobsearch.qualifying_years
+  value: 2
+  unit: years
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-alternative-employment
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: jobsearch.pay_cap_percent
+  value: 40
+  unit: percent
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-alternative-employment
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: alternative.trial_period_weeks
+  value: 4
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-alternative-employment
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Collective redundancy
+- key: collective.threshold
+  value: 20
+  unit: number
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-consultations
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: collective.window_days
+  value: 90
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-consultations
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: collective.consult_days_small
+  value: 30
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-consultations
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: collective.large_threshold
+  value: 100
+  unit: number
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-consultations
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: collective.consult_days_large
+  value: 45
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-consultations
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: collective.org_wide_from
+  value: 2027-04
+  unit: month
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+  notes: "Acas gives the month only. Add the day once the commencement regulations set it."
+
+- key: protective_award.max_days
+  value: 180
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: 2026-04-06
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Tribunal and unfair dismissal
+- key: tribunal.time_limit_months
+  value: 3
+  unit: months
+  display: "3 months less 1 day"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: 2026-09-30
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: tribunal.time_limit_months
+  value: 6
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: 2026-10-01
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+  notes: "Acas: 6 months from 1 October 2026. Scotland breach of contract claims from 9 November 2026. Check exact day count against the commencement regulations."
+
+- key: tribunal.six_month_limit_from
+  value: 2026-10-01
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: tribunal.scotland_contract_from
+  value: 2026-11-09
+  unit: date
+  nations: [scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: unfair_dismissal.qualifying_months
+  value: 24
+  unit: months
+  display: "2 years"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: 2026-12-31
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-31
+
+- key: unfair_dismissal.qualifying_months
+  value: 6
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: 2027-01-01
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-31
+
+- key: unfair_dismissal.six_months_from
+  value: 2027-01-01
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-31
+
+- key: era2025.became_law
+  value: 2025-12-18
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-12-31
+
+# Parents
+- key: parents.protected_period_months
+  value: 18
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-pregnancy-redundancy
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: parents.leave_min_weeks
+  value: 6
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-pregnancy-redundancy
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "Shared parental and neonatal care leave of this many continuous weeks or more extend protection to 18 months."
+
+- key: parents.day_one_leave_from
+  value: 2026-04-06
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: parents.spp_service_weeks
+  value: 26
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-paternity-eligibility
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Unions
+- key: unions.access_rights_from
+  value: 2026-10-30
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+
+- key: unions.join_notice_from
+  value: 2027-01-01
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-era-2025
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-31
+  notes: "A law firm said no date was set. Acas, updated 4 December 2026, gives 1 January 2027. Logged in the changelog."
+
+# Universal Credit
+- key: uc.savings_lower
+  value: 6000
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-savings
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: uc.savings_upper
+  value: 16000
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-savings
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: uc.tariff_step
+  value: 250
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-savings
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: uc.tariff_amount
+  value: 4.35
+  unit: GBP_per_month
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-savings
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: uc.redundancy_pay_counts_as_savings
+  value: true
+  unit: boolean
+  display: "counts as savings"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.shelter-uc-capital
+  status: to_verify
+  last_checked: null
+  review_by: 2027-04-05
+  notes: "GOV.UK lists redundancy pay as a change to report under savings but does not state the rule. Find the DWP Advice for Decision Making chapter."
+
+# New Style JSA
+- key: jsa.max_days
+  value: 182
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: jsa.weekly_rate_under_25
+  value: 75.65
+  unit: GBP_per_week
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: jsa.weekly_rate_25_plus
+  value: 95.55
+  unit: GBP_per_week
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: jsa.age_threshold
+  value: 25
+  unit: age
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: jsa.ni_years
+  value: "2 to 3 years"
+  unit: text
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa-eligibility
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-03
+  notes: "GOV.UK: usually Class 1 contributions in the previous 2 tax years. The tax years used change on 3 January 2027."
+
+- key: breathing_space.crisis_extra_days
+  value: 30
+  unit: days
+  nations: [england, wales]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-breathing-space
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Housing
+- key: smi.max_mortgage
+  value: 200000
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-smi
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: smi.wait_months
+  value: 3
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-smi
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+- key: smi.rate_percent
+  value: 3.66
+  unit: percent
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-smi
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-03-31
+  notes: "GOV.UK says the rate might go up or down."
+
+# Debt
+- key: breathing_space.days
+  value: 60
+  unit: days
+  nations: [england, wales]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-breathing-space
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Helplines
+- key: helpline.acas_number
+  value: "0300 123 1100"
+  unit: phone
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-helpline
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.acas_hours
+  value: "Monday to Friday, 8am to 6pm"
+  unit: text
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-helpline
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.samaritans_number
+  value: "116 123"
+  unit: phone
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.samaritans-contact
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.samaritans_hours
+  value: "free, day or night, 365 days a year"
+  unit: text
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.samaritans-contact
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.citizens_advice_england_number
+  value: "0800 144 8848"
+  unit: phone
+  nations: [england]
+  effective_from: null
+  effective_to: null
+  source: src.citizens-advice-england
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.citizens_advice_england_hours
+  value: "usually 9am to 5pm, Monday to Friday"
+  unit: text
+  nations: [england]
+  effective_from: null
+  effective_to: null
+  source: src.citizens-advice-england
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.citizens_advice_wales_number
+  value: "0800 702 2020"
+  unit: phone
+  nations: [wales]
+  effective_from: null
+  effective_to: null
+  source: src.citizens-advice-wales
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.citizens_advice_wales_hours
+  value: "8am to 7pm, Monday to Friday, and 9am to 1pm on Saturdays"
+  unit: text
+  nations: [wales]
+  effective_from: null
+  effective_to: null
+  source: src.citizens-advice-wales
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.citizens_advice_scotland_number
+  value: "0800 028 1456"
+  unit: phone
+  nations: [scotland]
+  effective_from: null
+  effective_to: null
+  source: src.citizens-advice-scotland
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+  notes: "The page gives no hours for this line."
+
+- key: helpline.nhs_111
+  value: "111"
+  unit: phone
+  nations: [england]
+  effective_from: null
+  effective_to: null
+  source: src.nhs-urgent-mental-health
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+  notes: "Select the mental health option."
+
+- key: helpline.emergency
+  value: "999"
+  unit: phone
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.nhs-urgent-mental-health
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.breathing_space_number
+  value: "0800 83 85 87"
+  unit: phone
+  nations: [scotland]
+  effective_from: null
+  effective_to: null
+  source: src.breathing-space-scot
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.breathing_space_hours
+  value: "6pm to 2am Monday to Thursday, and from 6pm Friday to 6am Monday"
+  unit: text
+  nations: [scotland]
+  effective_from: null
+  effective_to: null
+  source: src.breathing-space-scot
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.call_number
+  value: "0800 132 737"
+  unit: phone
+  nations: [wales]
+  effective_from: null
+  effective_to: null
+  source: src.call-helpline
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.call_hours
+  value: "24 hours a day, 7 days a week"
+  unit: text
+  nations: [wales]
+  effective_from: null
+  effective_to: null
+  source: src.call-helpline
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.shout_number
+  value: "85258"
+  unit: phone
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.shout
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.shout_hours
+  value: "24/7"
+  unit: text
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.shout
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.report_fraud_number
+  value: "0300 123 2040"
+  unit: phone
+  nations: [england, wales]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-phishing
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.police_scotland_number
+  value: "101"
+  unit: phone
+  nations: [scotland]
+  effective_from: null
+  effective_to: null
+  source: src.police-scotland-contact
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.hmrc_phishing_email
+  value: "phishing@hmrc.gov.uk"
+  unit: text
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.hmrc-phishing
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.hmrc_phishing_text
+  value: "60599"
+  unit: phone
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.hmrc-phishing
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+
+- key: helpline.lra_number
+  value: "03300 555 300"
+  unit: phone
+  nations: [northern-ireland]
+  effective_from: null
+  effective_to: null
+  source: src.lra
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-01-10
+  notes: "Workplace Information Service. No hours shown."
+
+# Settlement agreements
+- key: settlement.consider_days
+  value: 10
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-settlement
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "Acas recommends allowing at least this many days. It does not say calendar or working days."
+
+# Scotland debt protection
+- key: scotland.moratorium_months
+  value: 6
+  unit: months
+  nations: [scotland]
+  effective_from: null
+  effective_to: null
+  source: src.mygov-moratorium
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+
+# Pension scams
+- key: pensions.scam_release_age
+  value: 55
+  unit: age
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.tpr-scams
+  status: verified
+  last_checked: 2026-12-10
+  review_by: 2027-04-05
+  notes: "TPR warns about offers to release pension cash before this age."
