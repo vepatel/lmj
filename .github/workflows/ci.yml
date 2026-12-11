@@ -12,15 +12,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Commits use the GitHub noreply address
         if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           # Allowed: the owner's noreply address, and Dependabot's own commits.
-          bad=$(git log --no-merges --format='%h %ae' "origin/${{ github.base_ref }}..HEAD" \
+          bad=$(git log --no-merges --format='%h %ae' "origin/${BASE_REF}..HEAD" \
             | grep -v -E ' (64591391\+vepatel|49699333\+dependabot\[bot\])@users\.noreply\.github\.com$' || true)
           if [ -n "$bad" ]; then
             echo "These commits use another email address:"
@@ -28,7 +31,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -47,7 +50,7 @@ jobs:
       - name: Lighthouse budgets
         run: npx lhci autorun
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: test-results
@@ -57,7 +60,7 @@ jobs:
             .lighthouseci/
           retention-days: 14
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
           path: dist/
