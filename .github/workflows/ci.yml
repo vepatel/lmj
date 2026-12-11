@@ -19,7 +19,9 @@ jobs:
       - name: Commits use the GitHub noreply address
         if: github.event_name == 'pull_request'
         run: |
-          bad=$(git log --format='%h %ae' "origin/${{ github.base_ref }}..HEAD" | grep -v ' 64591391+vepatel@users.noreply.github.com$' || true)
+          # Allowed: the owner's noreply address, and Dependabot's own commits.
+          bad=$(git log --no-merges --format='%h %ae' "origin/${{ github.base_ref }}..HEAD" \
+            | grep -v -E ' (64591391\+vepatel|49699333\+dependabot\[bot\])@users\.noreply\.github\.com$' || true)
           if [ -n "$bad" ]; then
             echo "These commits use another email address:"
             echo "$bad"

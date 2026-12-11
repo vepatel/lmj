@@ -19,6 +19,10 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+    # Until the Cloudflare secrets are added, and on Dependabot pull requests (which cannot read them),
+    # this job only builds the site and skips the upload steps.
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
@@ -29,7 +33,7 @@ jobs:
       - run: npm run build
 
       - name: Upload preview version
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && env.HAS_CLOUDFLARE == 'true'
         id: preview
         uses: cloudflare/wrangler-action@v4
         with:
@@ -38,7 +42,7 @@ jobs:
           command: versions upload
 
       - name: Comment the preview URL
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && env.HAS_CLOUDFLARE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           OUTPUT: ${{ steps.preview.outputs.command-output }}
@@ -47,7 +51,7 @@ jobs:
           gh pr comment "${{ github.event.pull_request.number }}" --body "Preview: ${url:-not found in the Wrangler output}"
 
       - name: Deploy to production
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && env.HAS_CLOUDFLARE == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -55,5 +59,5 @@ jobs:
           command: deploy
 
       - name: Tell search engines about the pages (IndexNow)
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && env.HAS_CLOUDFLARE == 'true'
         run: node scripts/indexnow.ts
