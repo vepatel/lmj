@@ -22,7 +22,7 @@ jobs:
           cache: npm
       - run: npm ci
       # The page-text hashes from the last run live in the Actions cache, not in the repo.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: data/source-hashes.json
           key: source-hashes-${{ github.run_id }}
