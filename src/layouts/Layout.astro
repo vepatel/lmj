@@ -136,7 +136,8 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
     <a href={`${REPO}/issues/new?template=report-an-error.yml&title=${encodeURIComponent('Error on ' + path)}`}>Report an error</a>
   </nav>
   <p>Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code MIT. Contains public sector information licensed under the Open Government Licence v3.0.</p>
-  <p>Made with love by Venktesh.</p>
+  {/* A plain text link: Ko-fi's button image would be a third-party request on every page. */}
+  <p>This site is free and has no adverts. If it helped you and you can afford it, you can support it on <a href="https://ko-fi.com/R4R12C9IIE">Ko-fi</a>.</p>
 </footer>
 </body>
 </html>
