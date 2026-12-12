@@ -110,8 +110,12 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
   {kind !== 'home' && (
     <>
       <h1>{p.title}</h1>
-      <p class="meta">Applies to {appliesText}. Last checked {longDate(p.lastChecked)}.</p>
-      {!p.appliesTo.includes('northern-ireland') && (
+      {/* The nations and Northern Ireland notice belong on pages about rights, money and tools,
+          not on pages about the site itself (about, privacy, sources and so on). */}
+      {kind !== 'info' && (
+        <p class="meta">Applies to {appliesText}. Last checked {longDate(p.lastChecked)}.</p>
+      )}
+      {kind !== 'info' && !p.appliesTo.includes('northern-ireland') && (
         <p class="meta">In Northern Ireland the law is different. <a href="/northern-ireland/">Where to go instead</a>.</p>
       )}
     </>
