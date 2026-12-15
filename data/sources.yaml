@@ -526,6 +526,7 @@
   page_updated: null
   last_checked: 2026-12-10
   status: verified
+  watch: manual # the site blocks automated checks, so the monthly helpline issue lists it
 
 - id: src.dontbefooled
   publisher: Don't Be Fooled
@@ -576,6 +577,7 @@
   page_updated: null
   last_checked: 2026-12-10
   status: verified
+  watch: manual # the site blocks automated checks, so the monthly helpline issue lists it
 
 - id: src.dad-shift
   publisher: The Dad Shift

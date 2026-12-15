@@ -27,6 +27,8 @@ export type Source = {
   page_updated: string | null;
   last_checked: string | null;
   status: 'verified' | 'to_verify';
+  /** manual: the site blocks automated checks, so it is checked by hand each month. */
+  watch?: 'manual';
 };
 
 const MONTHS = [
