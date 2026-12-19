@@ -3,10 +3,10 @@ import { DRAFT, SITE } from '../lib/data.ts';
 
 const TOOL_PAGES: [string, string][] = [
   ['/', '2026-12-10'],
-  ['/key-dates/', '2026-12-10'],
+  ['/key-dates/', '2026-12-19'],
   ['/money/runway/', '2026-12-10'],
-  ['/sources/', '2026-12-10'],
-  ['/changelog/', '2026-12-10'],
+  ['/sources/', '2026-12-19'],
+  ['/changelog/', '2026-12-19'],
 ];
 
 export async function GET() {

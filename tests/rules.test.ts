@@ -93,10 +93,36 @@ describe('Key dates', () => {
     expect(items.find((i) => i.id === 'tribunal')?.date).toBe('2026-12-14');
   });
   it('picks the unfair dismissal qualifying period by leaving date', () => {
-    const before = keyDates({ startDate: '2026-01-01', lastDay: '2026-12-31', today: '2026-12-10' }, L);
+    const before = keyDates({ startDate: '2026-01-01', lastDay: '2026-11-30', today: '2026-12-10' }, L);
     const after = keyDates({ startDate: '2026-01-01', lastDay: '2027-01-31', today: '2026-12-10' }, L);
     expect(before.find((i) => i.id === 'unfair-dismissal')?.title).toMatch(/do not have/);
     expect(after.find((i) => i.id === 'unfair-dismissal')?.title).toMatch(/You have/);
+  });
+
+  const ud = (startDate: string, lastDay: string, noticeDate?: string) =>
+    keyDates({ startDate, lastDay, noticeDate, today: '2026-12-19' }, L).find((i) => i.id === 'unfair-dismissal')!;
+
+  it('counts the first and last day of service', () => {
+    // 1 August 2026 to 31 January 2027 is exactly 6 months (Employment Rights Act 1996, section 211).
+    expect(ud('2026-08-01', '2027-01-31', '2027-01-01').title).toMatch(/^You have the service/);
+    expect(ud('2026-08-02', '2027-01-31', '2027-01-01').title).toMatch(/^You do not have/);
+  });
+  it('sends late December dismissals without notice to Acas and the changes page', () => {
+    const i = ud('2026-01-05', '2026-12-28');
+    expect(i.title).toMatch(/^Check with Acas/);
+    expect(i.detail).toMatch(/not settled/);
+    expect(i.link?.href).toBe('/changes/2027-01-01/');
+  });
+  it('does not raise the notice point when full notice was given, or long before the change', () => {
+    expect(ud('2026-01-05', '2026-12-28', '2026-12-01').title).toMatch(/^You do not have/);
+    expect(ud('2026-01-05', '2026-12-10').title).toMatch(/^You do not have/);
+  });
+  it('does not say a recent starter may have enough service', () => {
+    expect(ud('2026-10-01', '2026-12-28').title).toMatch(/^You do not have/);
+  });
+  it('runs the tribunal limit from the day the job ended, without added notice', () => {
+    const t = keyDates({ startDate: '2026-01-05', lastDay: '2026-12-28', today: '2026-12-19' }, L).find((i) => i.id === 'tribunal');
+    expect(t?.date).toBe('2027-06-27');
   });
 });
 

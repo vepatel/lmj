@@ -324,22 +324,23 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: 2026-09-30
-  source: src.acas-era-2025
+  source: src.acas-unfair-dismissal
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-03-31
 
 - key: tribunal.time_limit_months
   value: 6
   unit: months
+  display: "6 months less 1 day"
   nations: [england, wales, scotland]
   effective_from: 2026-10-01
   effective_to: null
-  source: src.acas-era-2025
+  source: src.era-1996-s111
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-03-31
-  notes: "Acas: 6 months from 1 October 2026. Scotland breach of contract claims from 9 November 2026. Check exact day count against the commencement regulations."
+  notes: "Section 111(2)(a): before the end of the period of six months beginning with the effective date of termination, which is 6 months less 1 day."
 
 - key: tribunal.six_month_limit_from
   value: 2026-10-01
@@ -347,9 +348,9 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
-  source: src.acas-era-2025
+  source: src.business-time-limits
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-03-31
 
 - key: tribunal.scotland_contract_from
@@ -358,9 +359,9 @@
   nations: [scotland]
   effective_from: null
   effective_to: null
-  source: src.acas-era-2025
+  source: src.business-time-limits
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-03-31
 
 - key: unfair_dismissal.qualifying_months
@@ -370,9 +371,9 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: 2026-12-31
-  source: src.acas-era-2025
+  source: src.era-2025-s25
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-01-31
 
 - key: unfair_dismissal.qualifying_months
@@ -381,9 +382,9 @@
   nations: [england, wales, scotland]
   effective_from: 2027-01-01
   effective_to: null
-  source: src.acas-era-2025
+  source: src.era-2025-s25
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-01-31
 
 - key: unfair_dismissal.six_months_from
@@ -392,10 +393,91 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
-  source: src.acas-era-2025
+  source: src.era-2025-commencement-4
   status: verified
-  last_checked: 2026-12-10
+  last_checked: 2026-12-19
   review_by: 2027-01-31
+  notes: "Regulation 4: the test is the effective date of termination, even if the dismissal came earlier."
+
+- key: unfair_dismissal.award_limit
+  value: 123543
+  unit: GBP
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: 2026-12-31
+  source: src.era-1996-s124
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
+  notes: "Compensatory award: the lower of this and 52 weeks' pay. Removed for effective dates of termination on or after 1 January 2027."
+
+- key: unfair_dismissal.award_limit_weeks
+  value: 52
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: 2026-12-31
+  source: src.era-1996-s124
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
+
+- key: written_reasons.qualifying_months
+  value: 24
+  unit: months
+  display: "2 years"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: 2026-12-31
+  source: src.era-2025-sch3
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
+
+- key: written_reasons.qualifying_months
+  value: 6
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: 2027-01-01
+  effective_to: null
+  source: src.era-2025-sch3
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
+
+- key: written_reasons.reply_days
+  value: 14
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.era-1996-s92
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
+
+- key: late_december.example_dismissed
+  value: 2026-12-28
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.bclp-unfair-dismissal
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
+  notes: "BCLP's own example. Show only with BCLP named and the line about checking with Acas or a solicitor."
+
+- key: late_december.example_moved_to
+  value: 2027-01-04
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.bclp-unfair-dismissal
+  status: verified
+  last_checked: 2026-12-19
+  review_by: 2027-03-31
 
 - key: era2025.became_law
   value: 2025-12-18
