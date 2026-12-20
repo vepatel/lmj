@@ -1,5 +1,10 @@
 # Factual changes and corrections, newest first.
 - date: 2026-12-20
+  title: "Runway calculator headline was too low"
+  body: "The number of months was always rounded down. Savings of £12,000 with £1,000 a month going out showed about 11 months, and now show about 12. The date the money runs out was right and has not changed."
+  sources: []
+
+- date: 2026-12-20
   title: "Redundancy pay calculator left out service"
   body: "The calculator did not count the last day worked. A person employed from 1 January 2025 to 31 December 2026 was told they had no right to redundancy pay. They have 2 years of service, which is enough. It also ignored the legal minimum notice, which counts as service when an employer gives less. Both are now counted, and the key dates tool matches."
   sources: [src.era-1996-s211, src.era-1996-s145]

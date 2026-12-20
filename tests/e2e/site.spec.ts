@@ -55,6 +55,15 @@ test('runway calculator gives a result and announces it', async ({ page }) => {
   await expect(out).toContainText('If nothing changes, the money lasts until');
 });
 
+test('runway headline shows whole months exactly', async ({ page }) => {
+  await page.goto('/money/runway/');
+  await page.getByLabel('Last day your employer pays you').fill('2026-12-31');
+  await page.getByLabel('Cash and savings accounts').fill('12000');
+  await page.getByLabel('Rent or mortgage').fill('1000');
+  await page.getByRole('button', { name: 'Work out my runway' }).click();
+  await expect(page.locator('#rw-out .headline')).toHaveText('About 12 months');
+});
+
 test('runway calculator explains a missing date', async ({ page }) => {
   await page.goto('/money/runway/');
   await page.getByRole('button', { name: 'Work out my runway' }).click();

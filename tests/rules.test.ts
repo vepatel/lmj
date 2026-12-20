@@ -5,7 +5,7 @@ import { ucSavings } from '../src/lib/rules/uc-savings.ts';
 import { redundancyPay } from '../src/lib/rules/redundancy-pay.ts';
 import { statutoryNoticeWeeks } from '../src/lib/rules/notice.ts';
 import { keyDates } from '../src/lib/rules/key-dates.ts';
-import { runway, type RunwayInput } from '../src/lib/rules/runway.ts';
+import { runway, runwayHeadline, type RunwayInput } from '../src/lib/rules/runway.ts';
 import { addMonths, fullYears } from '../src/lib/rules/dates.ts';
 
 const L = makeLookup(facts);
@@ -248,6 +248,34 @@ describe('Runway personas', () => {
       expect({ runsOut: r.runsOut, ucNote: r.ucNote, events: r.events.map((e) => `${e.date} ${e.id}`), first: r.months[0] }).toMatchSnapshot();
     });
   }
+
+  // £1,000 a month going out and nothing coming in, so savings of £6,000 last 6 months.
+  const lasting = (savingsPence: number, lastDay = '2026-12-31') =>
+    runway({ ...base, lastDay, savingsPence, outgoings: [{ id: 'all', label: 'All', pence: 100000, essential: true }] }, L);
+
+  it('shows whole months exactly, whatever the start date', () => {
+    for (const lastDay of ['2026-12-31', '2027-01-15', '2027-02-28', '2028-01-30']) {
+      for (let m = 1; m <= 30; m++) {
+        expect(runwayHeadline(lasting(m * 100000, lastDay)), `${m} months from ${lastDay}`).toBe(`About ${m} ${m === 1 ? 'month' : 'months'}`);
+      }
+    }
+  });
+  it('rounds part months to the nearest month, and an exact half down', () => {
+    const shown = (savings: number) => runwayHeadline(lasting(savings));
+    expect(shown(290000)).toBe('About 3 months');
+    expect(shown(240000)).toBe('About 2 months');
+    expect(shown(250000)).toBe('About 2 months');
+    expect(shown(250100)).toBe('About 3 months');
+  });
+  it('covers less than a month, and money that does not run out', () => {
+    expect(runwayHeadline(lasting(0))).toBe('Under 1 month');
+    expect(runwayHeadline(lasting(99900))).toBe('Under 1 month');
+    expect(runwayHeadline(runway({ ...base, savingsPence: 100000, monthlyIncomePence: 100000, outgoings: [{ id: 'all', label: 'All', pence: 100000, essential: true }] }, L))).toBe('More than 3 years');
+  });
+  it('counts money coming in, so the last month is judged on what is left to pay', () => {
+    const r = runway({ ...base, savingsPence: 300000, monthlyIncomePence: 50000, outgoings: [{ id: 'all', label: 'All', pence: 100000, essential: true }] }, L);
+    expect(r.monthsLasting).toBe(6);
+  });
 
   it('essentials only lasts at least as long', () => {
     const p = personas['single renter with redundancy pay'];
