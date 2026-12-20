@@ -1,4 +1,19 @@
 # Factual changes and corrections, newest first.
+- date: 2026-12-19
+  title: "Tribunal time limit is 6 months less 1 day"
+  body: "The site said 6 months. The Act counts 6 months beginning with the day the job ended, so the last day to claim is 1 day earlier. The key dates tool already showed the earlier date."
+  sources: [src.era-1996-s111, src.business-time-limits]
+
+- date: 2026-12-19
+  title: "Unfair dismissal rules from 1 January 2027"
+  body: "The qualifying periods, the removal of the limit on compensation and the start date are now taken from the Act and its commencement regulations. A new page explains who the changes cover."
+  sources: [src.era-2025-s25, src.era-2025-sch3, src.era-2025-commencement-4]
+
+- date: 2026-12-19
+  title: "Key dates tool counts the last day of service"
+  body: "For unfair dismissal, the tool left out the last day worked. A person who started on 1 August 2026 and left on 31 January 2027 was told they had 5 months of service. They have 6."
+  sources: [src.era-1996-s211]
+
 - date: 2026-12-10
   title: "Weekly pay cap before 6 April 2026"
   body: "The cap of £719 a week for redundancies from 6 April 2025 to 5 April 2026 is now taken from the Employment Rights (Increase of Limits) Order 2026, which lists it as the old limit. The current cap of £751 is taken from the same order."

@@ -46,9 +46,9 @@ function run() {
       ? `<strong class="num">${esc(longDate(i.date))}</strong>. ${i.daysLeft! >= 0 ? `${i.daysLeft} days from today.` : `This date has passed.`}<br>`
       : '';
     const note = i.facts.length ? factNote(facts, sources, i.facts[0], i.factDate) : '';
-    return `<div><dt>${esc(i.title)}</dt><dd>${when}${esc(i.detail)}${note}</dd></div>`;
+    return `<div><dt>${esc(i.title)}</dt><dd>${when}${esc(i.detail)}${note}${i.link ? ` <a href="${esc(i.link.href)}">${esc(i.link.text)}</a>.` : ''}</dd></div>`;
   }).join('')}</dl>
-  <p class="hint">Dates are worked out from what you entered and the rules in force on your dates. Where sources count a limit in different ways, the earlier date is shown.</p>`;
+  <p class="hint">Dates are worked out from what you entered and the rules in force on your dates. If a month has no matching day, the earlier date is shown.</p>`;
 }
 
 form.addEventListener('submit', (e) => { e.preventDefault(); run(); });

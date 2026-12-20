@@ -21,6 +21,7 @@ const R = new Refs();
     <p class="label">Short answer</p>
     <p>For most claims about losing your job, you must contact Acas within <Fact k="tribunal.time_limit_months" refs={R} /> of your last day, if that day was on or after <Fact k="tribunal.six_month_limit_from" refs={R} />.</p>
     <p>Before that date the limit was <Fact k="tribunal.time_limit_months" date="2026-09-30" refs={R} />. Enter your dates to see your own deadline.</p>
+    <p>If your job ends on or after <Fact k="unfair_dismissal.six_months_from" refs={R} />, different rules apply to unfair dismissal. See <a href="/changes/2027-01-01/">what changes on that date</a>.</p>
   </div>
 
   <form id="kd-form" novalidate>
@@ -59,7 +60,7 @@ const R = new Refs();
     <li>Statutory notice from your employer is <Fact k="notice.weeks_under_2_years" refs={R} /> once you have worked <Fact k="notice.min_service_months" noref />. From <Fact k="notice.per_year_from_years" noref /> of service it is <Fact k="notice.weeks_per_year" noref /> for each full year, up to <Fact k="notice.max_weeks" noref />.</li>
     <li>Paid time off to look for work needs <Fact k="jobsearch.qualifying_years" refs={R} /> of service by the end of your notice.</li>
   </ul>
-  <p>Where sources count a limit in different ways, the tool shows the earlier date. Acas can confirm your date on <Fact k="helpline.acas_number" refs={R} />.</p>
+  <p>If a month has no matching day, the tool shows the earlier date. Acas can confirm your date on <Fact k="helpline.acas_number" refs={R} />.</p>
 
   <FactsData prefixes={['tribunal', 'unfair_dismissal', 'redundancy', 'notice', 'jobsearch']} />
   <script>

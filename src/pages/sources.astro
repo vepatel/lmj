@@ -8,7 +8,7 @@ const shown = sources.filter((s) => DRAFT || s.status === 'verified');
 const tiers = [
   [1, 'Official sources', 'Legislation, GOV.UK, Acas and other public bodies. These decide what the site says.'],
   [2, 'Charities, unions and advice services', 'Linked and summarised in our own words.'],
-  [3, 'Law firms and press', 'Used only to cross-check.'],
+  [3, 'Law firms and press', 'Used to cross-check, or quoted by name where the law is not settled.'],
 ] as const;
 ---
 <Layout
