@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { TOOL_PAGES } from '../../lib/tool-pages.ts';
+import { relatedPages } from '../../lib/related.ts';
 import Fact from '../../components/Fact.astro';
 import FactsData from '../../components/FactsData.astro';
 import { Refs } from '../../lib/refs.ts';
@@ -26,13 +28,17 @@ const lump = [
   ['rw-holiday', 'Pay for holiday you have not taken', 'After tax, as on your final payslip.'],
   ['rw-final', 'Final wages', 'After tax, if not already in your bank account.'],
 ] as const;
+const page = TOOL_PAGES['/money/runway/'];
 ---
 <Layout
   title="How long will my money last?"
   description="Work out how many months your money lasts after losing your job, with Universal Credit savings rules and New Style JSA."
   appliesTo={['england', 'wales', 'scotland']}
-  lastChecked="2026-12-19"
-  reviewBy="2027-04-05"
+  lastChecked={page.lastChecked}
+  reviewBy={page.reviewBy}
+  updated={page.updated}
+  searchTitle="How long will my money last? Job loss calculator"
+  related={await relatedPages('money', '/money/runway/')}
   kind="tool"
   section={SECTIONS.money}
   refs={R}
@@ -43,7 +49,7 @@ const lump = [
   </div>
   <p>Every field is optional except your last paid day and one outgoing. Nothing you type leaves this device.</p>
 
-  <form id="rw-form" novalidate tabindex="-1">
+  <form id="rw-form" novalidate tabindex="-1" data-md="This page has an interactive calculator. Open the page in a browser to use it. Its rules and a version to work out on paper are below.">
     <fieldset>
       <legend>Dates</legend>
       <div class="field">
@@ -182,6 +188,13 @@ const lump = [
     </ol>
     <p>Universal Credit is not paid while your savings are over <Fact k="uc.savings_upper" refs={R} />.</p>
   </details>
+
+  <h2>What the tool counts</h2>
+  <ul>
+    <li>New Style Jobseeker's Allowance (JSA), if you say you will get it. That is up to <Fact k="jsa.weekly_rate_under_25" refs={R} /> a week under <Fact k="jsa.age_threshold" noref />, or <Fact k="jsa.weekly_rate_25_plus" noref /> from <Fact k="jsa.age_threshold" noref />, for up to <Fact k="jsa.max_days" noref />.</li>
+    <li>Your savings and lump sums together, for the Universal Credit savings test. Between <Fact k="uc.savings_lower" refs={R} /> and <Fact k="uc.savings_upper" noref />, Universal Credit falls by <Fact k="uc.tariff_amount" noref /> a month for every <Fact k="uc.tariff_step" noref /> or part of it.</li>
+    <li>If you own your home, the date a Support for Mortgage Interest loan can start. That is after <Fact k="smi.wait_months" refs={R} /> of Universal Credit in a row.</li>
+  </ul>
 
   <FactsData prefixes={['uc', 'jsa', 'smi']} />
   <script>

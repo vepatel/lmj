@@ -3,7 +3,7 @@ import FactsData from './FactsData.astro';
 ---
 <section aria-labelledby="rp-h">
   <h2 id="rp-h">Work out your statutory redundancy pay</h2>
-  <form id="rp-form" novalidate>
+  <form id="rp-form" novalidate data-md="This page has an interactive redundancy pay calculator. Open the page in a browser to use it. The rules and a worked example are below.">
     <div class="field">
       <label for="rp-dob">Date of birth</label>
       <input type="date" id="rp-dob" name="dob" autocomplete="bday" required>
@@ -29,7 +29,7 @@ import FactsData from './FactsData.astro';
     <noscript><p>This calculator needs JavaScript. The rules on this page let you work it out on paper.</p></noscript>
   </div>
 </section>
-<FactsData prefixes={['redundancy']} />
+<FactsData prefixes={['redundancy', 'notice']} />
 <script>
   import '../islands/redundancy-pay.ts';
 </script>

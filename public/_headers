@@ -8,5 +8,16 @@
   X-Frame-Options: DENY
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+# Files for AI agents and scripts. Any site may read them, and the text is UTF-8 (pound signs).
 /*.md
   Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Link: <https://lostmyjob.uk/:splat/>; rel="canonical"
+/index.md
+  ! Link
+  Link: <https://lostmyjob.uk/>; rel="canonical"
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+/facts.json
+  Access-Control-Allow-Origin: *

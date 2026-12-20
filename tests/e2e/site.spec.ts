@@ -71,6 +71,20 @@ test('redundancy pay calculator uses the weekly cap', async ({ page }) => {
   await expect(page.locator('#rp-out .headline')).toHaveText('£9,387.50');
 });
 
+test('redundancy pay calculator counts the last day and missing notice', async ({ page }) => {
+  await page.goto('/money/redundancy-pay/');
+  await page.getByLabel('Date of birth').fill('1990-01-01');
+  await page.getByLabel('Your last day of employment').fill('2026-12-31');
+  await page.getByLabel('Weekly pay before tax').fill('500');
+  await page.getByLabel('Date you started this job').fill('2025-01-01');
+  await page.getByRole('button', { name: 'Work out my redundancy pay' }).click();
+  await expect(page.locator('#rp-out .headline')).toHaveText('£1,000');
+  await page.getByLabel('Date you started this job').fill('2025-01-05');
+  await page.getByRole('button', { name: 'Work out my redundancy pay' }).click();
+  await expect(page.locator('#rp-out')).toContainText('You may get statutory redundancy pay');
+  await expect(page.locator('#rp-out')).toContainText('£1,000');
+});
+
 test('key dates shows the tribunal deadline', async ({ page }) => {
   await page.goto('/key-dates/');
   await page.getByLabel('Your last day of employment').fill('2026-12-15');

@@ -8,8 +8,10 @@ import Steps from '../components/Steps.astro';
 import Deadline from '../components/Deadline.astro';
 import NotYou from '../components/NotYou.astro';
 import RedundancyCalc from '../components/RedundancyCalc.astro';
+import RedundancyExample from '../components/RedundancyExample.astro';
 import { DRAFT, getFact } from '../lib/data.ts';
 import { SECTIONS } from '../lib/sections.ts';
+import { relatedPages } from '../lib/related.ts';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -26,10 +28,13 @@ const usesUnverified = (fm.factsUsed ?? []).some((u: { key: string; date?: strin
 ---
 <Layout
   title={d.title}
+  searchTitle={d.search_title}
+  related={await relatedPages(d.section, `/${entry.id}/`)}
   description={d.description}
   appliesTo={d.applies_to}
   lastChecked={d.last_checked}
   reviewBy={d.review_by}
+  updated={d.updated}
   kind={d.kind === 'info' ? 'info' : 'content'}
   section={SECTIONS[d.section]}
   status={d.status}
@@ -38,5 +43,5 @@ const usesUnverified = (fm.factsUsed ?? []).some((u: { key: string; date?: strin
   extraSources={d.sources}
   usesUnverified={usesUnverified}
 >
-  <Content components={{ Fact, Cite, Answer, Steps, Deadline, NotYou, RedundancyCalc }} />
+  <Content components={{ Fact, Cite, Answer, Steps, Deadline, NotYou, RedundancyCalc, RedundancyExample }} />
 </Layout>

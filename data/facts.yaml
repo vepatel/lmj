@@ -111,6 +111,19 @@
   review_by: 2027-04-05
   notes: "The old limit column of SI 2026/310, inserted by SI 2025/348. Start date from the 2025 order's timeline; check its commencement article."
 
+- key: redundancy.claim_months
+  value: 6
+  unit: months
+  display: "6 months less 1 day"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.era-1996-s164
+  status: verified
+  last_checked: 2026-12-20
+  review_by: 2027-04-05
+  notes: "Section 164(1): before the end of the period of six months beginning with the relevant date. GOV.UK also says 6 months from the date the job ends."
+
 - key: redundancy.rates_from
   value: 2026-04-06
   unit: date
@@ -693,7 +706,7 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
-  source: src.govuk-smi
+  source: src.govuk-smi-amount
   status: verified
   last_checked: 2026-12-19
   review_by: 2027-04-05
@@ -704,7 +717,7 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
-  source: src.govuk-smi
+  source: src.govuk-smi-amount
   status: verified
   last_checked: 2026-12-19
   review_by: 2027-04-05
@@ -715,7 +728,7 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
-  source: src.govuk-smi
+  source: src.govuk-smi-amount
   status: verified
   last_checked: 2026-12-19
   review_by: 2027-03-31

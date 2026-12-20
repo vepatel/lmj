@@ -1,0 +1,22 @@
+---
+// A worked example. The rules and figures come from the same code and facts as the calculator.
+import { facts } from '../lib/data.ts';
+import { longDate, makeLookup, money } from '../lib/facts-core.ts';
+import { redundancyPay } from '../lib/rules/redundancy-pay.ts';
+
+const L = makeLookup(facts);
+const person = { dateOfBirth: '1980-03-01', startDate: '2016-09-01', leaveDate: '2026-08-31', weeklyPayPence: 60000, noticeDate: '2026-06-01' };
+const r = redundancyPay(person, L);
+if (!r.eligible) throw new Error('The redundancy pay example must qualify.');
+const upper = L('redundancy.age_band_upper');
+const lower = L('redundancy.age_band_lower');
+const high = r.lines.filter((l) => l.multiplier === L('redundancy.multiplier_upper')).length;
+const mid = r.lines.filter((l) => l.multiplier === L('redundancy.multiplier_middle')).length;
+const pay = money(r.cappedWeeklyPence / 100);
+---
+<p>A person born on {longDate(person.dateOfBirth)} worked from {longDate(person.startDate)} to {longDate(person.leaveDate)}. They earned {money(person.weeklyPayPence / 100)} a week before tax. They have {r.years} full years of service.</p>
+<ul>
+  <li>{high} years at {upper} or older: {high * L('redundancy.multiplier_upper')} weeks of pay.</li>
+  <li>{mid} years at {lower} or older but under {upper}: {mid * L('redundancy.multiplier_middle')} weeks of pay.</li>
+</ul>
+<p>That is {r.weeks} weeks at {pay}, which is <strong>{money(r.totalPence / 100)}</strong>.</p>
