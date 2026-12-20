@@ -1,5 +1,10 @@
 # Factual changes and corrections, newest first.
 - date: 2026-12-19
+  title: "Every source checked again"
+  body: "Each source was opened again and compared with what the site says. No figure, date or helpline had changed."
+  sources: [src.acas-era-2025, src.govuk-redundancy-pay, src.govuk-uc-savings]
+
+- date: 2026-12-19
   title: "Tribunal time limit is 6 months less 1 day"
   body: "The site said 6 months. The Act counts 6 months beginning with the day the job ended, so the last day to claim is 1 day earlier. The key dates tool already showed the earlier date."
   sources: [src.era-1996-s111, src.business-time-limits]

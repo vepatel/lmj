@@ -2,9 +2,9 @@ import { getCollection } from 'astro:content';
 import { DRAFT, SITE } from '../lib/data.ts';
 
 const TOOL_PAGES: [string, string][] = [
-  ['/', '2026-12-10'],
+  ['/', '2026-12-19'],
   ['/key-dates/', '2026-12-19'],
-  ['/money/runway/', '2026-12-10'],
+  ['/money/runway/', '2026-12-19'],
   ['/sources/', '2026-12-19'],
   ['/changelog/', '2026-12-19'],
 ];
