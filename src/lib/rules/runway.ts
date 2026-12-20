@@ -40,6 +40,7 @@ export type RunwayResult = {
   months: MonthRow[];
   /** Date the balance falls below zero, or null if it lasts the whole projection. */
   runsOut: string | null;
+  /** Full months covered, plus the share of the last month the money covers. MAX_MONTHS if it never runs out. */
   monthsLasting: number;
   events: RunwayEvent[];
   ucNote: 'likely' | 'reduced' | 'not_while_over_limit';
@@ -75,6 +76,7 @@ export function runway(input: RunwayInput, L: FactLookup, scenario: Scenario = '
   const events: RunwayEvent[] = [];
   let balance = input.lumpSumsPence + input.savingsPence;
   let runsOut: string | null = null;
+  let monthsLasting = MAX_MONTHS;
   let ucStart: string | null = null;
   let below16 = false;
   let below6 = false;
@@ -112,6 +114,7 @@ export function runway(input: RunwayInput, L: FactLookup, scenario: Scenario = '
 
     const close = open + moneyIn - monthlyOut;
     if (runsOut === null && close < 0) {
+      monthsLasting = i + open / (monthlyOut - moneyIn);
       const dailyNet = (monthlyOut - moneyIn) / days;
       const dayIndex = dailyNet > 0 ? Math.floor(open / dailyNet) : days - 1;
       runsOut = addDays(from, Math.max(0, Math.min(days - 1, dayIndex)));
@@ -131,9 +134,13 @@ export function runway(input: RunwayInput, L: FactLookup, scenario: Scenario = '
   const startSavings = input.lumpSumsPence + input.savingsPence + (input.couple ? input.partnerSavingsPence : 0);
   const ucNote = startSavings > upper ? 'not_while_over_limit' : startSavings > lower ? 'reduced' : 'likely';
 
-  const monthsLasting = runsOut
-    ? Math.max(0, diffDays(start, runsOut)) / (365.25 / 12)
-    : MAX_MONTHS;
-
   return { months, runsOut, monthsLasting, events, ucNote, jsaWeeklyPence: jsaWeekly };
+}
+
+/** The headline figure, to the nearest month. An exact half rounds down, so it does not overstate. */
+export function runwayHeadline(r: Pick<RunwayResult, 'runsOut' | 'monthsLasting'>): string {
+  if (!r.runsOut) return `More than ${MAX_MONTHS / 12} years`;
+  if (r.monthsLasting < 1) return 'Under 1 month';
+  const m = Math.ceil(r.monthsLasting - 0.5);
+  return `About ${m} ${m === 1 ? 'month' : 'months'}`;
 }

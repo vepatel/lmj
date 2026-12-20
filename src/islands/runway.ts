@@ -1,4 +1,4 @@
-import { runway, MAX_MONTHS, type Outgoing, type RunwayInput, type RunwayResult, type Scenario } from '../lib/rules/runway.ts';
+import { runway, runwayHeadline, MAX_MONTHS, type Outgoing, type RunwayInput, type RunwayResult, type Scenario } from '../lib/rules/runway.ts';
 import { ucSavings } from '../lib/rules/uc-savings.ts';
 import { isIso } from '../lib/rules/dates.ts';
 import { $, esc, factNote, gbp, loadFacts, longDate, store, toPence } from './common.ts';
@@ -61,13 +61,6 @@ function readInput(): RunwayInput | string {
   };
 }
 
-function headline(r: RunwayResult): string {
-  if (!r.runsOut) return `More than ${MAX_MONTHS / 12} years`;
-  const m = Math.floor(r.monthsLasting);
-  if (m < 1) return 'Under 1 month';
-  return `About ${m} ${m === 1 ? 'month' : 'months'}`;
-}
-
 function sentence(r: RunwayResult): string {
   if (!r.runsOut) return `If nothing changes, the money lasts beyond the ${MAX_MONTHS} months this tool projects.`;
   return `If nothing changes, the money lasts until ${longDate(r.runsOut)}.`;
@@ -108,12 +101,12 @@ function render(input: RunwayInput) {
   const events = main.events.map((e) => `<li><strong class="num">${esc(longDate(e.date))}</strong>: ${esc(e.label)}.${e.facts[0] ? factNote(facts, sources, e.facts[0]) : ''}</li>`).join('');
 
   const compare = results.length > 1 ? `<h3>Side by side</h3><div class="scroll"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Money lasts</th><th scope="col">Runs out</th></tr></thead><tbody>${
-    results.map((x) => `<tr><td>${esc(x.label)}</td><td>${esc(headline(x.r))}</td><td>${x.r.runsOut ? esc(longDate(x.r.runsOut)) : 'Not within ' + MAX_MONTHS + ' months'}</td></tr>`).join('')
+    results.map((x) => `<tr><td>${esc(x.label)}</td><td>${esc(runwayHeadline(x.r))}</td><td>${x.r.runsOut ? esc(longDate(x.r.runsOut)) : 'Not within ' + MAX_MONTHS + ' months'}</td></tr>`).join('')
   }</tbody></table></div>` : '';
 
   out.innerHTML = `
     <p class="label">Short answer</p>
-    <p class="headline">${esc(headline(main))}</p>
+    <p class="headline">${esc(runwayHeadline(main))}</p>
     <p class="lead">${esc(sentence(main))}</p>
     <p class="meta">Based on ${gbp(start)} in lump sums and savings, ${gbp(input.monthlyIncomePence)} a month coming in and ${gbp(totalOut)} a month going out.</p>
     <div class="box">
