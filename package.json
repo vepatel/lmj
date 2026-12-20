@@ -6,8 +6,8 @@
   "license": "MIT",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-facts.ts && node scripts/check-copy.ts && astro build && node scripts/gen-agent-files.ts",
-    "build:draft": "node scripts/check-facts.ts --draft && node scripts/check-copy.ts && astro build --mode draft && node scripts/gen-agent-files.ts",
+    "build": "node scripts/check-facts.ts && node scripts/check-copy.ts && astro build && node scripts/gen-agent-files.ts && node scripts/check-output.ts",
+    "build:draft": "node scripts/check-facts.ts --draft && node scripts/check-copy.ts && astro build --mode draft && node scripts/gen-agent-files.ts && node scripts/check-output.ts",
     "preview": "astro preview --port 4321",
     "local": "npm run build:draft && npm run preview",
     "test": "vitest run",

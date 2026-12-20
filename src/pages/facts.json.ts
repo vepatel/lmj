@@ -1,4 +1,5 @@
 import { publishableFacts, getSource, SITE } from '../lib/data.ts';
+import { formatFact } from '../lib/facts-core.ts';
 
 export function GET() {
   const facts = publishableFacts().map((f) => {
@@ -6,6 +7,7 @@ export function GET() {
     return {
       key: f.key,
       value: f.value,
+      text: formatFact(f),
       unit: f.unit,
       ...(f.display ? { display: f.display } : {}),
       nations: f.nations,
@@ -24,6 +26,7 @@ export function GET() {
     url: SITE + '/facts.json',
     license: 'https://creativecommons.org/licenses/by/4.0/',
     spatialCoverage: ['England', 'Wales', 'Scotland'],
+    dateModified: facts.map((f) => f.last_checked).filter(Boolean).sort().at(-1),
     facts,
   };
   return new Response(JSON.stringify(body, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

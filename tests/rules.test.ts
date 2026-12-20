@@ -31,9 +31,35 @@ describe('Universal Credit savings', () => {
 });
 
 describe('Statutory redundancy pay', () => {
-  it('needs 2 full years of service', () => {
+  it('counts the first and last day: 1 January 2025 to 31 December 2026 is 2 years', () => {
     const r = redundancyPay({ dateOfBirth: '1990-01-01', startDate: '2025-01-01', leaveDate: '2026-12-31', weeklyPayPence: 50000 }, L);
+    if (!r.eligible) throw new Error('should be eligible');
+    expect(r.years).toBe(2);
+    expect(r.totalPence).toBe(100000);
+    expect(r.lines[0]).toMatchObject({ yearFrom: '2026-01-01', yearTo: '2026-12-31' });
+  });
+
+  it('needs 2 full years of service', () => {
+    const r = redundancyPay({ dateOfBirth: '1990-01-01', startDate: '2025-03-01', leaveDate: '2026-12-31', weeklyPayPence: 50000 }, L);
+    expect(r).toMatchObject({ eligible: false, years: 1 });
+    expect(r.withNotice).toBeUndefined();
+  });
+
+  // Employment Rights Act 1996, section 145(5): missing legal minimum notice counts as service.
+  it('shows what missing notice adds when it completes a year', () => {
+    const input = { dateOfBirth: '1990-01-01', startDate: '2025-01-05', leaveDate: '2026-12-31', weeklyPayPence: 50000 };
+    const r = redundancyPay(input, L);
     expect(r.eligible).toBe(false);
+    expect(r.withNotice).toEqual({ serviceEnd: '2027-01-07', years: 2, weeks: 2, totalPence: 100000 });
+    // Full notice was given, so nothing is added.
+    expect(redundancyPay({ ...input, noticeDate: '2026-12-01' }, L).withNotice).toBeUndefined();
+  });
+
+  it('adds up to 12 weeks, and says nothing when the amount would not change', () => {
+    const long = { dateOfBirth: '1990-01-01', startDate: '2014-02-01', leaveDate: '2026-12-31', weeklyPayPence: 50000 };
+    expect(redundancyPay(long, L).withNotice).toMatchObject({ serviceEnd: '2027-03-25', years: 13 });
+    expect(redundancyPay({ ...long, startDate: '2014-06-01' }, L).withNotice).toBeUndefined();
+    expect(redundancyPay({ ...long, dateOfBirth: '1960-01-01', startDate: '1990-02-01' }, L).withNotice).toBeUndefined();
   });
 
   it('pays the age bands and caps weekly pay', () => {
@@ -59,7 +85,8 @@ describe('Statutory redundancy pay', () => {
   it('pays half a week for years under 22', () => {
     const r = redundancyPay({ dateOfBirth: '2003-01-01', startDate: '2023-01-01', leaveDate: '2026-12-31', weeklyPayPence: 40000 }, L);
     if (!r.eligible) throw new Error('should be eligible');
-    expect(r.lines.map((l) => l.multiplier)).toEqual([1, 0.5, 0.5]);
+    // 4 years: aged 23 and 22 at the start of the last two, and under 22 for the first two.
+    expect(r.lines.map((l) => l.multiplier)).toEqual([1, 1, 0.5, 0.5]);
   });
 });
 
@@ -119,6 +146,18 @@ describe('Key dates', () => {
   });
   it('does not say a recent starter may have enough service', () => {
     expect(ud('2026-10-01', '2026-12-28').title).toMatch(/^You do not have/);
+  });
+  it('matches the redundancy pay calculator on service and the time to claim', () => {
+    const item = (startDate: string, lastDay: string) => keyDates({ startDate, lastDay, today: '2026-12-20' }, L).find((i) => i.id === 'redundancy-pay')!;
+    expect(item('2025-01-01', '2026-12-31').title).toMatch(/^You qualify/);
+    expect(item('2025-01-01', '2026-12-31').detail).toMatch(/2 full years.*claim in writing by 29 June 2027/);
+    expect(item('2025-01-05', '2026-12-31').title).toMatch(/^Check with Acas/);
+    expect(item('2025-06-01', '2026-12-31').detail).toMatch(/1 full year of service/);
+    expect(item('2025-06-01', '2026-12-31').detail).not.toMatch(/claim in writing/);
+  });
+  it('counts notice on the day a year is completed, and writes 1 week', () => {
+    expect(statutoryNoticeWeeks('2025-01-01', '2026-12-31', L)).toBe(2);
+    expect(keyDates({ startDate: '2026-01-01', noticeDate: '2026-12-01', today: '2026-12-20' }, L).find((i) => i.id === 'notice')!.title).toBe('Statutory minimum notice: 1 week');
   });
   it('runs the tribunal limit from the day the job ended, without added notice', () => {
     const t = keyDates({ startDate: '2026-01-05', lastDay: '2026-12-28', today: '2026-12-19' }, L).find((i) => i.id === 'tribunal');

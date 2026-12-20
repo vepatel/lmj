@@ -47,6 +47,19 @@ export function fullYears(a: string, b: string): number {
   return Math.floor(fullMonths(a, b) / 12);
 }
 
+/**
+ * Complete months of service. Service includes the first and the last day worked
+ * (Employment Rights Act 1996, section 211), so 1 August to 31 January is 6 months.
+ */
+export function serviceMonths(firstDay: string, lastDay: string): number {
+  return fullMonths(firstDay, addDays(lastDay, 1));
+}
+
+/** Complete years of service, counting the first and the last day worked. */
+export function serviceYears(firstDay: string, lastDay: string): number {
+  return Math.floor(serviceMonths(firstDay, lastDay) / 12);
+}
+
 export function isIso(s: unknown): s is string {
   return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(parse(s).getTime());
 }

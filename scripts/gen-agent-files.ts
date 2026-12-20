@@ -26,17 +26,38 @@ td.addRule('refmarker', {
   filter: (node) => node.nodeName === 'SUP' && (node as HTMLElement).className === 'ref',
   replacement: (_c, node) => '[' + ((node as HTMLElement).textContent ?? '').replace(/[\[\]]/g, '') + ']',
 });
-td.addRule('backlinks', {
-  filter: (node) => node.nodeName === 'A' && (node as HTMLElement).className === 'back',
-  replacement: () => '',
-});
 td.addRule('absolute-links', {
   filter: (node) => node.nodeName === 'A' && !!(node as HTMLElement).getAttribute('href'),
   replacement: (content, node) => {
     let href = (node as HTMLElement).getAttribute('href')!;
     if (href.startsWith('#')) return content;
     if (href.startsWith('/')) href = SITE + href;
-    return `[${content}](${href})`;
+    return content === href ? `<${href}>` : `[${content}](${href})`;
+  },
+});
+// Rules added later are tried first, so these win over the general link rule.
+td.addRule('backlinks', {
+  filter: (node) => node.nodeName === 'A' && (node as HTMLElement).className === 'back',
+  replacement: () => '',
+});
+td.addRule('link-blocks', {
+  filter: (node) => node.nodeName === 'A' && (node as HTMLElement).className === 'block',
+  replacement: (_c, node) => {
+    const el = node as HTMLElement;
+    const name = el.querySelector('strong')?.textContent ?? '';
+    return `\n- [${name}](${SITE}${el.getAttribute('href')}): ${(el.textContent ?? '').slice(name.length).trim()}\n`;
+  },
+});
+td.addRule('labels', {
+  filter: (node) => node.nodeName === 'P' && (node as HTMLElement).className === 'label',
+  replacement: (content) => `\n\n**${content}**\n\n`,
+});
+// data-md="skip" leaves screen-only parts out. Any other value replaces the element, for example a form.
+td.addRule('data-md', {
+  filter: (node) => !!(node as HTMLElement).getAttribute?.('data-md'),
+  replacement: (_c, node) => {
+    const text = (node as HTMLElement).getAttribute('data-md')!;
+    return text === 'skip' ? '' : `\n\n${text}\n\n`;
   },
 });
 
@@ -61,8 +82,16 @@ for (const file of files(DIST, /^index\.html$/)) {
   const main = (/<main[^>]*>([\s\S]*?)<\/main>/.exec(html)?.[1] ?? '')
     .replace(/<p class="crumb[^"]*">[\s\S]*?<\/p>/, '')
     .replace(/<h1[^>]*>[\s\S]*?<\/h1>/, '');
-  const body = td.turndown(main).replace(/\n{3,}/g, '\n\n').trim();
-  const md = `---\nurl: ${SITE}${path}\ndescription: ${JSON.stringify(desc.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'))}\nlicence: CC BY 4.0\n---\n\n# ${title}\n\n${body}\n\nSource: ${SITE}${path}. General information for England, Wales and Scotland, not legal or financial advice.\n`;
+  const body = td.turndown(main)
+    .replace(/[ \t]+$/gm, '')
+    .replace(/^- +/gm, '- ')
+    .replace(/^(\d+)\. +/gm, '$1. ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  const ld = /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
+  const about = ld ? JSON.parse(ld)['@graph'].find((n: any) => n['@id'].endsWith('#page')) : {};
+  const nations = (about.spatialCoverage ?? []).map((n: any) => n.name).join(', ');
+  const md = `---\ntitle: ${JSON.stringify(about.name ?? title)}\nurl: ${SITE}${path}\nlast_checked: ${about.lastReviewed}\napplies_to: ${nations}\ndescription: ${JSON.stringify(desc.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'))}\nlicence: CC BY 4.0\n---\n\n# ${title}\n\n${body}\n\nSource: ${SITE}${path}. General information for England, Wales and Scotland, not legal or financial advice.\n`;
   const mdFile = path === '/' ? join(DIST, 'index.md') : join(DIST, rel + '.md');
   mkdirSync(dirname(mdFile), { recursive: true });
   writeFileSync(mdFile, md);
@@ -87,7 +116,7 @@ for (const file of files(DIST, /\.html$/)) {
 // llms-full.txt
 pages.sort((a, b) => a.path.localeCompare(b.path));
 writeFileSync(join(DIST, 'llms-full.txt'),
-  `# Lost My Job: full text\n\n> Every page of ${SITE} in Markdown. Figures change every April: check the live page before quoting.\n\n` +
+  `# Lost My Job: full text\n\n> Every page of ${SITE} in Markdown. Many figures change each April: check the live page before quoting.\n\n` +
   pages.map((p) => p.md).join('\n\n---\n\n'));
 
 // _headers with CSP hashes

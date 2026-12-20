@@ -30,9 +30,13 @@ form?.addEventListener('submit', (e) => {
     return;
   }
 
+  const n = r.withNotice;
+  const noticeHtml = n ? `<p>If you were paid instead of working your notice, or got less notice than the law requires, the missing notice counts as service. That makes ${n.years} full years, and ${gbp(n.totalPence)}. <a href="#notice-counts">How missing notice counts</a>.</p>` : '';
+
   if (!r.eligible) {
-    out.innerHTML = `<div class="box"><p class="label">Short answer</p><p class="lead"><strong>You do not get statutory redundancy pay.</strong></p>
+    out.innerHTML = `<div class="box"><p class="label">Short answer</p><p class="lead"><strong>${r.withNotice ? 'You may get statutory redundancy pay.' : 'You do not get statutory redundancy pay.'}</strong></p>
       <p>You have ${r.years} full ${r.years === 1 ? 'year' : 'years'} of service. Statutory redundancy pay needs ${r.requiredYears} years.${factNote(facts, sources, 'redundancy.qualifying_service_years')}</p>
+      ${noticeHtml}
       <p>Your contract may still give you redundancy pay. Check your contract or staff handbook.</p></div>`;
     return;
   }
@@ -46,6 +50,7 @@ form?.addEventListener('submit', (e) => {
     <p class="headline num">${gbp(r.totalPence)}</p>
     <p>That is ${r.weeks} weeks of pay at ${gbp(r.cappedWeeklyPence)} a week, for ${r.countedYears} ${r.countedYears === 1 ? 'year' : 'years'} of service.</p>
     ${capped ? `<p>Your weekly pay is above the cap of ${gbp(r.capPence)}, so the cap is used.${factNote(facts, sources, 'redundancy.weekly_pay_cap', leave)}</p>` : ''}
+    ${noticeHtml}
     <details><summary>Show how this was worked out</summary>
       <p>Each full year of service is counted back from your last day, up to ${r.countedYears < r.years ? 'the limit of ' + r.countedYears + ' years' : r.countedYears + ' years'}.${factNote(facts, sources, 'redundancy.max_years_counted')} The weeks for each year depend on your age at the start of that year.${factNote(facts, sources, 'redundancy.age_band_upper')}</p>
       <div class="scroll"><table><thead><tr><th scope="col">Year of service</th><th scope="col">Age at start</th><th scope="col">Weeks</th></tr></thead><tbody>${rows}</tbody></table></div>

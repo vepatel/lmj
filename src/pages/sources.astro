@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { TOOL_PAGES } from '../lib/tool-pages.ts';
 import { sources, DRAFT } from '../lib/data.ts';
 import { referenceHtml } from '../lib/cite-html.ts';
 import { SECTIONS } from '../lib/sections.ts';
@@ -10,13 +11,15 @@ const tiers = [
   [2, 'Charities, unions and advice services', 'Linked and summarised in our own words.'],
   [3, 'Law firms and press', 'Used to cross-check, or quoted by name where the law is not settled.'],
 ] as const;
+const page = TOOL_PAGES['/sources/'];
 ---
 <Layout
   title="Sources"
   description="Every source cited on lostmyjob.uk, grouped by type, with the date each one was last checked."
   appliesTo={['england', 'wales', 'scotland']}
-  lastChecked="2026-12-19"
-  reviewBy="2027-04-05"
+  lastChecked={page.lastChecked}
+  reviewBy={page.reviewBy}
+  dataset
   kind="info"
   section={SECTIONS.about}
 >

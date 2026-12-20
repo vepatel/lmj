@@ -106,7 +106,7 @@ dl.kd>div{border-top:1px solid var(--rule);padding:12px 0}
 dl.kd dt{font-weight:700}
 dl.kd dd{margin:0}
 
-footer.site{border-top:2px solid var(--text);margin-top:40px;padding:16px 0 40px;font-size:14px;color:var(--muted)}
+footer.site{border-top:2px solid var(--text);margin-top:40px;padding:16px 20px 40px;font-size:14px;color:var(--muted)}
 footer.site p{margin:0 0 10px}
 footer.site a{display:inline-block;padding:6px 0}
 footer.site nav{display:flex;flex-wrap:wrap;gap:0 16px;margin:6px 0 10px}

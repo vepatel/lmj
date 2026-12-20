@@ -63,6 +63,26 @@
   last_checked: 2026-12-19
   status: verified
 
+- id: src.era-1996-s145
+  publisher: legislation.gov.uk
+  title: "*Employment Rights Act 1996*, section 145"
+  url: https://www.legislation.gov.uk/ukpga/1996/18/section/145
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-20
+  status: verified
+
+- id: src.era-1996-s164
+  publisher: legislation.gov.uk
+  title: "*Employment Rights Act 1996*, section 164"
+  url: https://www.legislation.gov.uk/ukpga/1996/18/section/164
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-20
+  status: verified
+
 - id: src.era-1996-s211
   publisher: legislation.gov.uk
   title: "*Employment Rights Act 1996*, section 211"
@@ -252,6 +272,16 @@
   licence: OGL-3.0
   page_updated: null
   last_checked: 2026-12-19
+  status: verified
+
+- id: src.govuk-smi-amount
+  publisher: GOV.UK
+  title: "Support for Mortgage Interest (SMI): what you'll get"
+  url: https://www.gov.uk/support-for-mortgage-interest/what-youll-get
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-20
   status: verified
 
 - id: src.govuk-ctr
@@ -447,12 +477,22 @@
 
 - id: src.acas-settlement
   publisher: Acas
-  title: "Settlement agreements"
-  url: https://www.acas.org.uk/settlement-agreements
+  title: "Settlement agreements. Making a formal offer"
+  url: https://www.acas.org.uk/settlement-agreements/making-a-formal-offer
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-03-25
   last_checked: 2026-12-19
+  status: verified
+
+- id: src.acas-settlement-negotiating
+  publisher: Acas
+  title: "Settlement agreements. Discussing and negotiating an offer"
+  url: https://www.acas.org.uk/settlement-agreements/discussing-and-negotiating-an-offer
+  tier: 1
+  licence: OGL-3.0
+  page_updated: 2026-03-25
+  last_checked: 2026-12-20
   status: verified
 
 - id: src.acas-early-conciliation

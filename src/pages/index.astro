@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { TOOL_PAGES } from '../lib/tool-pages.ts';
 import { DRAFT, getFact } from '../lib/data.ts';
 import { formatFact } from '../lib/facts-core.ts';
 import { SECTIONS } from '../lib/sections.ts';
@@ -27,20 +28,22 @@ const checklist = [
   ['union', 'Check if there is a union where you work.', '/unions/'],
   ['dates', 'Work out your deadlines.', '/key-dates/'],
 ] as const;
+const page = TOOL_PAGES['/'];
 ---
 <Layout
   title="Lost your job, or about to?"
   description="A free guide for people in England, Wales and Scotland who have lost their job or are about to. Every figure has a source."
   appliesTo={['england', 'wales', 'scotland']}
-  lastChecked="2026-12-19"
-  reviewBy="2027-04-05"
+  lastChecked={page.lastChecked}
+  reviewBy={page.reviewBy}
+  searchTitle="Lost your job? Your rights, money and deadlines"
   kind="home"
 >
   <h1>Lost your job, or about to?</h1>
   <p>Your rights, your money and your deadlines after redundancy or dismissal, with a source for every figure.</p>
   <p class="meta">For England, Wales and Scotland. In Northern Ireland the law is different. <a href="/northern-ireland/">Where to go instead</a>.</p>
 
-  <details class="box">
+  <details class="box" data-md="skip">
     <summary>Answer a few questions to see what applies to you (optional)</summary>
     <form id="oq-form" novalidate data-pages={publishedPaths}>
       {questions.map(([name, q, opts]) => (
@@ -60,13 +63,13 @@ const checklist = [
 
   <section id="start" aria-labelledby="first-h">
     <h2 id="first-h">Do these first</h2>
-    <p class="count" id="ck-count" aria-live="polite">0 of {checklist.length} done</p>
+    <p class="count" id="ck-count" aria-live="polite" data-md="skip">0 of {checklist.length} done</p>
     <ul class="check" data-checklist="first" data-count="ck-count" data-clear="ck-clear">
       {checklist.map(([id, text, href]) => (
         <li><label><input type="checkbox" value={id}> <span>{text} <a href={href}>Why</a></span></label></li>
       ))}
     </ul>
-    <p class="hint">Ticks are saved on this device only.</p>
+    <p class="hint" data-md="skip">Ticks are saved on this device only.</p>
     <div class="btns">
       {has48 && <a class="btn" href="/first-48-hours/">Read the first 48 hours</a>}
       <button class="btn btn2" type="button" id="ck-clear" hidden>Clear ticks</button>

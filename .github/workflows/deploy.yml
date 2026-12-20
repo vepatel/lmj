@@ -1,10 +1,14 @@
 name: Deploy
 
 # Pull requests upload a preview version and comment its URL. Merges to main deploy to production.
+# The weekly run rebuilds main, because the "may be out of date" banner is decided when the site is built.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,7 +20,7 @@ concurrency:
 jobs:
   deploy:
     # Dependabot pull requests cannot read the Cloudflare secrets, and CI already builds them.
-    if: github.event_name == 'push' || github.actor != 'dependabot[bot]'
+    if: github.event_name != 'pull_request' || github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -57,7 +61,7 @@ jobs:
           gh pr comment "$PR_NUMBER" --body "Preview: ${url:-not found in the Wrangler output}"
 
       - name: Deploy to production
-        if: github.event_name == 'push' && env.HAS_CLOUDFLARE == 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.HAS_CLOUDFLARE == 'true'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

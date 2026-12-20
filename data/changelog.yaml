@@ -1,4 +1,14 @@
 # Factual changes and corrections, newest first.
+- date: 2026-12-20
+  title: "Redundancy pay calculator left out service"
+  body: "The calculator did not count the last day worked. A person employed from 1 January 2025 to 31 December 2026 was told they had no right to redundancy pay. They have 2 years of service, which is enough. It also ignored the legal minimum notice, which counts as service when an employer gives less. Both are now counted, and the key dates tool matches."
+  sources: [src.era-1996-s211, src.era-1996-s145]
+
+- date: 2026-12-20
+  title: "Time limit to claim redundancy pay"
+  body: "The site did not say that the right to statutory redundancy pay has its own time limit. It is 6 months less 1 day from the last day of the job, unless the employer has paid or you have claimed in writing."
+  sources: [src.era-1996-s164, src.govuk-redundancy-pay]
+
 - date: 2026-12-19
   title: "Every source checked again"
   body: "Each source was opened again and compared with what the site says. No figure, date or helpline had changed."

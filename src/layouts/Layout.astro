@@ -4,14 +4,20 @@ import References from '../components/References.astro';
 import { DRAFT, SITE, REPO, getFact, getSource } from '../lib/data.ts';
 import { longDate } from '../lib/facts-core.ts';
 import { Refs } from '../lib/refs.ts';
+import { questionsFrom, scriptJson, structuredData } from '../lib/structured-data.ts';
+import type { Related } from '../lib/related.ts';
 
 type Nation = 'england' | 'wales' | 'scotland' | 'northern-ireland';
 interface Props {
   title: string;
+  /** Title for search results, if the page's own title does not work there. */
+  searchTitle?: string;
   description: string;
   appliesTo: Nation[];
   lastChecked: string;
   reviewBy: string;
+  /** The day the wording last changed, if that is later than the last check. */
+  updated?: string;
   kind?: 'home' | 'content' | 'tool' | 'info';
   section?: { label: string; href: string };
   status?: 'ready' | 'draft';
@@ -21,6 +27,9 @@ interface Props {
   extraSources?: string[];
   noindex?: boolean;
   usesUnverified?: boolean;
+  related?: Related;
+  /** True on the page that describes facts.json. */
+  dataset?: boolean;
 }
 
 const p = Astro.props;
@@ -45,25 +54,22 @@ const canonical = SITE + path;
 const mdPath = path === '/' ? '/index.md' : path.replace(/\/$/, '') + '.md';
 const today = new Date().toISOString().slice(0, 10);
 const outOfDate = p.reviewBy < today;
-const pageTitle = kind === 'home' ? 'Lost My Job: help after redundancy in England, Wales and Scotland' : `${p.title} | Lost My Job`;
+const pageTitle = `${p.searchTitle ?? p.title} | Lost My Job`;
 
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: p.title,
-  description: p.description,
+const jsonld = structuredData({
+  site: SITE,
   url: canonical,
-  inLanguage: 'en-GB',
-  dateModified: p.lastChecked,
-  lastReviewed: p.lastChecked,
-  license: 'https://creativecommons.org/licenses/by/4.0/',
-  spatialCoverage: names.map((name) => ({ '@type': 'Place', name })),
-  citation: refIds.map((id) => {
-    const s = getSource(id);
-    return { '@type': 'CreativeWork', name: s.title.replace(/\*/g, ''), url: s.url, publisher: { '@type': 'Organization', name: s.publisher } };
-  }),
-  isPartOf: { '@type': 'WebSite', name: 'Lost My Job', url: SITE + '/' },
-};
+  title: p.title,
+  description: p.description,
+  date: p.lastChecked,
+  modified: p.updated && p.updated > p.lastChecked ? p.updated : p.lastChecked,
+  nations: names,
+  kind,
+  sources: refIds.map(getSource),
+  // Question and answer data only where the page itself is written as questions and answers.
+  questions: kind === 'content' || kind === 'tool' ? questionsFrom(p.title, body) : [],
+  dataset: p.dataset,
+});
 
 const speculation = {
   prerender: [{ source: 'document', where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.md' } }] }, eagerness: 'moderate' }],
@@ -84,11 +90,18 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
 <title>{pageTitle}</title>
 <meta name="description" content={p.description}>
 <link rel="icon" href="data:,">
-<link rel="canonical" href={canonical}>
+{!p.noindex && <link rel="canonical" href={canonical}>}
+<meta property="og:title" content={p.title}>
+<meta property="og:description" content={p.description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:type" content={kind === 'home' ? 'website' : 'article'}>
+<meta property="og:site_name" content="lostmyjob.uk">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
 {!p.noindex && <link rel="alternate" type="text/markdown" href={mdPath}>}
 <link rel="alternate" type="application/atom+xml" title="Changes and corrections" href="/changelog.xml">
 {p.noindex && <meta name="robots" content="noindex">}
-<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld)}></script>
+<script type="application/ld+json" is:inline set:html={scriptJson(jsonld)}></script>
 <script type="speculationrules" is:inline set:html={JSON.stringify(speculation)}></script>
 </head>
 <body>
@@ -121,6 +134,12 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
     </>
   )}
   <Fragment set:html={body} />
+  {p.related && (
+    <nav class="noprint" aria-labelledby="related-h" data-md="skip">
+      <h2 id="related-h">{p.related.heading}</h2>
+      <ul class="inline-links">{p.related.links.map((l) => <li><a href={l.href}>{l.text}</a></li>)}</ul>
+    </nav>
+  )}
   <References ids={refIds} backlinks={backlinks} />
 </main>
 <footer class="site wrap">

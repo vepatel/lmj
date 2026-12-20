@@ -1,18 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { TOOL_PAGES } from '../lib/tool-pages.ts';
+import { relatedPages } from '../lib/related.ts';
 import Fact from '../components/Fact.astro';
+import Cite from '../components/Cite.astro';
 import FactsData from '../components/FactsData.astro';
 import { Refs } from '../lib/refs.ts';
 import { SECTIONS } from '../lib/sections.ts';
 
 const R = new Refs();
+const page = TOOL_PAGES['/key-dates/'];
 ---
 <Layout
   title="What are my deadlines?"
   description="Work out your tribunal time limit, notice and qualifying service from your own dates, with the rules in force on those dates."
   appliesTo={['england', 'wales', 'scotland']}
-  lastChecked="2026-12-19"
-  reviewBy="2027-01-31"
+  lastChecked={page.lastChecked}
+  reviewBy={page.reviewBy}
+  searchTitle="Tribunal deadline and notice period calculator"
+  related={await relatedPages('start', '/key-dates/')}
   kind="tool"
   section={SECTIONS.start}
   refs={R}
@@ -24,7 +30,7 @@ const R = new Refs();
     <p>If your job ends on or after <Fact k="unfair_dismissal.six_months_from" refs={R} />, different rules apply to unfair dismissal. See <a href="/changes/2027-01-01/">what changes on that date</a>.</p>
   </div>
 
-  <form id="kd-form" novalidate>
+  <form id="kd-form" novalidate data-md="This page has an interactive date calculator. Open the page in a browser to use it. Its rules are below.">
     <div class="field">
       <label for="kd-last">Your last day of employment</label>
       <input type="date" id="kd-last">
@@ -56,7 +62,8 @@ const R = new Refs();
   <h2>The rules the tool uses</h2>
   <ul>
     <li>Unfair dismissal: most claims need <Fact k="unfair_dismissal.qualifying_months" date="2026-12-31" refs={R} /> of service if your job ends before <Fact k="unfair_dismissal.six_months_from" noref />, and <Fact k="unfair_dismissal.qualifying_months" refs={R} /> if it ends on or after that date.</li>
-    <li>Statutory redundancy pay needs <Fact k="redundancy.qualifying_service_years" refs={R} /> of service.</li>
+    <li>Statutory redundancy pay needs <Fact k="redundancy.qualifying_service_years" refs={R} /> of service. You have <Fact k="redundancy.claim_months" refs={R} /> from your last day to claim it.</li>
+    <li>Your first and last days of work both count as service.<Cite s="src.era-1996-s211" refs={R} /> If your employer gave less than the legal minimum notice, the missing notice can count too.<Cite s="src.era-1996-s97,src.era-1996-s145" refs={R} /></li>
     <li>Statutory notice from your employer is <Fact k="notice.weeks_under_2_years" refs={R} /> once you have worked <Fact k="notice.min_service_months" noref />. From <Fact k="notice.per_year_from_years" noref /> of service it is <Fact k="notice.weeks_per_year" noref /> for each full year, up to <Fact k="notice.max_weeks" noref />.</li>
     <li>Paid time off to look for work needs <Fact k="jobsearch.qualifying_years" refs={R} /> of service by the end of your notice.</li>
   </ul>
