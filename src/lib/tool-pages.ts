@@ -7,9 +7,9 @@ type ToolPage = { nav: string; sections: SectionKey[]; lastChecked: string; revi
 const newest = (dates: (string | null)[]) => dates.filter((d): d is string => !!d).sort().at(-1)!;
 
 export const TOOL_PAGES: Record<string, ToolPage> = {
-  '/': { nav: 'Home', sections: [], lastChecked: '2026-12-19', reviewBy: '2027-04-05' },
-  '/key-dates/': { nav: 'Key dates', sections: ['start', 'rights'], lastChecked: '2026-12-20', reviewBy: '2027-01-31' },
-  '/money/runway/': { nav: 'Runway calculator', sections: ['start', 'money'], lastChecked: '2026-12-19', reviewBy: '2027-04-05', updated: '2026-12-20' },
+  '/': { nav: 'Home', sections: [], lastChecked: '2026-12-19', reviewBy: '2027-04-05', updated: '2026-12-24' },
+  '/key-dates/': { nav: 'Key dates', sections: ['start', 'rights'], lastChecked: '2026-12-20', reviewBy: '2027-01-31', updated: '2026-12-24' },
+  '/money/runway/': { nav: 'Runway calculator', sections: ['start', 'money'], lastChecked: '2026-12-19', reviewBy: '2027-04-05', updated: '2026-12-24' },
   '/sources/': { nav: 'Sources', sections: [], lastChecked: newest(sources.map((s) => s.last_checked)), reviewBy: '2027-04-05' },
   '/changelog/': { nav: 'Changes and corrections', sections: [], lastChecked: changelog[0].date, reviewBy: '2027-04-05' },
 };

@@ -9,10 +9,12 @@ exports[`Runway personas > contractor through own company 1`] = `
   "first": {
     "close": 2250000,
     "from": "2027-01-01",
+    "jsa": 0,
     "moneyIn": 0,
     "moneyOut": 250000,
     "open": 2500000,
     "to": "2027-01-31",
+    "uc": 0,
     "ucBand": "over_limit",
   },
   "runsOut": null,
@@ -23,17 +25,20 @@ exports[`Runway personas > contractor through own company 1`] = `
 exports[`Runway personas > homeowner couple 1`] = `
 {
   "events": [
-    "2027-07-02 jsa-ends",
+    "2027-07-09 jsa-ends",
     "2028-06-01 below-upper",
+    "2028-07-06 uc-first",
     "2028-09-01 smi",
   ],
   "first": {
-    "close": 1992315,
+    "close": 1982760,
     "from": "2027-01-01",
-    "moneyIn": 222315,
+    "jsa": 32760,
+    "moneyIn": 212760,
     "moneyOut": 230000,
     "open": 2000000,
     "to": "2027-01-31",
+    "uc": 0,
     "ucBand": "over_limit",
   },
   "runsOut": null,
@@ -47,10 +52,12 @@ exports[`Runway personas > parent on maternity leave 1`] = `
   "first": {
     "close": 345000,
     "from": "2027-01-01",
+    "jsa": 0,
     "moneyIn": 70000,
     "moneyOut": 125000,
     "open": 400000,
     "to": "2027-01-31",
+    "uc": 0,
     "ucBand": "ignored",
   },
   "runsOut": "2027-08-09",
@@ -61,16 +68,18 @@ exports[`Runway personas > parent on maternity leave 1`] = `
 exports[`Runway personas > single renter with redundancy pay 1`] = `
 {
   "events": [
-    "2027-07-02 jsa-ends",
+    "2027-07-09 jsa-ends",
     "2027-08-01 below-lower",
   ],
   "first": {
-    "close": 1113315,
+    "close": 1103760,
     "from": "2027-01-01",
-    "moneyIn": 42315,
+    "jsa": 32760,
+    "moneyIn": 32760,
     "moneyOut": 129000,
     "open": 1200000,
     "to": "2027-01-31",
+    "uc": 0,
     "ucBand": "reduced",
   },
   "runsOut": "2027-12-08",
@@ -80,17 +89,21 @@ exports[`Runway personas > single renter with redundancy pay 1`] = `
 
 exports[`Runway personas > zero-hours worker with no redundancy pay 1`] = `
 {
-  "events": [],
+  "events": [
+    "2027-02-05 uc-first",
+  ],
   "first": {
-    "close": 70000,
+    "close": 10000,
     "from": "2027-01-01",
-    "moneyIn": 60000,
+    "jsa": 0,
+    "moneyIn": 0,
     "moneyOut": 70000,
     "open": 80000,
     "to": "2027-01-31",
+    "uc": 0,
     "ucBand": "ignored",
   },
-  "runsOut": "2027-09-01",
+  "runsOut": "2027-03-01",
   "ucNote": "likely",
 }
 `;

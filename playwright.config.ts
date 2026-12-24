@@ -1,5 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
+// Parts of the suite can run at the same time, each with its own port, for example:
+//   PW_PORT=4331 npx playwright test --shard=1/3
+const PORT = Number(process.env.PW_PORT ?? 4330);
+
 // Serves the built site (npm run build first) and runs the accessibility, request and screenshot tests.
 // Locally, set PW_CHANNEL=msedge or chrome to use an installed browser instead of downloading one.
 export default defineConfig({
@@ -11,7 +15,7 @@ export default defineConfig({
   updateSnapshots: 'missing',
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
   use: {
-    baseURL: 'http://localhost:4330',
+    baseURL: `http://localhost:${PORT}`,
     channel: process.env.PW_CHANNEL || undefined,
   },
   projects: [
@@ -20,8 +24,8 @@ export default defineConfig({
   ],
   webServer: {
     // The same Brotli static server Lighthouse CI uses, so tests see what Cloudflare serves.
-    command: 'node scripts/serve.ts 4330',
-    port: 4330,
+    command: `node scripts/serve.ts ${PORT}`,
+    port: PORT,
     reuseExistingServer: false,
     timeout: 60_000,
   },

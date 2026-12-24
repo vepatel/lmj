@@ -22,10 +22,9 @@ import FactsData from './FactsData.astro';
       <span class="hint" id="rp-pay-hint">Your pay for one week, before tax and other deductions.</span>
       <div class="money"><input type="text" inputmode="decimal" id="rp-pay" name="pay" aria-describedby="rp-pay-hint" required></div>
     </div>
-    <p class="err" id="rp-err" role="alert"></p>
     <button class="btn" type="submit">Work out my redundancy pay</button>
   </form>
-  <div id="rp-out" class="results" aria-live="polite">
+  <div id="rp-out" class="results" role="region" aria-label="Your redundancy pay" tabindex="-1">
     <noscript><p>This calculator needs JavaScript. The rules on this page let you work it out on paper.</p></noscript>
   </div>
 </section>

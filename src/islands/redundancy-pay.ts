@@ -1,11 +1,10 @@
 import { redundancyPay } from '../lib/rules/redundancy-pay.ts';
 import { isIso } from '../lib/rules/dates.ts';
-import { $, esc, factNote, gbp, loadFacts, longDate, toPence } from './common.ts';
+import { $, esc, factNote, gbp, loadFacts, longDate, pickFact, showProblems, showResult, toPence, unreadable } from './common.ts';
 
 const { facts, sources, L } = loadFacts();
 const form = $<HTMLFormElement>('rp-form');
 const out = $('rp-out');
-const err = $('rp-err');
 
 form?.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -13,20 +12,24 @@ form?.addEventListener('submit', (e) => {
   const dob = v('rp-dob'), start = v('rp-start'), leave = v('rp-leave');
   const pay = toPence(v('rp-pay'));
 
-  const problems: string[] = [];
-  if (!isIso(dob)) problems.push('Enter your date of birth.');
-  if (!isIso(start)) problems.push('Enter the date you started.');
-  if (!isIso(leave)) problems.push('Enter your last day of employment.');
-  if (isIso(start) && isIso(leave) && leave <= start) problems.push('Your last day must be after your start date.');
-  if (pay === 0) problems.push('Enter your weekly pay before tax, for example 520.');
-  err.textContent = problems.join(' ');
-  if (problems.length) { out.innerHTML = ''; return; }
+  const problems = unreadable(form);
+  if (!isIso(dob)) problems.push(['rp-dob', 'Enter your date of birth.']);
+  if (!isIso(start)) problems.push(['rp-start', 'Enter the date you started.']);
+  if (!isIso(leave)) problems.push(['rp-leave', 'Enter your last day of employment.']);
+  if (isIso(dob) && isIso(start) && dob >= start) problems.push(['rp-dob', 'This is after the date you started. Check both dates.']);
+  if (isIso(start) && isIso(leave) && leave <= start) problems.push(['rp-leave', 'This must be after the date you started. Check both dates.']);
+  if (pay === 0) problems.push(['rp-pay', 'Enter your weekly pay before tax, for example 520.']);
+  if (showProblems(form, problems)) { out.innerHTML = ''; return; }
+  show(dob, start, leave, pay);
+  showResult(out);
+});
 
+function show(dob: string, start: string, leave: string, pay: number) {
   let r;
   try {
     r = redundancyPay({ dateOfBirth: dob, startDate: start, leaveDate: leave, weeklyPayPence: pay }, L);
   } catch {
-    out.innerHTML = `<div class="box"><p>The weekly pay cap for a last day of ${esc(longDate(leave))} is not yet checked on this site. GOV.UK has its own calculator for earlier dates.</p></div>`;
+    out.innerHTML = `<div class="box"><p>The weekly pay cap for a last day of ${esc(longDate(leave))} is not yet checked on this site. <a href="https://www.gov.uk/calculate-your-redundancy-pay">GOV.UK has its own calculator</a>.</p></div>`;
     return;
   }
 
@@ -45,11 +48,15 @@ form?.addEventListener('submit', (e) => {
     .map((l) => `<tr><td>${esc(longDate(l.yearFrom))} to ${esc(longDate(l.yearTo))}</td><td>${l.ageAtStart}</td><td>${l.multiplier}</td></tr>`)
     .join('');
   const capped = r.weeklyPayPence > r.cappedWeeklyPence;
+  // The cap is set by an order each year. Past its review date the next one is not on this site yet.
+  const cap = pickFact(facts, 'redundancy.weekly_pay_cap', leave);
+  const nextCapNote = cap && !cap.effective_to && cap.review_by && leave > cap.review_by
+    ? ` This site does not have a cap for a last day after ${longDate(cap.review_by)} yet. If the cap changes, so does this amount.` : '';
   out.innerHTML = `<div class="box">
     <p class="label">Short answer</p>
     <p class="headline num">${gbp(r.totalPence)}</p>
     <p>That is ${r.weeks} weeks of pay at ${gbp(r.cappedWeeklyPence)} a week, for ${r.countedYears} ${r.countedYears === 1 ? 'year' : 'years'} of service.</p>
-    ${capped ? `<p>Your weekly pay is above the cap of ${gbp(r.capPence)}, so the cap is used.${factNote(facts, sources, 'redundancy.weekly_pay_cap', leave)}</p>` : ''}
+    ${capped ? `<p>Your weekly pay is above the cap of ${gbp(r.capPence)}, so the cap is used.${factNote(facts, sources, 'redundancy.weekly_pay_cap', leave)}${nextCapNote}</p>` : ''}
     ${noticeHtml}
     <details><summary>Show how this was worked out</summary>
       <p>Each full year of service is counted back from your last day, up to ${r.countedYears < r.years ? 'the limit of ' + r.countedYears + ' years' : r.countedYears + ' years'}.${factNote(facts, sources, 'redundancy.max_years_counted')} The weeks for each year depend on your age at the start of that year.${factNote(facts, sources, 'redundancy.age_band_upper')}</p>
@@ -59,4 +66,4 @@ form?.addEventListener('submit', (e) => {
     <p>This is the legal minimum. Your contract may give you more.</p>
     <div class="btns"><a class="btn btn2" href="/money/runway/#statutory=${r.totalPence}">Add this to the runway calculator</a></div>
   </div>`;
-});
+}

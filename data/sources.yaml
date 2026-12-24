@@ -10,7 +10,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.limits-order-2026
@@ -141,7 +141,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.govuk-jsa
@@ -151,7 +151,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.govuk-jsa-eligibility
@@ -161,7 +161,47 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-jsa-guidance
+  publisher: GOV.UK (DWP)
+  title: "New Style Jobseeker's Allowance"
+  url: https://www.gov.uk/guidance/new-style-jobseekers-allowance
+  tier: 1
+  licence: OGL-3.0
+  page_updated: 2026-10-13
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-uc-paid
+  publisher: GOV.UK
+  title: "Universal Credit: how you're paid"
+  url: https://www.gov.uk/universal-credit/how-youre-paid
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-uc-wages
+  publisher: GOV.UK
+  title: "Universal Credit: how your wages affect your payments"
+  url: https://www.gov.uk/universal-credit/how-your-wages-affect-your-payments
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-uc-advance
+  publisher: GOV.UK
+  title: "Apply for a Universal Credit advance or hardship payment: first payment"
+  url: https://www.gov.uk/universal-credit-advance-hardship-payment/first-payment
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.govuk-benefits-calculators
@@ -262,6 +302,56 @@
   licence: OGL-3.0
   page_updated: null
   last_checked: 2026-12-19
+  status: verified
+
+- id: src.govuk-insolvency
+  publisher: GOV.UK
+  title: "Your rights if your employer is insolvent"
+  url: https://www.gov.uk/your-rights-if-your-employer-is-insolvent
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-insolvency-amounts
+  publisher: GOV.UK
+  title: "Your rights if your employer is insolvent: what you can get"
+  url: https://www.gov.uk/your-rights-if-your-employer-is-insolvent/what-you-can-get
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-insolvency-apply
+  publisher: GOV.UK
+  title: "Your rights if your employer is insolvent: apply for money you're owed"
+  url: https://www.gov.uk/your-rights-if-your-employer-is-insolvent/apply-money-owed
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-skilled-worker-change
+  publisher: GOV.UK
+  title: "Skilled Worker visa: update your visa if you change job or employer"
+  url: https://www.gov.uk/skilled-worker-visa/update-your-visa-if-you-change-job-or-employer
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.govuk-immigration-adviser
+  publisher: GOV.UK
+  title: "Find an immigration adviser"
+  url: https://www.gov.uk/find-an-immigration-adviser
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.govuk-smi
@@ -402,7 +492,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-12-11
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.acas-era-2025
@@ -411,8 +501,8 @@
   url: https://www.acas.org.uk/employment-rights-act-2025
   tier: 1
   licence: OGL-3.0
-  page_updated: 2026-12-18
-  last_checked: 2026-12-19
+  page_updated: 2026-12-24
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.acas-redundancy
@@ -482,7 +572,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-03-25
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.acas-settlement-negotiating
@@ -492,7 +582,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-03-25
-  last_checked: 2026-12-20
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.acas-early-conciliation
@@ -502,7 +592,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-10-01
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
+  status: verified
+
+- id: src.acas-ec-process
+  publisher: Acas
+  title: "Early conciliation. How the process works"
+  url: https://www.acas.org.uk/early-conciliation/how-early-conciliation-works
+  tier: 1
+  licence: OGL-3.0
+  page_updated: 2026-10-01
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.acas-time-limits
@@ -593,7 +693,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.lra
@@ -679,7 +779,7 @@
   watch: manual # the site blocks automated checks, so the monthly helpline issue lists it
 
 - id: src.dontbefooled
-  publisher: Don't Be Fooled
+  publisher: Don’t Be Fooled
   title: "Don't Be Fooled: money muling"
   url: https://www.dontbefooled.org.uk/
   tier: 2
@@ -715,7 +815,7 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   status: verified
 
 - id: src.maternity-action

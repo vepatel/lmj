@@ -25,7 +25,7 @@ const page = TOOL_PAGES['/changelog/'];
     <section>
       <h2>{c.title}</h2>
       <p class="meta">{longDate(c.date)}</p>
-      <p>{c.body} <Cite s={c.sources.join(',')} refs={R} /></p>
+      <p>{c.body}<Cite s={c.sources.join(',')} refs={R} /></p>
     </section>
   ))}
 </Layout>

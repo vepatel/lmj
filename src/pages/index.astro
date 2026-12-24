@@ -22,11 +22,11 @@ const questions = [
 ] as const;
 
 const checklist = [
-  ['sign', 'Do not sign anything today, including a settlement agreement.', '/rights/settlement-agreements/'],
-  ['writing', 'Ask for the reason and your dates in writing.', '/first-48-hours/'],
-  ['papers', 'Keep a copy of your contract, payslips and any letters.', '/first-48-hours/'],
-  ['union', 'Check if there is a union where you work.', '/unions/'],
-  ['dates', 'Work out your deadlines.', '/key-dates/'],
+  ['sign', 'Do not sign anything today, including a settlement agreement.', '/rights/settlement-agreements/', 'wait before signing'],
+  ['writing', 'Ask for the reason and your dates in writing.', '/first-48-hours/', 'ask in writing'],
+  ['papers', 'Keep a copy of your contract, payslips and any letters.', '/first-48-hours/', 'keep copies'],
+  ['union', 'Check if there is a union where you work.', '/unions/', 'check for a union'],
+  ['dates', 'Work out your deadlines.', '/key-dates/', 'work out deadlines'],
 ] as const;
 const page = TOOL_PAGES['/'];
 ---
@@ -36,6 +36,7 @@ const page = TOOL_PAGES['/'];
   appliesTo={['england', 'wales', 'scotland']}
   lastChecked={page.lastChecked}
   reviewBy={page.reviewBy}
+  updated={page.updated}
   searchTitle="Lost your job? Your rights, money and deadlines"
   kind="home"
 >
@@ -43,7 +44,7 @@ const page = TOOL_PAGES['/'];
   <p>Your rights, your money and your deadlines after redundancy or dismissal, with a source for every figure.</p>
   <p class="meta">For England, Wales and Scotland. In Northern Ireland the law is different. <a href="/northern-ireland/">Where to go instead</a>.</p>
 
-  <details class="box" data-md="skip">
+  <details class="box noprint" data-md="skip">
     <summary>Answer a few questions to see what applies to you (optional)</summary>
     <form id="oq-form" novalidate data-pages={publishedPaths}>
       {questions.map(([name, q, opts]) => (
@@ -65,8 +66,8 @@ const page = TOOL_PAGES['/'];
     <h2 id="first-h">Do these first</h2>
     <p class="count" id="ck-count" aria-live="polite" data-md="skip">0 of {checklist.length} done</p>
     <ul class="check" data-checklist="first" data-count="ck-count" data-clear="ck-clear">
-      {checklist.map(([id, text, href]) => (
-        <li><label><input type="checkbox" value={id}> <span>{text} <a href={href}>Why</a></span></label></li>
+      {checklist.map(([id, text, href, about]) => (
+        <li><label><input type="checkbox" value={id}> <span>{text}</span></label> <a href={href}>Why<span class="vh"> {about}</span></a></li>
       ))}
     </ul>
     <p class="hint" data-md="skip">Ticks are saved on this device only.</p>

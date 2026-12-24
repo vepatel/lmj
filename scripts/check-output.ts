@@ -51,6 +51,19 @@ for (const { path, html, main } of pages) {
   if (/\b\d+ (weeks|days|months|years) (trial|notice)\b|\b1 (weeks|days|months|years)\b/.test(`${main.replace(/<[^>]+>/g, '')}`)) bad('has a figure that does not fit its sentence, such as "4 weeks trial"');
 }
 
+// Nothing may load another website before the reader opens a link. It would see their IP address and the page they are on.
+for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) {
+  const html = readFileSync(f, 'utf8');
+  const bad = (msg: string) => problems.push(`${f.replace(/\\/g, '/')} ${msg}`);
+  for (const [, json] of html.matchAll(/<script type="speculationrules"[^>]*>([\s\S]*?)<\/script>/g)) {
+    for (const rule of Object.values(JSON.parse(json)).flat() as { where?: { href_matches?: string; and?: { href_matches?: string }[] } }[]) {
+      const own = [rule.where, ...(rule.where?.and ?? [])].some((w) => /^\/(?!\/)/.test(w?.href_matches ?? ''));
+      if (!own) bad(`has a preload rule that can reach other websites: ${JSON.stringify(rule)}`);
+    }
+  }
+  if (/<link[^>]+rel="(?:preconnect|dns-prefetch|prefetch|preload|prerender)"[^>]*href="(?:https?:)?\/\//.test(html)) bad('has a link tag that contacts another website');
+}
+
 for (const p of problems) console.error('output  ' + p);
 console.log(`check:output ${problems.length ? 'failed' : 'passed'}: ${pages.length} pages, ${problems.length} problems.`);
 process.exit(problems.length ? 1 : 0);

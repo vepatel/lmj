@@ -7,6 +7,8 @@ import { statutoryNoticeWeeks } from '../src/lib/rules/notice.ts';
 import { keyDates } from '../src/lib/rules/key-dates.ts';
 import { runway, runwayHeadline, type RunwayInput } from '../src/lib/rules/runway.ts';
 import { addMonths, fullYears } from '../src/lib/rules/dates.ts';
+import { readPence } from '../src/islands/common.ts';
+import { pageText } from '../scripts/page-text.ts';
 
 const L = makeLookup(facts);
 
@@ -165,6 +167,53 @@ describe('Key dates', () => {
   });
 });
 
+describe('Key dates that need care', () => {
+  const find = (id: string, input: Parameters<typeof keyDates>[0]) => keyDates(input, L).find((i) => i.id === id)!;
+
+  it('says what can still apply once the tribunal limit has passed', () => {
+    const passed = find('tribunal', { lastDay: '2026-08-15', today: '2026-12-24' });
+    expect(passed.date).toBe('2026-11-14');
+    expect(passed.detail).not.toMatch(/Contact Acas for early conciliation/);
+    expect(passed.detail).toMatch(/If you contacted Acas in time, your limit is later/);
+    expect(find('tribunal', { lastDay: '2026-12-15', today: '2026-12-24' }).detail).toMatch(/on or before this date/);
+    // The last day of the limit has not passed.
+    expect(find('tribunal', { lastDay: '2026-08-15', today: '2026-11-14' }).detail).toMatch(/on or before this date/);
+  });
+  it('says when notice was shorter than the legal minimum', () => {
+    const input = { startDate: '2019-03-04', noticeDate: '2026-12-18', today: '2026-12-24' };
+    expect(find('notice', { ...input, lastDay: '2027-01-15' })).toMatchObject({ date: '2027-02-05', link: { href: '/money/notice-and-holiday-pay/' } });
+    expect(find('notice', { ...input, lastDay: '2027-01-15' }).detail).toMatch(/less than the minimum/);
+    expect(find('notice', { ...input, lastDay: '2027-02-05' }).link).toBeUndefined();
+  });
+  it('gives no notice date in the first month of a job', () => {
+    const i = find('notice', { startDate: '2026-12-01', noticeDate: '2026-12-18', today: '2026-12-24' });
+    expect(i).toMatchObject({ kind: 'status', title: 'You do not have the service for statutory notice' });
+    expect(i.date).toBeUndefined();
+  });
+});
+
+describe('Amounts typed into a form', () => {
+  it('reads pounds and pence, with or without the sign and commas', () => {
+    expect(['950', '£1,234.56', ' 1 200 ', '.50', '950.', ''].map(readPence)).toEqual([95000, 123456, 120000, 50, 95000, 0]);
+  });
+  it('does not read other text as nothing', () => {
+    expect(['950pcm', '-20', '1.2.3', 'about 300', '£'].map(readPence)).toEqual([null, null, null, null, 0]);
+  });
+});
+
+describe('Weekly source check', () => {
+  it('ignores the legislation.gov.uk banner and menus, and still sees a change to the section', () => {
+    const page = (date: string, law: string) => `<div id="header">Menu</div><div id="statusWarning">up to date on or before ${date}</div><div id="viewLegContents"><div class="x" id="viewLegSnippet"><p>${law}</p></div></div><div id="printOptions">Print</div><div id="footerNav">Footer</div>`;
+    expect(pageText(page('14 December 2026', 'six months'))).toBe('six months');
+    expect(pageText(page('23 December 2026', 'six months'))).toBe(pageText(page('14 December 2026', 'six months')));
+    expect(pageText(page('23 December 2026', 'three months'))).not.toBe('six months');
+  });
+  it('reads only the main part of other pages', () => {
+    expect(pageText('<nav>Menu</nav><main id="x"><h1>Title</h1><script>1</script><p>Text</p></main><footer>Foot</footer>')).toBe('Title Text');
+    expect(pageText('<p>No main part</p>')).toBe('No main part');
+  });
+});
+
 describe('Date helpers', () => {
   it('clamps to the end of a short month', () => {
     expect(addMonths('2027-01-31', 1)).toBe('2027-02-28');
@@ -270,11 +319,72 @@ describe('Runway personas', () => {
   it('covers less than a month, and money that does not run out', () => {
     expect(runwayHeadline(lasting(0))).toBe('Under 1 month');
     expect(runwayHeadline(lasting(99900))).toBe('Under 1 month');
-    expect(runwayHeadline(runway({ ...base, savingsPence: 100000, monthlyIncomePence: 100000, outgoings: [{ id: 'all', label: 'All', pence: 100000, essential: true }] }, L))).toBe('More than 3 years');
+    expect(runwayHeadline(runway({ ...base, savingsPence: 100000, monthlyIncomePence: 100000, outgoings: [{ id: 'all', label: 'All', pence: 100000, essential: true }] }, L))).toBe('At least 3 years');
+    expect(runwayHeadline(lasting(3600000))).toBe('At least 3 years');
+    expect(runwayHeadline(lasting(3500000))).toBe('About 35 months');
   });
   it('counts money coming in, so the last month is judged on what is left to pay', () => {
     const r = runway({ ...base, savingsPence: 300000, monthlyIncomePence: 50000, outgoings: [{ id: 'all', label: 'All', pence: 100000, essential: true }] }, L);
     expect(r.monthsLasting).toBe(6);
+  });
+
+  const out = (pence: number) => [{ id: 'all', label: 'All', pence, essential: true }];
+
+  // GOV.UK: Universal Credit is reduced by an amount equal to the other benefit's payment.
+  it('takes New Style JSA off Universal Credit, and never pays both in full', () => {
+    const input = { ...base, savingsPence: 500000, outgoings: out(100000), ucMonthlyPence: 60000, age: 40 };
+    const ucOnly = runway(input, L);
+    const both = runway({ ...input, jsa: 'yes' }, L);
+    // March 2027: JSA of 31 days, and Universal Credit less February's JSA of 28 days.
+    const march = both.months[2];
+    expect(march.jsa).toBe(Math.round((9555 / 7) * 31));
+    expect(march.uc).toBe(60000 - Math.round((9555 / 7) * 28));
+    expect(ucOnly.months[2].uc).toBe(60000);
+    // JSA larger than Universal Credit leaves no Universal Credit.
+    expect(runway({ ...input, jsa: 'yes', ucMonthlyPence: 20000 }, L).months[2].uc).toBe(0);
+  });
+
+  // GOV.UK: around 5 weeks to the first Universal Credit payment, and up to 7 days for JSA to start.
+  it('waits for the first payments', () => {
+    const r = runway({ ...base, savingsPence: 500000, outgoings: out(100000), ucMonthlyPence: 60000, jsa: 'yes', age: 40 }, L);
+    expect(r.months[0].uc).toBe(0);
+    expect(r.months[1].uc).toBeGreaterThan(0);
+    expect(r.months[0].jsa).toBe(Math.round((9555 / 7) * 24));
+    expect(r.events.map((e) => `${e.date} ${e.id}`)).toEqual(['2027-02-05 uc-first', '2027-07-09 jsa-ends']);
+    const total = r.months.reduce((s, m) => s + m.jsa, 0);
+    expect(Math.abs(total - 26 * 9555)).toBeLessThan(10);
+  });
+  it('starts the wait when savings fall to the upper limit', () => {
+    const r = runway({ ...base, savingsPence: 1750000, outgoings: out(100000), ucMonthlyPence: 60000 }, L);
+    expect(r.months.slice(0, 5).map((m) => m.uc > 0)).toEqual([false, false, false, true, true]);
+    expect(r.months[2].ucBand).toBe('reduced');
+  });
+  it('has no wait for benefits already in payment', () => {
+    const input: RunwayInput = { ...base, lastDay: '2026-09-30', today: '2026-12-24', savingsPence: 500000, outgoings: out(100000), ucMonthlyPence: 60000, jsa: 'yes', age: 40, benefitsInPayment: true };
+    const r = runway(input, L);
+    expect(r.months[0].uc).toBe(60000 - r.months[0].jsa);
+    // 182 days from 8 October 2026, not from today.
+    expect(r.events.find((e) => e.id === 'jsa-ends')?.date).toBe('2027-04-08');
+    expect(r.events.some((e) => e.id === 'uc-first')).toBe(false);
+  });
+
+  // GOV.UK: no New Style JSA at 16 hours a week or more, and 55p off Universal Credit for each £1 earned.
+  it('stops JSA and tapers Universal Credit when the new job starts', () => {
+    const input: RunwayInput = { ...base, savingsPence: 500000, outgoings: out(100000), ucMonthlyPence: 120000, jsa: 'yes', age: 40, job: { startDate: '2027-03-01', monthlyPence: 100000 } };
+    const r = runway(input, L, 'with_job');
+    expect(r.months[1].jsa).toBeGreaterThan(0);
+    expect(r.months[2].jsa).toBe(0);
+    // April: Universal Credit less 55% of March's pay, with no JSA to take off.
+    expect(r.months[3].uc).toBe(120000 - 55000);
+    expect(r.months[3].moneyIn).toBe(100000 + 65000);
+    // The other scenarios do not include the job.
+    expect(runway(input, L).months[3].uc).toBeGreaterThan(65000);
+  });
+
+  it('counts from today once the last paid day has passed', () => {
+    const input = { ...base, lastDay: '2026-09-30', savingsPence: 600000, outgoings: out(100000) };
+    expect(runway({ ...input, today: '2026-12-24' }, L)).toMatchObject({ start: '2026-12-24', monthsLasting: 6 });
+    expect(runway({ ...input, lastDay: '2027-01-31', today: '2026-12-24' }, L).start).toBe('2027-02-01');
   });
 
   it('essentials only lasts at least as long', () => {

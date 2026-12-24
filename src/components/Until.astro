@@ -1,0 +1,9 @@
+---
+// A temporary notice, such as a helpline's holiday closure. k is a date fact: the last day it applies.
+// The site is rebuilt every Monday, and a build after that day leaves the notice out.
+import { getFact } from '../lib/data.ts';
+
+interface Props { k: string }
+const current = String(getFact(Astro.props.k).value) >= new Date().toISOString().slice(0, 10);
+---
+{current && <slot />}

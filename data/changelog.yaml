@@ -1,4 +1,39 @@
 # Factual changes and corrections, newest first.
+- date: 2026-12-24
+  title: "A footer link contacted GitHub before readers opened it"
+  body: "The Report an error link in the footer goes to GitHub. In Chrome and some other browsers, this site loaded that page early: when the link came on screen on a phone, or when the pointer was over it on a computer. GitHub could see the reader’s IP address and which page they were on. The privacy page said this site loads nothing from other websites, and that was wrong. The link now loads only when you open it."
+  sources: []
+
+- date: 2026-12-24
+  title: "Runway calculator counted too much from benefits"
+  body: "The tool added New Style JSA and Universal Credit in full when a reader entered both. GOV.UK says Universal Credit goes down by the amount of the other benefit. The tool also paid both from day 1. The first Universal Credit payment usually takes around 5 weeks, and JSA can take up to 7 days to start. With a new job, both carried on unchanged. JSA now stops, and Universal Credit goes down by 55p for every £1 earned."
+  sources: [src.govuk-uc, src.govuk-uc-paid, src.govuk-uc-wages, src.govuk-jsa, src.govuk-jsa-eligibility]
+
+- date: 2026-12-24
+  title: "Runway calculator starts today if your last paid day has passed"
+  body: "The tool counted from your last paid day even if that was months ago, and showed your money running out too early. It now counts from today in that case."
+  sources: []
+
+- date: 2026-12-24
+  title: "Key dates tool checks the dates you enter"
+  body: "The tool gave a result for dates in an impossible order, such as a start date after the last day. It now asks you to check them. It says when your notice was shorter than the legal minimum, and what can still apply once the tribunal time limit has passed. It no longer asks for a date of birth, which it never used."
+  sources: [src.era-1996-s111, src.acas-time-limits]
+
+- date: 2026-12-24
+  title: "What you can claim if your employer is insolvent"
+  body: "The redundancy pay page now says what you can claim from the government if your employer is insolvent, and that you must apply for redundancy pay within 6 months of being dismissed."
+  sources: [src.govuk-insolvency, src.govuk-insolvency-amounts, src.govuk-insolvency-apply]
+
+- date: 2026-12-24
+  title: "How long early conciliation can last"
+  body: "The unfair dismissal page now gives the limit of 12 weeks and the time you have to claim afterwards. The same Acas page says you might only have 3 months less 1 day to contact Acas. For a job that ended on or after 1 October 2026 the Act says 6 months less 1 day, and the site uses the Act."
+  sources: [src.acas-ec-process, src.era-1996-s111]
+
+- date: 2026-12-24
+  title: "Weekly pay cap after 5 April 2027"
+  body: "The redundancy pay calculator used the current cap of £751 for later dates without saying so. It now says that this site does not have the next cap yet."
+  sources: [src.limits-order-2026]
+
 - date: 2026-12-20
   title: "Runway calculator headline was too low"
   body: "The number of months was always rounded down. Savings of £12,000 with £1,000 a month going out showed about 11 months, and now show about 12. The date the money runs out was right and has not changed."
@@ -41,7 +76,7 @@
 
 - date: 2026-12-10
   title: "Helplines checked"
-  body: "Numbers and opening times for Acas, Citizens Advice in England, Wales and Scotland, Samaritans, Shout, Breathing Space, CALL and the Labour Relations Agency were checked on each service's own site. Pregnant Then Screwed's pages show no advice line number, so none is listed."
+  body: "Numbers and opening times for Acas, Citizens Advice in England, Wales and Scotland, Samaritans, Shout, Breathing Space, CALL and the Labour Relations Agency were checked on each service’s own site. Pregnant Then Screwed’s pages show no advice line number, so none is listed."
   sources: [src.acas-helpline, src.citizens-advice-england, src.citizens-advice-wales, src.citizens-advice-scotland]
 
 - date: 2026-12-10
@@ -61,5 +96,5 @@
 
 - date: 2026-12-10
   title: "First facts checked"
-  body: "Redundancy pay, notice, Universal Credit savings, New Style JSA, Support for Mortgage Interest, Breathing Space, parents' protection and Employment Rights Act 2025 dates checked against GOV.UK and Acas."
+  body: "Redundancy pay, notice, Universal Credit savings, New Style JSA, Support for Mortgage Interest, Breathing Space, parents’ protection and Employment Rights Act 2025 dates checked against GOV.UK and Acas."
   sources: [src.govuk-redundancy-pay, src.govuk-uc-savings, src.acas-era-2025]

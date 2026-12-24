@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { TOOL_PAGES } from '../../lib/tool-pages.ts';
 import { relatedPages } from '../../lib/related.ts';
+import Cite from '../../components/Cite.astro';
 import Fact from '../../components/Fact.astro';
 import FactsData from '../../components/FactsData.astro';
 import { Refs } from '../../lib/refs.ts';
@@ -54,7 +55,7 @@ const page = TOOL_PAGES['/money/runway/'];
       <legend>Dates</legend>
       <div class="field">
         <label for="rw-last">Last day your employer pays you</label>
-        <span class="hint" id="rw-last-h">Your projection starts the day after.</span>
+        <span class="hint" id="rw-last-h">Your projection starts the day after, or today if that day has passed.</span>
         <input type="date" id="rw-last" aria-describedby="rw-last-h">
       </div>
       <div class="field">
@@ -92,8 +93,8 @@ const page = TOOL_PAGES['/money/runway/'];
         <div class="money"><input type="text" inputmode="decimal" id="rw-savings-other"></div>
       </div>
       <div class="tick"><label><input type="checkbox" id="rw-couple"> I would claim benefits as a couple</label></div>
-      <div class="field">
-        <label for="rw-partner-savings">Your partner's savings</label>
+      <div class="field" id="rw-partner" hidden>
+        <label for="rw-partner-savings">Your partner’s savings</label>
         <span class="hint" id="rw-ps-h">Used only for the Universal Credit savings test.</span>
         <div class="money"><input type="text" inputmode="decimal" id="rw-partner-savings" aria-describedby="rw-ps-h"></div>
       </div>
@@ -102,7 +103,7 @@ const page = TOOL_PAGES['/money/runway/'];
     <fieldset>
       <legend>Money that keeps coming in each month</legend>
       <div class="field">
-        <label for="rw-partner-pay">Partner's take-home pay</label>
+        <label for="rw-partner-pay">Partner’s take-home pay</label>
         <div class="money"><input type="text" inputmode="decimal" id="rw-partner-pay"></div>
       </div>
       <div class="field">
@@ -114,23 +115,23 @@ const page = TOOL_PAGES['/money/runway/'];
 
     <fieldset>
       <legend>Monthly outgoings</legend>
-      <p class="hint">Tick "essential" for costs you cannot cut. The tool also shows a scenario with essentials only.</p>
+      <p class="hint">Tick “essential” for costs you cannot cut. The tool also shows a scenario with essentials only.</p>
       {outgoings.map(([id, label, essential]) => (
         <div class="field row" data-out={id} data-label={label}>
           <div>
             <label for={'rw-o-' + id}>{label}</label>
             <div class="money"><input type="text" inputmode="decimal" id={'rw-o-' + id}></div>
           </div>
-          <div class="tick"><label><input type="checkbox" id={'rw-e-' + id} checked={essential}> Essential</label></div>
+          <div class="tick"><label><input type="checkbox" id={'rw-e-' + id} checked={essential}> <span>Essential<span class="vh">: {label}</span></span></label></div>
         </div>
       ))}
     </fieldset>
 
     <fieldset id="rw-benefits">
       <legend>Benefits</legend>
-      <div class="field radios" role="radiogroup" aria-labelledby="rw-jsa-q">
-        <span class="q" id="rw-jsa-q">Will you get New Style Jobseeker's Allowance (JSA)?</span>
-        <span class="hint">New Style JSA lasts up to <Fact k="jsa.max_days" refs={R} />. Savings and a partner's income do not affect it in this tool.</span>
+      <div class="field radios" role="radiogroup" aria-labelledby="rw-jsa-q" aria-describedby="rw-jsa-h">
+        <span class="q" id="rw-jsa-q">Will you get New Style Jobseeker’s Allowance (JSA)?</span>
+        <span class="hint" id="rw-jsa-h">New Style JSA lasts up to <Fact k="jsa.max_days" refs={R} />. Your savings and your partner’s savings or income do not affect it. Your earnings or a pension can.<Cite s="src.govuk-jsa-guidance" refs={R} /></span>
         <label><input type="radio" name="jsa" value="yes"> Yes</label>
         <label><input type="radio" name="jsa" value="no"> No</label>
         <label><input type="radio" name="jsa" value="unsure" checked> Not sure</label>
@@ -142,9 +143,10 @@ const page = TOOL_PAGES['/money/runway/'];
       </div>
       <div class="field">
         <label for="rw-uc">Universal Credit each month, from a benefits calculator</label>
-        <span class="hint" id="rw-uc-h">Use the amount for someone with savings under <Fact k="uc.savings_lower" refs={R} />. The tool applies the savings reduction of <Fact k="uc.tariff_amount" refs={R} /> a month for every <Fact k="uc.tariff_step" noref /> over that, and stops it above <Fact k="uc.savings_upper" refs={R} />.</span>
+        <span class="hint" id="rw-uc-h">Use the amount for someone with savings under <Fact k="uc.savings_lower" refs={R} /> and no New Style JSA. The tool takes off any New Style JSA, and the reduction for savings.</span>
         <div class="money"><input type="text" inputmode="decimal" id="rw-uc" aria-describedby="rw-uc-h"></div>
       </div>
+      <div class="tick"><label><input type="checkbox" id="rw-already"> I already get these benefits</label></div>
       <div class="field radios" role="radiogroup" aria-labelledby="rw-h-q">
         <span class="q" id="rw-h-q">Your home</span>
         <label><input type="radio" name="housing" value="rent"> I rent</label>
@@ -166,14 +168,13 @@ const page = TOOL_PAGES['/money/runway/'];
     </fieldset>
 
     <div class="tick"><label><input type="checkbox" id="rw-save"> Save my numbers on this device</label></div>
-    <p class="err" id="rw-err" role="alert"></p>
     <div class="btns">
       <button class="btn" type="submit">Work out my runway</button>
       <button class="btn btn2" type="button" id="rw-clear" hidden>Clear my data</button>
     </div>
   </form>
 
-  <div id="rw-out" class="results" aria-live="polite" tabindex="-1">
+  <div id="rw-out" class="results" role="region" aria-label="Your runway" tabindex="-1">
     <noscript><p>The calculator needs JavaScript. The worksheet below has the same steps on paper.</p></noscript>
   </div>
 
@@ -191,8 +192,11 @@ const page = TOOL_PAGES['/money/runway/'];
 
   <h2>What the tool counts</h2>
   <ul>
-    <li>New Style Jobseeker's Allowance (JSA), if you say you will get it. That is up to <Fact k="jsa.weekly_rate_under_25" refs={R} /> a week under <Fact k="jsa.age_threshold" noref />, or <Fact k="jsa.weekly_rate_25_plus" noref /> from <Fact k="jsa.age_threshold" noref />, for up to <Fact k="jsa.max_days" noref />.</li>
-    <li>Your savings and lump sums together, for the Universal Credit savings test. Between <Fact k="uc.savings_lower" refs={R} /> and <Fact k="uc.savings_upper" noref />, Universal Credit falls by <Fact k="uc.tariff_amount" noref /> a month for every <Fact k="uc.tariff_step" noref /> or part of it.</li>
+    <li>New Style Jobseeker’s Allowance (JSA), if you say you will get it. That is up to <Fact k="jsa.weekly_rate_under_25" refs={R} /> a week under <Fact k="jsa.age_threshold" noref />, or <Fact k="jsa.weekly_rate_25_plus" noref /> from <Fact k="jsa.age_threshold" noref />, for up to <Fact k="jsa.max_days" noref />. It can take up to <Fact k="jsa.start_wait_days" noref /> to start.</li>
+    <li>Your savings and lump sums together, for the Universal Credit savings test. Between <Fact k="uc.savings_lower" refs={R} /> and <Fact k="uc.savings_upper" noref />, Universal Credit falls by <Fact k="uc.tariff_amount" noref /> a month for every <Fact k="uc.tariff_step" noref /> or part of it. Over <Fact k="uc.savings_upper" noref />, it is not paid.</li>
+    <li>The wait for Universal Credit. The first payment usually takes <Fact k="uc.first_payment_weeks" refs={R} />.</li>
+    <li>New Style JSA and Universal Credit together. Your Universal Credit goes down by the amount of your New Style JSA.<Cite s="src.govuk-uc" refs={R} /></li>
+    <li>A new job, if you add one. New Style JSA stops, because you cannot usually get it if you work <Fact k="jsa.hours_limit" refs={R} /> or more a week. Universal Credit goes down by <Fact k="uc.taper_percent" refs={R} />.</li>
     <li>If you own your home, the date a Support for Mortgage Interest loan can start. That is after <Fact k="smi.wait_months" refs={R} /> of Universal Credit in a row.</li>
   </ul>
 

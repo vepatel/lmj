@@ -73,7 +73,8 @@ const jsonld = structuredData({
 
 const speculation = {
   prerender: [{ source: 'document', where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.md' } }] }, eagerness: 'moderate' }],
-  prefetch: [{ source: 'document', where: { selector_matches: '.mainlinks a' }, eagerness: 'eager' }],
+  // This site's own pages only. Loading another website early would show it who is reading, and which page.
+  prefetch: [{ source: 'document', where: { and: [{ href_matches: '/*' }, { selector_matches: '.mainlinks a' }] }, eagerness: 'eager' }],
 };
 
 const sam = getFact('helpline.samaritans_number');
