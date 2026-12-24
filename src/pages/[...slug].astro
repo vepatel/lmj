@@ -7,6 +7,7 @@ import Answer from '../components/Answer.astro';
 import Steps from '../components/Steps.astro';
 import Deadline from '../components/Deadline.astro';
 import NotYou from '../components/NotYou.astro';
+import Until from '../components/Until.astro';
 import RedundancyCalc from '../components/RedundancyCalc.astro';
 import RedundancyExample from '../components/RedundancyExample.astro';
 import { DRAFT, getFact } from '../lib/data.ts';
@@ -43,5 +44,5 @@ const usesUnverified = (fm.factsUsed ?? []).some((u: { key: string; date?: strin
   extraSources={d.sources}
   usesUnverified={usesUnverified}
 >
-  <Content components={{ Fact, Cite, Answer, Steps, Deadline, NotYou, RedundancyCalc, RedundancyExample }} />
+  <Content components={{ Fact, Cite, Answer, Steps, Deadline, NotYou, Until, RedundancyCalc, RedundancyExample }} />
 </Layout>

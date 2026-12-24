@@ -1,6 +1,6 @@
 // Weekly source check. Run: node scripts/watch-sources.ts [--issues]
 // GOV.UK pages: asks the GOV.UK Content API for public_updated_at and compares it with last_checked.
-// Other pages: hashes the visible text and compares it with the hash from the last run.
+// Other pages: hashes the text of the main part of the page and compares it with the hash from the last run.
 //
 // What gets an issue (with --issues), unless an open issue already has that title:
 // - changed: the GOV.UK page was updated after last_checked, or the page text changed.
@@ -12,12 +12,16 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { sources, facts } from '../src/lib/data.ts';
 import { createIssue, ensureLabels, openIssueTitles, summary } from './github.ts';
+import { pageText } from './page-text.ts';
 
 const STATE = 'data/source-hashes.json';
 const UNREACHABLE_WEEKS = 4;
 const UA = 'Mozilla/5.0 (compatible; source-check)';
 
-type State = Record<string, { hash?: string; misses?: number }>;
+// Raise this when pageText changes, so the next run records new hashes instead of reporting every page.
+const METHOD = 2;
+
+type State = Record<string, { hash?: string; url?: string; method?: number; misses?: number }>;
 // Older runs stored a plain hash string per source.
 const raw: Record<string, unknown> = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
 const stored: State = Object.fromEntries(
@@ -48,14 +52,7 @@ async function govukUpdated(url: string): Promise<string | null> {
   return null;
 }
 
-function textHash(html: string): string {
-  const text = html
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return createHash('sha256').update(text).digest('hex');
-}
+const textHash = (html: string) => createHash('sha256').update(pageText(html)).digest('hex');
 
 function missed(id: string, url: string, detail: string) {
   const weeks = (stored[id]?.misses ?? 0) + 1;
@@ -86,10 +83,12 @@ for (const s of sources) {
     }
     if (!r.ok) { missed(s.id, s.url, `The site answered HTTP ${r.status}.`); continue; }
     const h = textHash(await r.text());
-    if (stored[s.id]?.hash && stored[s.id].hash !== h) {
+    // A new address or a new way of hashing starts a new baseline.
+    const before = stored[s.id];
+    if (before?.hash && before.method === METHOD && before.url === s.url && before.hash !== h) {
       findings.push({ id: s.id, url: s.url, kind: 'changed', detail: 'The page text changed since the last check.' });
     }
-    next[s.id] = { hash: h, misses: 0 };
+    next[s.id] = { hash: h, url: s.url, method: METHOD, misses: 0 };
   } catch (e) {
     missed(s.id, s.url, `The site did not answer (${e instanceof Error ? e.message : String(e)}).`);
   }

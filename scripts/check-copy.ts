@@ -1,5 +1,5 @@
 // Writing-rules check. Run: node scripts/check-copy.ts
-// Scans page prose, interface strings and the changelog for dashes, banned words and phrases,
+// Scans page prose and interface strings for dashes, banned words and phrases,
 // ", then", exclamation marks and sentences that start with And, But or Because.
 // Exact titles of laws and services go in data/copy-allowlist.txt. A person decides edge cases.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -49,7 +49,6 @@ function prose(file: string, text: string): string {
       .filter((s) => /[a-z]{3,} [a-z]{3,}/i.test(s.replace(/\$\{[^}]*\}/g, '')))
       .join('\n').replace(/\$\{[^}]*\}/g, ' X ');
   }
-  if (file.endsWith('.yaml')) t = (t.match(/^\s*(title|body):.*$/gm) ?? []).join('\n');
   t = t.replace(/^---[\s\S]*?\n---/, (fm) => (fm.match(/^(title|description|nav):.*$/gm) ?? []).join('\n'));
   t = t.replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<[^>]+>/g, ' ')
@@ -69,7 +68,6 @@ const targets = [
   ...files('src/islands', /\.ts$/),
   'src/lib/rules/key-dates.ts',
   'src/lib/rules/runway.ts',
-  'data/changelog.yaml',
 ];
 
 const problems: string[] = [];

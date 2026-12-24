@@ -14,7 +14,6 @@ function load<T>(name: string): T {
 
 export const facts: Fact[] = load<Fact[]>('facts.yaml');
 export const sources: Source[] = load<Source[]>('sources.yaml');
-export const changelog = load<{ date: string; title: string; body: string; sources: string[] }[]>('changelog.yaml');
 
 export const sourceById = new Map(sources.map((s) => [s.id, s]));
 

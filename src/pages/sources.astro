@@ -23,7 +23,7 @@ const page = TOOL_PAGES['/sources/'];
   kind="info"
   section={SECTIONS.about}
 >
-  <p>Every page ends with a numbered list of its sources. This page lists all of them. Where sources disagree, the legislation decides, and the disagreement is logged on the <a href="/changelog/">changes page</a>.</p>
+  <p>Every page ends with a numbered list of its sources. This page lists all of them. Where sources disagree, the legislation decides.</p>
   {tiers.map(([tier, heading, text]) => {
     const list = shown.filter((s) => s.tier === tier);
     return list.length > 0 && (

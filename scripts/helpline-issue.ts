@@ -29,7 +29,7 @@ const manual = sources.filter((s) => s.watch === 'manual').map((s) => {
 });
 
 const title = `Helpline check: ${longDate(today)}`;
-const body = `Check each number and its opening hours on the service's own site. Update \`last_checked\` in \`data/facts.yaml\` for each one, and add a changelog entry if anything changed.\n\n${lines.join('\n')}\n` +
+const body = `Check each number and its opening hours on the service's own site. Update \`last_checked\` in \`data/facts.yaml\` for each one.\n\n${lines.join('\n')}\n` +
   (manual.length ? `\n## Sources that block automated checks\n\nThe weekly source check cannot read these sites. Open each one and confirm it still says what the site cites it for, then update \`last_checked\` in \`data/sources.yaml\`.\n\n${manual.join('\n')}\n` : '');
 
 if (process.argv.includes('--issue')) {

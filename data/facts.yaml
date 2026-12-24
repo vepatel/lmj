@@ -54,7 +54,7 @@
 - key: redundancy.multiplier_lower
   value: 0.5
   unit: multiplier
-  display: "half a week's pay"
+  display: "half a week’s pay"
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
@@ -66,7 +66,7 @@
 - key: redundancy.multiplier_middle
   value: 1
   unit: multiplier
-  display: "1 week's pay"
+  display: "1 week’s pay"
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
@@ -78,7 +78,7 @@
 - key: redundancy.multiplier_upper
   value: 1.5
   unit: multiplier
-  display: "1 and a half weeks' pay"
+  display: "1 and a half weeks’ pay"
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
@@ -314,7 +314,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-03-31
   notes: "Acas gives the month only. Add the day once the commencement regulations set it."
 
@@ -326,7 +326,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
 
 # Tribunal and unfair dismissal
@@ -500,7 +500,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-12-31
 
 # Parents
@@ -535,7 +535,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
 
 - key: parents.spp_service_weeks
@@ -558,7 +558,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-03-31
 
 - key: unions.join_notice_from
@@ -569,9 +569,9 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-01-31
-  notes: "A law firm said no date was set. Acas, updated 4 December 2026, gives 1 January 2027. Logged in the changelog."
+  notes: "A law firm said no date was set. Acas, updated 4 December 2026, gives 1 January 2027."
 
 # Universal Credit
 - key: uc.savings_lower
@@ -631,6 +631,58 @@
   review_by: 2027-04-05
   notes: "GOV.UK lists redundancy pay as a change to report under savings but does not state the rule. Find the DWP Advice for Decision Making chapter."
 
+# Universal Credit payments
+- key: uc.first_payment_weeks
+  value: 5
+  unit: weeks
+  display: "around 5 weeks"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-paid
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: it usually takes around 5 weeks to get the first payment."
+
+- key: uc.advance_repay_months
+  value: 24
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-advance
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: you must usually pay back the advance within 24 months, usually starting from the first payment."
+
+- key: uc.reduced_by_jsa
+  value: true
+  unit: boolean
+  display: "taken off in full"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: Universal Credit is reduced by an amount equal to the other benefit's payment. The JSA eligibility page says New Style JSA reduces it."
+
+- key: uc.taper_percent
+  value: 55
+  unit: percent
+  display: "55p for every £1 you earn"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-uc-wages
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "Work allowances of £427 or £710 a month apply to some people with a child or a health condition. The tool leaves them out."
+
 # New Style JSA
 - key: jsa.max_days
   value: 182
@@ -640,7 +692,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
 
 - key: jsa.weekly_rate_under_25
@@ -651,7 +703,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
 
 - key: jsa.weekly_rate_25_plus
@@ -662,7 +714,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
 
 - key: jsa.age_threshold
@@ -673,8 +725,45 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
+
+- key: jsa.start_wait_days
+  value: 7
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: you may have to wait up to 7 days after applying for JSA to start."
+
+- key: jsa.first_payment_weeks
+  value: 2
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: up to 2 weeks after JSA starts to get the first payment."
+
+- key: jsa.hours_limit
+  value: 16
+  unit: hours
+  display: "16 hours"
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-jsa-eligibility
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: you cannot usually get New Style JSA if you work this many hours a week or more."
 
 - key: jsa.ni_years
   value: "2 to 3 years"
@@ -684,9 +773,9 @@
   effective_to: null
   source: src.govuk-jsa-eligibility
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-03
-  notes: "GOV.UK: usually Class 1 contributions in the previous 2 tax years. The tax years used change on 3 January 2027."
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "GOV.UK: usually Class 1 contributions for the previous 2 tax years. Claims on or after 3 January 2027 use 6 April 2024 to 5 April 2026. Both sets fall within this range."
 
 - key: breathing_space.crisis_extra_days
   value: 30
@@ -1001,7 +1090,7 @@
   effective_to: null
   source: src.acas-settlement
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2026-12-24
   review_by: 2027-04-05
   notes: "Acas recommends allowing at least this many days. It does not say calendar or working days."
 
@@ -1029,3 +1118,76 @@
   last_checked: 2026-12-19
   review_by: 2027-04-05
   notes: "TPR warns about offers to release pension cash before this age."
+
+# Employer insolvency
+- key: insolvency.apply_months
+  value: 6
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-insolvency-apply
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+  notes: "For redundancy pay. GOV.UK gives no deadline for statutory notice pay on this page."
+
+- key: insolvency.max_wage_weeks
+  value: 8
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-insolvency-amounts
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+
+- key: insolvency.max_holiday_weeks
+  value: 6
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-insolvency-amounts
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-04-05
+
+# Acas early conciliation
+- key: conciliation.max_weeks
+  value: 12
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-ec-process
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-03-31
+  notes: "The same Acas page says you might only have 3 months less 1 day to contact Acas. For a job that ended on or after 1 October 2026, section 111 says 6 months less 1 day. The site uses the Act."
+
+- key: conciliation.claim_months_after
+  value: 1
+  unit: months
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-ec-process
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-03-31
+  notes: "Acas: at least 1 month from the date you received the certificate."
+
+# Temporary helpline closures. <Until> leaves the notice out once the date has passed.
+- key: closures.pts_advice_line_to
+  value: 2027-01-03
+  unit: date
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.pts-support
+  status: verified
+  last_checked: 2026-12-24
+  review_by: 2027-01-03
+  notes: "Closed from 18 December 2026."

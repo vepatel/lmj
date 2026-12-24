@@ -5,7 +5,7 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;border-top:6px solid var(--accent)}
+body{margin:0;background:var(--bg);color:var(--text);overflow-wrap:break-word;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;border-top:6px solid var(--accent)}
 .wrap{max-width:40rem;margin:0 auto;padding:0 20px}
 a{color:var(--accent);text-underline-offset:.15em}
 a:hover{color:var(--accent-hover)}
@@ -18,18 +18,21 @@ a:hover{color:var(--accent-hover)}
 .wordmark span{color:var(--muted);font-weight:500}
 .hdr a.talk{padding:10px 0;font-weight:600}
 
+h1,h2,h3{text-wrap:balance}
 h1{font-size:32px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:20px 0 8px}
 h2{font-size:21px;font-weight:700;line-height:1.25;margin:28px 0 8px}
 h3{font-size:18px;font-weight:700;margin:20px 0 6px}
 p,ul,ol{margin:0 0 12px}
 li{margin:4px 0}
 .meta{font-size:14px;color:var(--muted);margin:0 0 4px}
-.crumb{font-size:14px;margin:16px 0 0}
-.crumb a{display:inline-block;padding:10px 0}
+.crumb{font-size:14px;margin:14px 0 0}
+.crumb a,footer.site nav a{display:inline-flex;align-items:center;min-height:44px}
 .label{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin:24px 0 4px}
 .answer>p:nth-child(2){font-size:20px;font-weight:600;line-height:1.4}
 .fig,td,th,.num{font-variant-numeric:tabular-nums}
 sup.ref{font-size:.7em;line-height:0;white-space:nowrap}
+/* A word joiner, so a marker never starts a line on its own. */
+sup.ref::before{content:"\2060"}
 sup.ref a{padding:0 1px}
 blockquote{margin:0 0 12px;padding:2px 0 2px 14px;border-left:2px solid var(--border)}
 blockquote p{margin:0}
@@ -66,12 +69,14 @@ blockquote p{margin:0}
 .block strong{display:block;color:var(--accent);font-size:18px}
 .block:hover strong{color:var(--accent-hover)}
 .inline-links{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 16px}
+.inline-links li{margin:0}
 .inline-links a{display:inline-block;padding:10px 0}
 
 .check{list-style:none;padding:0;margin:0}
-.check li{border-top:1px solid var(--rule);margin:0}
+.check li{display:flex;gap:16px;border-top:1px solid var(--rule);margin:0}
 .check li:last-child{border-bottom:1px solid var(--rule)}
-.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.check label{flex:1;display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.check li>a{min-width:44px;padding:12px 0;text-align:right}
 .check input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
 .count{font-size:14px;color:var(--muted)}
 
@@ -86,35 +91,42 @@ input[type=text],input[type=date],input[type=number],select{font:inherit;width:1
 .money{position:relative;max-width:20rem}
 .money::before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .money input{padding-left:24px}
-.row{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:end}
+.row{display:grid;grid-template-columns:minmax(0,20rem) auto;justify-content:start;gap:8px 12px;align-items:end}
 .radios label,.tick label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
-.radios input,.tick input{width:22px;height:22px;accent-color:var(--accent)}
-.err{font-weight:700}
-.err:empty{display:none}
+.radios input,.tick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--accent)}
+.ferr{font-weight:700;margin:4px 0 6px}
+input[aria-invalid=true]{border:3px solid var(--text)}
 
 table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
 th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--rule);vertical-align:top}
 th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:400}
+caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:4px}
 .bar{height:6px;background:var(--accent);border-radius:2px;margin-top:4px}
 .scroll{overflow-x:auto}
 .headline{font-size:42px;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:4px 0 8px}
-.results{min-height:6rem}
+.results{scroll-margin-top:12px}
 details{margin:16px 0}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent)}
+details.box{padding:4px 16px}
+/* No display:flex here: it removes the arrow that shows the section opens. */
+summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--accent)}
 dl.kd{margin:0}
 dl.kd>div{border-top:1px solid var(--rule);padding:12px 0}
 dl.kd dt{font-weight:700}
 dl.kd dd{margin:0}
 
-footer.site{border-top:2px solid var(--text);margin-top:40px;padding:16px 20px 40px;font-size:14px;color:var(--muted)}
+footer.site{margin-top:40px;padding-bottom:40px;font-size:14px;color:var(--muted)}
+footer.site::before{content:"";display:block;border-top:2px solid var(--text);margin-bottom:16px}
 footer.site p{margin:0 0 10px}
-footer.site a{display:inline-block;padding:6px 0}
-footer.site nav{display:flex;flex-wrap:wrap;gap:0 16px;margin:6px 0 10px}
-footer.site nav a{padding:10px 0}
+/* Padding on an inline link makes it easier to tap without moving the lines apart. */
+footer.site p a{padding:13px 0}
+footer.site nav{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 6px}
 
 @media (min-width:48rem){.blocks{grid-template-columns:1fr 1fr}}
+@media (forced-colors:active){.bar{background:CanvasText}}
 @media print{
   body{border-top:0;font-size:12pt}
+  details::details-content{content-visibility:visible;block-size:auto}
   .noprint,.skip,footer.site nav,.btns,form{display:none}
   a{color:#000}
   .refs{background:none;padding:0}

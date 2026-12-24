@@ -7,7 +7,6 @@ import { serviceEndWithMinimumNotice, statutoryNoticeWeeks } from './notice.ts';
 
 export type KeyDatesInput = {
   startDate?: string;
-  dateOfBirth?: string;
   noticeDate?: string;
   lastDay?: string;
   today: string;
@@ -39,13 +38,16 @@ export function keyDates(input: KeyDatesInput, L: FactLookup): KeyItem[] {
       // The Act counts the months beginning with the last day, so the limit is the months less 1 day.
       // It runs from the day the job ended, with no added notice (Employment Rights Act 1996, sections 97 and 111).
       const date = addDays(addMonths(lastDay, months), -1);
+      const counted = `The law counts ${months} months beginning with your last day, which is ${months} months less 1 day.`;
       out.push({
         id: 'tribunal',
         kind: 'deadline',
         date,
         daysLeft: diffDays(today, date),
         title: 'Tribunal time limit for most claims',
-        detail: `Contact Acas for early conciliation before this date. The law counts ${months} months beginning with your last day, which is ${months} months less 1 day.`,
+        detail: date < today
+          ? `${counted} If you contacted Acas in time, your limit is later than this. A tribunal can accept a late claim only in limited cases. Acas can tell you more.`
+          : `Contact Acas for early conciliation on or before this date. ${counted} If you have already contacted Acas, your limit may be later.`,
         facts: ['tribunal.time_limit_months'],
         factDate: lastDay,
       });
@@ -120,15 +122,29 @@ export function keyDates(input: KeyDatesInput, L: FactLookup): KeyItem[] {
     try {
       const weeks = statutoryNoticeWeeks(startDate, noticeDate, L);
       const date = addDays(noticeDate, weeks * 7);
-      out.push({
-        id: 'notice',
-        kind: 'deadline',
-        date,
-        daysLeft: diffDays(today, date),
-        title: `Statutory minimum notice: ${count(weeks, 'week')}`,
-        detail: 'If your employer gave the legal minimum, your notice runs at least to this date. Your contract may give more.',
-        facts: ['notice.weeks_under_2_years', 'notice.weeks_per_year', 'notice.max_weeks'],
-      });
+      const short = lastDay !== undefined && lastDay < date;
+      if (weeks === 0) {
+        out.push({
+          id: 'notice',
+          kind: 'status',
+          title: 'You do not have the service for statutory notice',
+          detail: `Statutory notice starts once you have worked ${count(L('notice.min_service_months'), 'month')}. Your contract may still give you notice.`,
+          facts: ['notice.min_service_months'],
+        });
+      } else {
+        out.push({
+          id: 'notice',
+          kind: 'deadline',
+          date,
+          daysLeft: diffDays(today, date),
+          title: `Statutory minimum notice: ${count(weeks, 'week')}`,
+          detail: short
+            ? 'The legal minimum notice runs to this date. Your last day is earlier, so you got less than the minimum.'
+            : 'If your employer gave the legal minimum, your notice runs at least to this date. Your contract may give more.',
+          facts: ['notice.weeks_under_2_years', 'notice.weeks_per_year', 'notice.max_weeks'],
+          ...(short ? { link: { href: '/money/notice-and-holiday-pay/', text: 'Notice and pay instead of notice' } } : {}),
+        });
+      }
     } catch {
       /* a notice fact is missing, so this item is left out */
     }

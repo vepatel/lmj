@@ -12,20 +12,20 @@ export function markerHtml(n: string, mid?: string): string {
 /** Title in quotes, or in italics for Acts and orders written as *Act*, section n. */
 function titleHtml(t: string): string {
   if (t.startsWith('*')) return esc(t).replace(/\*([^*]+)\*/g, '<i>$1</i>');
-  return `&ldquo;${esc(t)}.&rdquo;`;
+  return `&ldquo;${esc(t)}${/[?!.]$/.test(t) ? '' : '.'}&rdquo;`;
 }
 
-function siteOf(url: string): string {
-  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+/** The address with a place to break after each slash, so a year or section number stays in one piece. */
+function urlHtml(url: string): string {
+  return esc(url).replace(/([^/:])\/(?=.)/g, '$1/<wbr>');
 }
 
-/** Publisher. Title. site. URL. Updated date if shown. Checked date. */
+/** Publisher. Title. URL. Updated date if shown. Checked date. */
 export function referenceHtml(s: Source): string {
   const parts = [
     `${esc(s.publisher)}.`,
     s.title.startsWith('*') ? `${titleHtml(s.title)}.` : titleHtml(s.title),
-    `${esc(siteOf(s.url))}.`,
-    `<a href="${esc(s.url)}">${esc(s.url)}</a>.`,
+    `<a href="${esc(s.url)}">${urlHtml(s.url)}</a>.`,
   ];
   if (s.page_updated) parts.push(`Updated ${longDate(s.page_updated)}.`);
   parts.push(s.last_checked ? `Checked ${longDate(s.last_checked)}.` : 'Not yet checked.');

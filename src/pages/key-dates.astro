@@ -17,6 +17,7 @@ const page = TOOL_PAGES['/key-dates/'];
   appliesTo={['england', 'wales', 'scotland']}
   lastChecked={page.lastChecked}
   reviewBy={page.reviewBy}
+  updated={page.updated}
   searchTitle="Tribunal deadline and notice period calculator"
   related={await relatedPages('start', '/key-dates/')}
   kind="tool"
@@ -43,25 +44,20 @@ const page = TOOL_PAGES['/key-dates/'];
       <label for="kd-start">Date you started this job</label>
       <input type="date" id="kd-start">
     </div>
-    <div class="field">
-      <label for="kd-dob">Date of birth</label>
-      <span class="hint" id="kd-dob-h">Optional. Used for redundancy pay on the redundancy pay page.</span>
-      <input type="date" id="kd-dob" aria-describedby="kd-dob-h">
-    </div>
     <div class="tick"><label><input type="checkbox" id="kd-save"> Save my dates on this device</label></div>
-    <p class="err" id="kd-err" role="alert"></p>
     <div class="btns">
       <button class="btn" type="submit">Show my dates</button>
       <button class="btn btn2" type="button" id="kd-clear" hidden>Clear my dates</button>
     </div>
   </form>
-  <div id="kd-out" class="results" aria-live="polite">
+  <div id="kd-out" class="results" role="region" aria-label="Your dates" tabindex="-1">
     <noscript><p>This tool needs JavaScript. The rules are listed below.</p></noscript>
   </div>
 
   <h2>The rules the tool uses</h2>
   <ul>
-    <li>Unfair dismissal: most claims need <Fact k="unfair_dismissal.qualifying_months" date="2026-12-31" refs={R} /> of service if your job ends before <Fact k="unfair_dismissal.six_months_from" noref />, and <Fact k="unfair_dismissal.qualifying_months" refs={R} /> if it ends on or after that date.</li>
+    <li>Unfair dismissal: most claims need <Fact k="unfair_dismissal.qualifying_months" date="2026-12-31" noref /> of service if your job ends before <Fact k="unfair_dismissal.six_months_from" noref />, and <Fact k="unfair_dismissal.qualifying_months" refs={R} /> if it ends on or after that date.</li>
+    <li>If you contact Acas in time, the limit pauses during early conciliation, so it can be later than the tool shows.<Cite s="src.acas-time-limits" refs={R} /> For unfair dismissal, a tribunal can accept a late claim only if it was not reasonably practicable to claim in time.<Cite s="src.era-1996-s111" refs={R} /></li>
     <li>Statutory redundancy pay needs <Fact k="redundancy.qualifying_service_years" refs={R} /> of service. You have <Fact k="redundancy.claim_months" refs={R} /> from your last day to claim it.</li>
     <li>Your first and last days of work both count as service.<Cite s="src.era-1996-s211" refs={R} /> If your employer gave less than the legal minimum notice, the missing notice can count too.<Cite s="src.era-1996-s97,src.era-1996-s145" refs={R} /></li>
     <li>Statutory notice from your employer is <Fact k="notice.weeks_under_2_years" refs={R} /> once you have worked <Fact k="notice.min_service_months" noref />. From <Fact k="notice.per_year_from_years" noref /> of service it is <Fact k="notice.weeks_per_year" noref /> for each full year, up to <Fact k="notice.max_weeks" noref />.</li>

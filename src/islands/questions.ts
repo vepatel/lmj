@@ -21,8 +21,8 @@ function read(): Answers {
   return a;
 }
 
-function link(href: string, text: string): string {
-  return published.has(href) ? `<a href="${href}">${esc(text)}</a>` : '';
+function link(href: string, text: string, part = ''): string {
+  return published.has(href) ? `<a href="${href}${part}">${esc(text)}</a>` : '';
 }
 
 function notes(a: Answers): string[] {
@@ -33,19 +33,19 @@ function notes(a: Answers): string[] {
   if (a.stage === 'at-risk') n.push(`You are still employed, so ask how people are being chosen and about other jobs. ${link('/rights/redundancy-process/', 'The redundancy process')}`);
   if (a.stage === 'notice') n.push(`Check your notice period, your last day and your holiday pay. ${link('/money/notice-and-holiday-pay/', 'Notice and holiday pay')}`);
   if (a.stage === 'left') n.push(`The time limit for most claims runs from your last day. ${link('/key-dates/', 'Work out your key dates')}`);
-  if (a.stage === 'bust') n.push(`A page for people whose employer has gone bust is planned. Acas can help in the meantime. ${link('/support/', 'Free help')}`);
+  if (a.stage === 'bust') n.push(`If your employer is insolvent, you can apply to the government for redundancy pay, unpaid wages, holiday pay and notice pay. ${link('/money/redundancy-pay/', 'What you can claim and by when', '#employer-insolvent')}`);
   if (a.contract && a.contract !== 'employee') n.push(`Statutory redundancy pay is for employees. Acas can tell you which rights you have. ${link('/money/redundancy-pay/', 'Redundancy pay')}`);
   if (a.employer === 'public') n.push(`Ask your pension scheme what happens when you leave. ${link('/money/pensions/', 'Pensions')}`);
   if (a.parent === 'yes') n.push(`You may have priority for other jobs during a protected period. ${link('/parents/', 'Pregnant or a new parent')}`);
   if (a.union === 'recognised') n.push(`There is a recognised union where you work. A union may not help with a problem that started before you joined. ${link('/unions/', 'Unions and reps')}`);
-  if (a.visa === 'yes') n.push('A page for sponsored visa holders is planned.');
+  if (a.visa === 'yes') n.push('To work for a different employer on a Skilled Worker visa, you must apply to update your visa first. <a href="https://www.gov.uk/skilled-worker-visa/update-your-visa-if-you-change-job-or-employer">GOV.UK explains how</a>. This site does not cover what happens to a visa when a job ends. <a href="https://www.gov.uk/find-an-immigration-adviser">Find an immigration adviser on GOV.UK</a>');
   return n;
 }
 
 function show(a: Answers) {
   const list = notes(a);
   out.innerHTML = list.length
-    ? `<h3>What applies to you</h3><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>`
+    ? `<h2>What applies to you</h2><ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>`
     : '<p>Nothing extra applies from your answers. The list below covers the first steps.</p>';
 }
 
