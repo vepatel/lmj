@@ -571,7 +571,7 @@
   status: verified
   last_checked: 2026-12-24
   review_by: 2027-01-31
-  notes: "A law firm said no date was set. Acas, updated 4 December 2026, gives 1 January 2027. Logged in the changelog."
+  notes: "A law firm said no date was set. Acas, updated 4 December 2026, gives 1 January 2027."
 
 # Universal Credit
 - key: uc.savings_lower
@@ -1165,6 +1165,7 @@
   status: verified
   last_checked: 2026-12-24
   review_by: 2027-03-31
+  notes: "The same Acas page says you might only have 3 months less 1 day to contact Acas. For a job that ended on or after 1 October 2026, section 111 says 6 months less 1 day. The site uses the Act."
 
 - key: conciliation.claim_months_after
   value: 1

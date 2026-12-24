@@ -100,7 +100,6 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
 {!p.noindex && <link rel="alternate" type="text/markdown" href={mdPath}>}
-<link rel="alternate" type="application/atom+xml" title="Changes and corrections" href="/changelog.xml">
 {p.noindex && <meta name="robots" content="noindex">}
 <script type="application/ld+json" is:inline set:html={scriptJson(jsonld)}></script>
 <script type="speculationrules" is:inline set:html={JSON.stringify(speculation)}></script>
@@ -150,7 +149,6 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
   <nav class="mainlinks" aria-label="Site">
     <a href="/about/">About</a>
     <a href="/sources/">Sources</a>
-    <a href="/changelog/">Changes</a>
     <a href="/privacy/">Privacy</a>
     <a href="/accessibility/">Accessibility</a>
     <a href={`${REPO}/issues/new?template=report-an-error.yml&title=${encodeURIComponent('Error on ' + path)}`}>Report an error</a>

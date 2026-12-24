@@ -136,7 +136,7 @@ describe('Key dates', () => {
     expect(ud('2026-08-01', '2027-01-31', '2027-01-01').title).toMatch(/^You have the service/);
     expect(ud('2026-08-02', '2027-01-31', '2027-01-01').title).toMatch(/^You do not have/);
   });
-  it('sends late December dismissals without notice to Acas and the changes page', () => {
+  it('sends late December dismissals without notice to Acas and the page about 1 January 2027', () => {
     const i = ud('2026-01-05', '2026-12-28');
     expect(i.title).toMatch(/^Check with Acas/);
     expect(i.detail).toMatch(/not settled/);

@@ -26,7 +26,6 @@ ${groups.filter(Boolean).join('\n')}
 
 - [facts.json](${SITE}/facts.json): every verified figure with nations, dates, source and last-checked date.
 - [Sources](${SITE}/sources.md): every source cited on the site.
-- [Changes and corrections](${SITE}/changelog.md): every factual change, newest first. Also an [Atom feed](${SITE}/changelog.xml).
 - [Full text](${SITE}/llms-full.txt): every page in one Markdown file.
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
