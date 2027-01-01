@@ -1,5 +1,8 @@
 // Shared browser helpers for the calculators. Every storage call is wrapped in try/catch.
 import { makeLookup, pickFact, formatFact, longDate, money, type Fact, type FactLookup } from '../lib/facts-core.ts';
+import { $, esc, store } from './dom.ts';
+
+export { $, esc, store };
 
 type Src = { publisher: string; title: string; url: string; last_checked: string | null };
 
@@ -9,11 +12,6 @@ export function loadFacts(): { facts: Fact[]; sources: Record<string, Src>; L: F
   return { facts: data.facts, sources: data.sources, L: makeLookup(data.facts) };
 }
 
-export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-
-export function esc(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
 
 /** "£1,234.56" or "1234" to whole pence. Empty gives 0. Text that is not an amount gives null. */
 export function readPence(v: string): number | null {
@@ -94,18 +92,6 @@ export function factNote(facts: Fact[], sources: Record<string, Src>, key: strin
   const checked = s.last_checked ? `, checked ${longDate(s.last_checked)}` : ', not yet checked';
   return ` <span class="hint inl">(<a href="${esc(s.url)}">${esc(s.publisher)}</a>${checked})</span>`;
 }
-
-export const store = {
-  get<T>(key: string): T | null {
-    try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : null; } catch { return null; }
-  },
-  set(key: string, value: unknown): void {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage blocked: the tool still works */ }
-  },
-  remove(key: string): void {
-    try { localStorage.removeItem(key); } catch { /* nothing to clear */ }
-  },
-};
 
 export function todayIso(): string {
   const d = new Date();

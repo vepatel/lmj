@@ -1,0 +1,24 @@
+.box{border:2px solid var(--text);border-radius:4px;padding:14px 16px;margin:20px 0}
+.box>:first-child{margin-top:0}
+.box>:last-child{margin-bottom:0}
+details{margin:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+details:not(.box)[open]{padding-bottom:12px}
+details.box{border:2px solid var(--text);padding:4px 16px}
+details.box[open]{padding-bottom:16px}
+summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--accent)}
+summary:hover{color:var(--accent-hover)}
+details[open]>summary{margin-bottom:6px}
+
+fieldset{border:0;padding:0;margin:24px 0}
+fieldset.radios{margin:18px 0}
+form>fieldset:not(.radios)+fieldset:not(.radios){border-top:1px solid var(--rule);padding-top:20px}
+legend{font-size:21px;font-weight:700;padding:0;margin-bottom:4px}
+.q,fieldset.radios>legend.q{display:block;font-weight:600;font-size:17px}
+.hint{display:block;font-size:14px;color:var(--muted);margin:2px 0 6px}
+.hint.inl{display:inline;margin:0}
+.radios label,.tick label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}
+.radios label{max-width:24rem;padding:8px 12px;margin:6px 0;border:1px solid var(--rule);border-radius:4px}
+.radios label:hover{background:var(--tint);border-color:var(--border)}
+.radios label:has(:checked){background:var(--tint);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
+.radios input,.tick input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--accent)}
+@media print{details::details-content{content-visibility:visible;block-size:auto}}
