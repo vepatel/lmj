@@ -48,11 +48,29 @@ export function fullYears(a: string, b: string): number {
 }
 
 /**
+ * The day after n months of service that began on firstDay. Where the month it lands in has no
+ * matching day, that is the first day of the month after, so the month must end before it counts.
+ */
+function monthsOfServiceEndBefore(firstDay: string, n: number): string {
+  const d = parse(firstDay);
+  const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1));
+  const last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  if (d.getUTCDate() > last) target.setUTCMonth(target.getUTCMonth() + 1);
+  else target.setUTCDate(d.getUTCDate());
+  return iso(target);
+}
+
+/**
  * Complete months of service. Service includes the first and the last day worked
  * (Employment Rights Act 1996, section 211), so 1 August to 31 January is 6 months.
+ * A job that started on 31 August has 6 months on 28 February, when that month ends, not the day before.
  */
 export function serviceMonths(firstDay: string, lastDay: string): number {
-  return fullMonths(firstDay, addDays(lastDay, 1));
+  if (lastDay < firstDay) return 0;
+  const end = addDays(lastDay, 1);
+  let n = 0;
+  while (monthsOfServiceEndBefore(firstDay, n + 1) <= end) n++;
+  return n;
 }
 
 /** Complete years of service, counting the first and the last day worked. */

@@ -447,7 +447,7 @@
   status: verified
   last_checked: 2026-12-19
   review_by: 2027-03-31
-  notes: "Compensatory award: the lower of this and 52 weeks' pay. Removed for effective dates of termination on or after 1 January 2027."
+  notes: "Compensatory award: the lower of this and 52 weeks' pay. Removed for effective dates of termination on or after 1 January 2027. To check when legislation.gov.uk is back: the date this figure started, because an older dismissal had a lower limit."
 
 - key: unfair_dismissal.award_limit_weeks
   value: 52

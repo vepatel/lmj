@@ -136,6 +136,20 @@ describe('Key dates', () => {
     expect(ud('2026-08-01', '2027-01-31', '2027-01-01').title).toMatch(/^You have the service/);
     expect(ud('2026-08-02', '2027-01-31', '2027-01-01').title).toMatch(/^You do not have/);
   });
+  it('counts a month of service as complete only when a month with no matching day has ended', () => {
+    // Started 31 August 2026: 6 months are complete on 28 February 2027, the last day of that month.
+    expect(ud('2026-08-31', '2027-02-27', '2027-02-01').title).toMatch(/^You do not have/);
+    expect(ud('2026-08-31', '2027-02-28', '2027-02-01').title).toMatch(/^You have the service/);
+    expect(ud('2026-08-29', '2027-02-27', '2027-02-01').title).toMatch(/^You do not have/);
+    expect(ud('2026-08-28', '2027-02-27', '2027-02-01').title).toMatch(/^You have the service/);
+    // Started 29 February 2024: 2 years are complete on 28 February 2026.
+    const pay = (leaveDate: string) => redundancyPay({ dateOfBirth: '1990-01-01', startDate: '2024-02-29', leaveDate, noticeDate: '2026-01-05', weeklyPayPence: 50000 }, L);
+    expect(pay('2026-02-27').eligible).toBe(false);
+    expect(pay('2026-02-28').eligible).toBe(true);
+    // One month for statutory notice: 31 January to 28 February.
+    expect(statutoryNoticeWeeks('2027-01-31', '2027-02-27', L)).toBe(0);
+    expect(statutoryNoticeWeeks('2027-01-31', '2027-02-28', L)).toBe(1);
+  });
   it('sends late December dismissals without notice to Acas and the page about 1 January 2027', () => {
     const i = ud('2026-01-05', '2026-12-28');
     expect(i.title).toMatch(/^Check with Acas/);
