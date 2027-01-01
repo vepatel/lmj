@@ -61,7 +61,7 @@ export function keyDates(input: KeyDatesInput, L: FactLookup): KeyItem[] {
     let serviceEnd = lastDay;
     try { serviceEnd = serviceEndWithMinimumNotice(startDate, lastDay, noticeDate, L); } catch { /* a notice fact is missing */ }
     const yearsWithNotice = serviceYears(startDate, serviceEnd);
-    const noticeNote = ' If you did not get the minimum notice the law requires, that notice can count towards your service.';
+    const noticeNote = ' If you did not get the minimum notice the law requires, that notice can count towards your service. This does not usually apply to gross misconduct.';
 
     const needed = maybe(L, 'unfair_dismissal.qualifying_months', lastDay);
     if (needed !== undefined) {
@@ -80,8 +80,8 @@ export function keyDates(input: KeyDatesInput, L: FactLookup): KeyItem[] {
         item.title = 'Check with Acas if you have enough service to claim unfair dismissal';
         item.detail += noticeNote;
         if (neededWithNotice !== needed) {
-          item.detail += ' Your last day is also close to the date the qualifying period changes, and how the two fit together is not settled.';
-          item.link = { href: '/changes/2027-01-01/', text: 'What changes and who to ask' };
+          item.detail += ' Your last day is also close to the date the qualifying period changed. The missing notice can move the date your job legally ends past it.';
+          item.link = { href: '/changes/2027-01-01/', text: 'What changed and who to ask' };
         }
       }
       out.push(item);
@@ -111,8 +111,8 @@ export function keyDates(input: KeyDatesInput, L: FactLookup): KeyItem[] {
       out.push({
         id: 'job-hunting',
         kind: 'status',
-        title: yearsWithNotice >= jsYears ? 'You can ask for paid time off to look for work' : 'You do not have the service for paid time off to look for work',
-        detail: `This needs ${jsYears} years of service by the end of your notice.`,
+        title: yearsWithNotice >= jsYears ? 'You have the service for paid time off to look for work' : 'You do not have the service for paid time off to look for work',
+        detail: `If you are being made redundant, you can ask for it. It needs ${jsYears} years of service by the end of your notice.`,
         facts: ['jobsearch.qualifying_years'],
       });
     }

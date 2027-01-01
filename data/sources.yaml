@@ -131,7 +131,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2025-07-22
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-uc
@@ -141,17 +141,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-jsa
   publisher: GOV.UK
-  title: "Jobseeker's Allowance (JSA): what you'll get"
-  url: https://www.gov.uk/jobseekers-allowance/what-youll-get
+  title: "Jobseeker's Allowance (JSA): how it works"
+  url: https://www.gov.uk/jobseekers-allowance
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-jsa-eligibility
@@ -161,7 +161,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-jsa-guidance
@@ -171,7 +171,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-10-13
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-uc-paid
@@ -181,7 +181,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-uc-wages
@@ -191,17 +191,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-uc-advance
   publisher: GOV.UK
-  title: "Apply for a Universal Credit advance or hardship payment: first payment"
+  title: "Apply for a Universal Credit advance or hardship payment. Get an advance on your first payment"
   url: https://www.gov.uk/universal-credit-advance-hardship-payment/first-payment
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-benefits-calculators
@@ -211,7 +211,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-redundancy-rights
@@ -221,17 +221,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-redundancy-pay
   publisher: GOV.UK
-  title: "Redundancy: your rights. Redundancy pay"
-  url: https://www.gov.uk/redundant-your-rights/redundancy-pay
+  title: "Redundancy: your rights. Statutory redundancy pay"
+  url: https://www.gov.uk/redundancy-your-rights/redundancy-pay
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-redundancy-tax
@@ -241,7 +241,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-notice-periods
@@ -251,7 +251,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-alternative-employment
@@ -261,7 +261,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-consultations
@@ -271,7 +271,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-holiday-leaving
@@ -281,27 +281,27 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-p45
   publisher: GOV.UK
-  title: "PAYE forms: P45, P60 and P11D. P45"
+  title: "Your P45, P60 and P11D form. P45"
   url: https://www.gov.uk/paye-forms-p45-p60-p11d/p45
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-tax-refund
   publisher: GOV.UK
-  title: "Claim a tax refund"
+  title: "Check how to claim a tax refund"
   url: https://www.gov.uk/claim-tax-refund
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-insolvency
@@ -311,7 +311,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-insolvency-amounts
@@ -321,7 +321,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-insolvency-apply
@@ -331,7 +331,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-skilled-worker-change
@@ -341,7 +341,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-immigration-adviser
@@ -351,7 +351,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-smi
@@ -361,7 +361,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-smi-amount
@@ -371,7 +371,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-20
+  last_checked: 2027-01-01
+  status: verified
+
+- id: src.govuk-smi-repaying
+  publisher: GOV.UK
+  title: "Support for Mortgage Interest (SMI): repaying your loan"
+  url: https://www.gov.uk/support-for-mortgage-interest/repaying-your-loan
+  tier: 1
+  licence: OGL-3.0
+  page_updated: null
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-ctr
@@ -381,27 +391,27 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-debt-options
   publisher: GOV.UK
-  title: "Options for paying off your debts"
+  title: "Options for dealing with your debts"
   url: https://www.gov.uk/options-for-dealing-with-your-debts
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-breathing-space
   publisher: GOV.UK
-  title: "Options for paying off your debts. Breathing Space"
+  title: "Options for dealing with your debts. Breathing Space (Debt Respite Scheme)"
   url: https://www.gov.uk/options-for-dealing-with-your-debts/breathing-space
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-workplace-pension-leaving
@@ -411,7 +421,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-paternity-eligibility
@@ -421,7 +431,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-maternity-allowance
@@ -431,37 +441,37 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-agency-fees
   publisher: GOV.UK
-  title: "Agency workers: your rights. Fees"
+  title: "Your rights as an agency worker. Fees"
   url: https://www.gov.uk/agency-workers-your-rights/fees
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-phishing
   publisher: GOV.UK
-  title: "Report suspicious emails, websites, text messages and phone calls"
+  title: "Avoid and report internet scams and phishing. Report internet scams and phishing"
   url: https://www.gov.uk/report-suspicious-emails-websites-phishing
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.hmrc-phishing
   publisher: HM Revenue and Customs
-  title: "Report HMRC phishing emails, texts and phone call scams"
-  url: https://www.gov.uk/government/organisations/hm-revenue-customs/contact/reporting-fraudulent-emails
+  title: "Report suspicious HMRC emails, texts, social media accounts and phone calls"
+  url: https://www.gov.uk/find-hmrc-contacts/report-suspicious-hmrc-emails-texts-social-media-accounts-and-phone-calls
   tier: 1
   licence: OGL-3.0
   page_updated: 2025-11-24
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.govuk-unfair-dismissal-factsheet
@@ -470,18 +480,18 @@
   url: https://www.gov.uk/government/publications/employment-rights-bill-factsheets/unfair-dismissal
   tier: 1
   licence: OGL-3.0
-  page_updated: 2026-11-25
-  last_checked: 2026-12-19
+  page_updated: 2027-01-01
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.business-time-limits
   publisher: business.gov.uk
-  title: "Employment tribunal time limits"
+  title: "Employment tribunal time limits: guidance for employees"
   url: https://www.business.gov.uk/campaign/employment-changes/employee/employment-tribunal-time-limits/
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-11-30
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 # Acas
@@ -492,7 +502,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-12-11
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-era-2025
@@ -502,47 +512,47 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-12-24
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-redundancy
   publisher: Acas
-  title: "Your rights during redundancy"
+  title: "Your rights during redundancy. When redundancy can happen"
   url: https://www.acas.org.uk/your-rights-during-redundancy
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-11-16
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-appeal
   publisher: Acas
-  title: "Appealing a redundancy decision"
+  title: "Your rights during redundancy. Appealing a redundancy"
   url: https://www.acas.org.uk/your-rights-during-redundancy/appeal-a-redundancy-decision
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-11-16
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-selection
   publisher: Acas
-  title: "Selecting employees for redundancy"
+  title: "Managing a redundancy process. Step 5: Select employees"
   url: https://www.acas.org.uk/manage-staff-redundancies/select-employees-for-redundancy
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-04-07
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-consultations
   publisher: Acas
-  title: "Redundancy consultations"
+  title: "Managing a redundancy process. Step 4: Hold consultations"
   url: https://www.acas.org.uk/manage-staff-redundancies/redundancy-consultations
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-04-07
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-employee-reps
@@ -552,17 +562,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-10-30
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-notice
   publisher: Acas
-  title: "Notice periods. When an employee is not required to work their notice"
+  title: "Notice periods. When an employee does not have to work notice"
   url: https://www.acas.org.uk/notice-periods/when-an-employee-is-not-required-to-work-their-notice
   tier: 1
   licence: OGL-3.0
   page_updated: 2025-11-24
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-settlement
@@ -572,7 +582,7 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-03-25
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-settlement-negotiating
@@ -582,17 +592,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-03-25
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-early-conciliation
   publisher: Acas
-  title: "Early conciliation"
+  title: "Early conciliation. What early conciliation is"
   url: https://www.acas.org.uk/early-conciliation
   tier: 1
   licence: OGL-3.0
-  page_updated: 2026-10-01
-  last_checked: 2026-12-24
+  page_updated: 2026-12-29
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-ec-process
@@ -601,8 +611,8 @@
   url: https://www.acas.org.uk/early-conciliation/how-early-conciliation-works
   tier: 1
   licence: OGL-3.0
-  page_updated: 2026-10-01
-  last_checked: 2026-12-24
+  page_updated: 2026-12-29
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-time-limits
@@ -612,17 +622,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-11-16
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-unfair-dismissal
   publisher: Acas
-  title: "Unfair dismissal"
+  title: "Dismissals. Unfair dismissal"
   url: https://www.acas.org.uk/dismissals/unfair-dismissal
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-12-11
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-pregnancy-redundancy
@@ -632,38 +642,38 @@
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-04-07
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.acas-helpline
   publisher: Acas
-  title: "Contact the Acas helpline"
+  title: "Get advice from the Acas helpline"
   url: https://www.acas.org.uk/contact/get-advice
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 # Other public bodies
 - id: src.mygov-moratorium
   publisher: mygov.scot
   title: "Apply for a moratorium"
-  url: https://www.mygov.scot/apply-for-a-moratorium
+  url: https://www.mygov.scot/apply-for-moratorium
   tier: 1
   licence: OGL-3.0
   page_updated: 2026-06-16
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.tpr-scams
   publisher: The Pensions Regulator
-  title: "Pension scams"
+  title: "Avoid and report pension scams"
   url: https://www.thepensionsregulator.gov.uk/en/pension-scams
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.police-scotland-contact
@@ -673,7 +683,7 @@
   tier: 1
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.nhs-urgent-mental-health
@@ -683,17 +693,17 @@
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.nidirect-employment
   publisher: nidirect
   title: "Employment, training and careers"
-  url: https://www.nidirect.gov.uk/information-and-services/employment
+  url: https://www.nidirect.gov.uk/information-and-services/employment-training-and-careers
   tier: 1
   licence: OGL-3.0
   page_updated: null
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.lra
@@ -703,7 +713,7 @@
   tier: 1
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 # Charities, unions and advice services
@@ -714,17 +724,17 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.citizens-advice-england
   publisher: Citizens Advice
   title: "Contact us"
-  url: https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/contact-us/
+  url: https://www.citizensadvice.org.uk/about-us/contact-us/
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.citizens-advice-wales
@@ -734,37 +744,37 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.citizens-advice-scotland
   publisher: Citizens Advice Scotland
-  title: "Contact us"
+  title: "Contact an adviser in Scotland"
   url: https://www.citizensadvice.org.uk/scotland/about-us/contact-us/
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.breathing-space-scot
   publisher: Breathing Space
   title: "Breathing Space"
-  url: https://breathingspace.scot/
+  url: https://www.breathingspace.scot/
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.call-helpline
   publisher: CALL Mental Health Helpline for Wales
-  title: "CALL helpline"
+  title: "C.A.L.L. Mental Health Helpline"
   url: https://callhelpline.org.uk/
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.shout
@@ -774,28 +784,28 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
   watch: manual # the site blocks automated checks, so the monthly helpline issue lists it
 
 - id: src.dontbefooled
   publisher: Don’t Be Fooled
-  title: "Don't Be Fooled: money muling"
+  title: "Don't Be Fooled"
   url: https://www.dontbefooled.org.uk/
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.utaw
   publisher: United Tech and Allied Workers (CWU)
-  title: "United Tech and Allied Workers"
+  title: "UTAW: A Union for Tech Workers"
   url: https://utaw.tech/
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.community-join-late
@@ -805,7 +815,7 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 - id: src.pts-support
@@ -825,7 +835,7 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
   watch: manual # the site blocks automated checks, so the monthly helpline issue lists it
 
@@ -836,7 +846,7 @@
   tier: 2
   licence: null
   page_updated: null
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 # Law firms. Cited by name only, where the law is not settled.
@@ -847,7 +857,7 @@
   tier: 3
   licence: null
   page_updated: 2026-07-28
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   status: verified
 
 # Not yet checked. Not cited on any ready page.

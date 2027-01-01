@@ -16,7 +16,7 @@ const questions = [
   ['stage', 'Where are you in the process?', [['at-risk', 'At risk or in consultation'], ['notice', 'Given notice'], ['left', 'Already left'], ['bust', 'My employer went bust']]],
   ['contract', 'How are you employed?', [['employee', 'Employee'], ['worker', 'Worker, zero-hours or agency'], ['contractor', 'Contractor through my own company'], ['umbrella', 'Through an umbrella company'], ['unsure', 'Not sure']]],
   ['employer', 'Who employs you?', [['private', 'A private company'], ['public', 'The public sector'], ['charity', 'A charity']]],
-  ['parent', `Are you pregnant, on family leave, or back from it in the last ${formatFact(getFact('parents.protected_period_months'))}?`, [['yes', 'Yes'], ['no', 'No']]],
+  ['parent', `Are you pregnant or on family leave, or was your child born or placed with you in the last ${formatFact(getFact('parents.protected_period_months'))}?`, [['yes', 'Yes'], ['no', 'No']]],
   ['union', 'Is there a union where you work?', [['member', 'Yes, and I am a member'], ['recognised', 'Yes, but I am not a member'], ['none', 'No, or I do not know']]],
   ['visa', 'Are you on a sponsored work visa?', [['yes', 'Yes'], ['no', 'No']]],
 ] as const;

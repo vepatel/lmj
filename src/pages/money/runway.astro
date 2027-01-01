@@ -187,16 +187,16 @@ const page = TOOL_PAGES['/money/runway/'];
       <li>Take step 3 away from step 2. This is how much your balance falls each month.</li>
       <li>Divide step 1 by step 4. This is roughly how many months your money lasts.</li>
     </ol>
-    <p>Universal Credit is not paid while your savings are over <Fact k="uc.savings_upper" refs={R} />.</p>
+    <p>Universal Credit is not usually paid while your savings are over <Fact k="uc.savings_upper" refs={R} />.</p>
   </details>
 
   <h2>What the tool counts</h2>
   <ul>
     <li>New Style Jobseeker’s Allowance (JSA), if you say you will get it. That is up to <Fact k="jsa.weekly_rate_under_25" refs={R} /> a week under <Fact k="jsa.age_threshold" noref />, or <Fact k="jsa.weekly_rate_25_plus" noref /> from <Fact k="jsa.age_threshold" noref />, for up to <Fact k="jsa.max_days" noref />. It can take up to <Fact k="jsa.start_wait_days" noref /> to start.</li>
-    <li>Your savings and lump sums together, for the Universal Credit savings test. Between <Fact k="uc.savings_lower" refs={R} /> and <Fact k="uc.savings_upper" noref />, Universal Credit falls by <Fact k="uc.tariff_amount" noref /> a month for every <Fact k="uc.tariff_step" noref /> or part of it. Over <Fact k="uc.savings_upper" noref />, it is not paid.</li>
+    <li>Your savings and lump sums together, for the Universal Credit savings test. Between <Fact k="uc.savings_lower" refs={R} /> and <Fact k="uc.savings_upper" noref />, Universal Credit falls by <Fact k="uc.tariff_amount" noref /> a month for every <Fact k="uc.tariff_step" noref /> or part of it. Over <Fact k="uc.savings_upper" noref />, it is not usually paid, and the tool counts none. The tool counts lump sums as savings from the first day. GOV.UK says unspent income counts as savings from the end of the assessment period after the one you got it in.<Cite s="src.govuk-uc-savings" refs={R} /></li>
     <li>The wait for Universal Credit. The first payment usually takes <Fact k="uc.first_payment_weeks" refs={R} />.</li>
     <li>New Style JSA and Universal Credit together. Your Universal Credit goes down by the amount of your New Style JSA.<Cite s="src.govuk-uc" refs={R} /></li>
-    <li>A new job, if you add one. New Style JSA stops, because you cannot usually get it if you work <Fact k="jsa.hours_limit" refs={R} /> or more a week. Universal Credit goes down by <Fact k="uc.taper_percent" refs={R} />.</li>
+    <li>A new job, if you add one. The tool treats the job as <Fact k="jsa.hours_limit" refs={R} /> or more a week, so New Style JSA stops. You cannot usually get it if you work that much. Universal Credit goes down by <Fact k="uc.taper_percent" refs={R} />.</li>
     <li>If you own your home, the date a Support for Mortgage Interest loan can start. That is after <Fact k="smi.wait_months" refs={R} /> of Universal Credit in a row.</li>
   </ul>
 
