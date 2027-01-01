@@ -1,0 +1,22 @@
+.blocks{display:grid;gap:12px;margin:12px 0}
+.block{display:flex;flex-direction:column;gap:4px;border:2px solid var(--text);border-radius:4px;padding:14px 16px;color:var(--text);text-decoration:none}
+.block strong{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--accent);font-size:18px;line-height:1.25}
+.block strong::after{content:"\2192"/ "";flex:none}
+.block:hover{background:var(--tint);border-color:var(--accent);color:var(--text);text-decoration:none}
+.block:hover strong{color:var(--accent-hover)}
+@media (min-width:40rem){.blocks{grid-template-columns:1fr 1fr}}
+
+#oq-out:not(:empty){background:var(--tint);border-left:4px solid var(--accent);border-radius:0 4px 4px 0;padding:14px 18px;margin:16px 0 24px}
+#oq-out h2{margin-top:0}
+#oq-out>:last-child{margin-bottom:0}
+
+.count{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:12px;border-top:1px solid var(--rule);margin:0}
+.check li:last-child{border-bottom:1px solid var(--rule)}
+.check label{flex:1;display:flex;gap:12px;align-items:flex-start;padding:12px 4px;cursor:pointer}
+.check label:hover{background:var(--tint)}
+.check li:has(:checked) span{color:var(--muted);text-decoration:line-through}
+.check li>a{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;padding:12px 4px;font-size:15px;font-weight:600}
+.check input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.check+.hint{margin-top:8px}

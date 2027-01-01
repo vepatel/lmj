@@ -1,6 +1,6 @@
 // Opening questions on the home page. Optional. Answers only change what this page shows.
 // They are saved on this device only if the reader ticks "save", with a clear button.
-import { $, esc, store } from './common.ts';
+import { $, esc, store } from './dom.ts';
 
 const KEY = 'lmj-answers';
 const form = $<HTMLFormElement>('oq-form');

@@ -1,5 +1,8 @@
 ---
-import '../styles/site.css';
+import siteCss from '../styles/site.css?inline';
+import formsCss from '../styles/forms.css?inline';
+import homeCss from '../styles/home.css?inline';
+import toolsCss from '../styles/tools.css?inline';
 import References from '../components/References.astro';
 import { DRAFT, SITE, REPO, getFact, getSource } from '../lib/data.ts';
 import { longDate } from '../lib/facts-core.ts';
@@ -50,6 +53,10 @@ const names = p.appliesTo.map((n) => NAMES[n]);
 const appliesText = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0];
 
 const path = Astro.url.pathname;
+const isGuide = path === '/style-guide/';
+const isHome = kind === 'home' || isGuide;
+const isCalc = kind === 'tool' || path === '/money/redundancy-pay/' || isGuide;
+const css = siteCss + (isHome || isCalc ? formsCss : '') + (isHome ? homeCss : '') + (isCalc ? toolsCss : '');
 const canonical = SITE + path;
 const mdPath = path === '/' ? '/index.md' : path.replace(/\/$/, '') + '.md';
 const today = new Date().toISOString().slice(0, 10);
@@ -101,8 +108,7 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
 <meta name="twitter:card" content="summary">
 {!p.noindex && <link rel="alternate" type="text/markdown" href={mdPath}>}
 {p.noindex && <meta name="robots" content="noindex">}
-<script type="application/ld+json" is:inline set:html={scriptJson(jsonld)}></script>
-<script type="speculationrules" is:inline set:html={JSON.stringify(speculation)}></script>
+<style is:inline set:html={css}></style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -157,5 +163,7 @@ const showDraft = DRAFT && (p.status === 'draft' || p.usesUnverified || unverifi
   {/* A plain text link: Ko-fi's button image would be a third-party request on every page. */}
   <p>This site is free and has no adverts. If it helped you and you can afford it, you can support it on <a href="https://ko-fi.com/R4R12C9IIE">Ko-fi</a>.</p>
 </footer>
+<script type="application/ld+json" is:inline set:html={scriptJson(jsonld)}></script>
+<script type="speculationrules" is:inline set:html={JSON.stringify(speculation)}></script>
 </body>
 </html>

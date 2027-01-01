@@ -69,8 +69,26 @@ const sha = (s: string) => `'sha256-${createHash('sha256').update(s, 'utf8').dig
 type Page = { path: string; title: string; md: string; gz: number; js: boolean };
 const pages: Page[] = [];
 
+/** Static chunk dependencies of a built module script, so the browser fetches them in parallel instead of a waterfall. */
+function moduleDeps(entryHref: string, seen = new Set<string>()): string[] {
+  const file = join(DIST, entryHref);
+  let code = '';
+  try { code = readFileSync(file, 'utf8'); } catch { return []; }
+  for (const m of code.matchAll(/\b(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)) {
+    const dep = `/_astro/${m[1]}`;
+    if (!seen.has(dep)) { seen.add(dep); moduleDeps(dep, seen); }
+  }
+  return [...seen];
+}
+
 for (const file of files(DIST, /^index\.html$/)) {
-  const html = readFileSync(file, 'utf8');
+  let html = readFileSync(file, 'utf8');
+  const deps = [...new Set([...html.matchAll(/<script type="module" src="(\/_astro\/[^"]+\.js)">/g)].flatMap((m) => moduleDeps(m[1])))];
+  if (deps.length) {
+    const links = deps.map((d) => `<link rel="modulepreload" href="${d}">`).join('');
+    html = html.replace('</head>', `${links}</head>`);
+    writeFileSync(file, html);
+  }
   for (const m of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) styleHashes.add(sha(m[1]));
   for (const m of html.matchAll(/<script type="speculationrules"[^>]*>([\s\S]*?)<\/script>/g)) scriptHashes.add(sha(m[1]));
   for (const m of html.matchAll(/style="([^"]*)"/g)) { styleHashes.add(sha(m[1])); attrStyles = true; }

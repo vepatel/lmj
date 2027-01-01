@@ -1,5 +1,5 @@
 // Checklist ticks, saved on this device only, with a clear button.
-import { store } from './common.ts';
+import { store } from './dom.ts';
 
 for (const list of document.querySelectorAll<HTMLElement>('[data-checklist]')) {
   const key = 'lmj-check-' + list.dataset.checklist;
