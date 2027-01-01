@@ -136,11 +136,34 @@ describe('Key dates', () => {
     expect(ud('2026-08-01', '2027-01-31', '2027-01-01').title).toMatch(/^You have the service/);
     expect(ud('2026-08-02', '2027-01-31', '2027-01-01').title).toMatch(/^You do not have/);
   });
+  it('counts a month of service as complete only when a month with no matching day has ended', () => {
+    // Started 31 August 2026: 6 months are complete on 28 February 2027, the last day of that month.
+    expect(ud('2026-08-31', '2027-02-27', '2027-02-01').title).toMatch(/^You do not have/);
+    expect(ud('2026-08-31', '2027-02-28', '2027-02-01').title).toMatch(/^You have the service/);
+    expect(ud('2026-08-29', '2027-02-27', '2027-02-01').title).toMatch(/^You do not have/);
+    expect(ud('2026-08-28', '2027-02-27', '2027-02-01').title).toMatch(/^You have the service/);
+    // Started 29 February 2024: 2 years are complete on 28 February 2026.
+    const pay = (leaveDate: string) => redundancyPay({ dateOfBirth: '1990-01-01', startDate: '2024-02-29', leaveDate, noticeDate: '2026-01-05', weeklyPayPence: 50000 }, L);
+    expect(pay('2026-02-27').eligible).toBe(false);
+    expect(pay('2026-02-28').eligible).toBe(true);
+    // One month for statutory notice: 31 January to 28 February.
+    expect(statutoryNoticeWeeks('2027-01-31', '2027-02-27', L)).toBe(0);
+    expect(statutoryNoticeWeeks('2027-01-31', '2027-02-28', L)).toBe(1);
+  });
   it('sends late December dismissals without notice to Acas and the page about 1 January 2027', () => {
     const i = ud('2026-01-05', '2026-12-28');
     expect(i.title).toMatch(/^Check with Acas/);
-    expect(i.detail).toMatch(/not settled/);
+    // Acas: the job legally ends when the notice should have ended, except usually for gross misconduct.
+    expect(i.detail).toMatch(/can move the date your job legally ends/);
+    expect(i.detail).toMatch(/does not usually apply to gross misconduct/);
     expect(i.link?.href).toBe('/changes/2027-01-01/');
+  });
+  // GOV.UK gives time off to look for work in its redundancy guide, so the tool only confirms the service.
+  it('ties paid time off to look for work to redundancy', () => {
+    const find = (startDate: string) => keyDates({ startDate, lastDay: '2027-01-29', today: '2027-01-01' }, L).find((x) => x.id === 'job-hunting')!;
+    expect(find('2020-01-06').title).toBe('You have the service for paid time off to look for work');
+    expect(find('2020-01-06').detail).toMatch(/^If you are being made redundant, you can ask for it\./);
+    expect(find('2026-01-06').title).toMatch(/^You do not have the service/);
   });
   it('does not raise the notice point when full notice was given, or long before the change', () => {
     expect(ud('2026-01-05', '2026-12-28', '2026-12-01').title).toMatch(/^You do not have/);
@@ -353,6 +376,19 @@ describe('Runway personas', () => {
     expect(r.events.map((e) => `${e.date} ${e.id}`)).toEqual(['2027-02-05 uc-first', '2027-07-09 jsa-ends']);
     const total = r.months.reduce((s, m) => s + m.jsa, 0);
     expect(Math.abs(total - 26 * 9555)).toBeLessThan(10);
+  });
+  // GOV.UK: Support for Mortgage Interest can start after 3 months of Universal Credit in a row.
+  it('dates the first payment and the mortgage loan from the first month with Universal Credit to pay', () => {
+    const owner: RunwayInput = { ...base, housing: 'own', savingsPence: 500000, outgoings: out(100000), ucMonthlyPence: 60000 };
+    expect(runway(owner, L).events.map((e) => `${e.date} ${e.id}`)).toEqual(['2027-02-05 uc-first', '2027-04-01 smi']);
+    // Savings at the upper limit and New Style JSA leave no Universal Credit until JSA ends in August 2027.
+    const r = runway({ ...owner, lastDay: '2027-01-31', today: '2027-01-01', savingsPence: 1600000, outgoings: out(150000), ucMonthlyPence: 42490, jsa: 'yes', age: 30 }, L);
+    expect(r.months.slice(0, 8).every((m) => m.uc === 0)).toBe(true);
+    expect(r.months[8].uc).toBeGreaterThan(0);
+    expect(r.events.map((e) => `${e.date} ${e.id}`)).toEqual(['2027-08-09 jsa-ends', '2027-10-06 uc-first', '2027-11-01 below-lower', '2027-12-01 smi']);
+    // No Universal Credit at all means no payment date and no loan date.
+    const none = runway({ ...owner, ucMonthlyPence: 20000, jsa: 'yes', age: 40 }, L);
+    expect(none.events.some((e) => e.id === 'uc-first' || e.id === 'smi')).toBe(none.months.some((m) => m.uc > 0));
   });
   it('starts the wait when savings fall to the upper limit', () => {
     const r = runway({ ...base, savingsPence: 1750000, outgoings: out(100000), ucMonthlyPence: 60000 }, L);

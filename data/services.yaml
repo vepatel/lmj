@@ -10,7 +10,7 @@
 
 - id: citizens-advice-england
   name: Citizens Advice Adviceline (England)
-  url: https://www.citizensadvice.org.uk/about-us/contact-us/contact-us/contact-us/
+  url: https://www.citizensadvice.org.uk/about-us/contact-us/
   number: helpline.citizens_advice_england_number
   hours: helpline.citizens_advice_england_hours
   nations: [england]
@@ -66,7 +66,7 @@
 
 - id: breathing-space
   name: Breathing Space (Scotland)
-  url: https://breathingspace.scot/
+  url: https://www.breathingspace.scot/
   number: helpline.breathing_space_number
   hours: helpline.breathing_space_hours
   nations: [scotland]

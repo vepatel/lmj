@@ -95,6 +95,9 @@ export function runway(input: RunwayInput, L: FactLookup, scenario: Scenario = '
   let runsOut: string | null = null;
   let monthsLasting = MAX_MONTHS;
   let ucClaim: string | null = null;
+  // The month Universal Credit last started being payable without a gap, and the date that run reaches the wait for a mortgage loan.
+  let ucRunFrom: number | null = null;
+  let smiDate: string | null = null;
   let belowUpper = false;
   let belowLower = false;
   let last: { jsa: number; job: number } | null = null;
@@ -124,13 +127,18 @@ export function runway(input: RunwayInput, L: FactLookup, scenario: Scenario = '
 
     // Universal Credit is paid after the month it is for, so it is worked out on last month's JSA and pay.
     let uc = 0;
+    let award = 0;
     if (input.ucMonthlyPence > 0 && band.band !== 'over_limit') {
-      ucClaim ??= from;
       const basis = last ?? { jsa, job: pay };
-      if (addDays(ucClaim, ucWaitDays) <= to) {
-        uc = Math.max(0, input.ucMonthlyPence - band.reductionPence - basis.jsa - Math.round(basis.job * taper));
-      }
+      award = Math.max(0, input.ucMonthlyPence - band.reductionPence - basis.jsa - Math.round(basis.job * taper));
+      // The claim is dated from the first month with an amount to pay. While savings, New Style JSA or pay
+      // leave nothing, there is no payment date to show.
+      if (award > 0) ucClaim ??= from;
+      if (ucClaim && addDays(ucClaim, ucWaitDays) <= to) uc = award;
     }
+    // Support for Mortgage Interest needs Universal Credit for a set number of months in a row.
+    if (award > 0) ucRunFrom ??= i; else ucRunFrom = null;
+    if (smiDate === null && ucRunFrom !== null && smiWait !== undefined && i - ucRunFrom + 1 >= smiWait) smiDate = next;
     last = { jsa, job: pay };
 
     const moneyIn = input.monthlyIncomePence + jsa + uc + pay;
@@ -150,8 +158,8 @@ export function runway(input: RunwayInput, L: FactLookup, scenario: Scenario = '
   if (ucClaim && !input.benefitsInPayment) {
     events.push({ date: addDays(ucClaim, ucWaitDays), id: 'uc-first', label: `First Universal Credit payment, if you claim on ${longDate(ucClaim)}`, facts: ['uc.first_payment_weeks'] });
   }
-  if (input.housing === 'own' && ucClaim && smiWait !== undefined) {
-    events.push({ date: addMonths(ucClaim, smiWait), id: 'smi', label: 'Support for Mortgage Interest can start, as a loan', facts: ['smi.wait_months'] });
+  if (input.housing === 'own' && smiDate) {
+    events.push({ date: smiDate, id: 'smi', label: 'Support for Mortgage Interest can start, as a loan', facts: ['smi.wait_months'] });
   }
   if (job) events.push({ date: job.startDate, id: 'job', label: 'New job starts', facts: [] });
   events.sort((a, b) => a.date.localeCompare(b.date));

@@ -13,7 +13,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: redundancy.max_years_counted
@@ -24,8 +24,20 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
+
+- key: redundancy.weekly_pay_average_weeks
+  value: 12
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-redundancy-pay
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-04-05
+  notes: "GOV.UK: weekly pay is the average earned per week over the 12 weeks before the day you got your redundancy notice."
 
 - key: redundancy.age_band_lower
   value: 22
@@ -35,7 +47,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "Years worked while under this age count at the lower multiplier."
 
@@ -47,7 +59,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "Years worked at this age or over count at the higher multiplier."
 
@@ -60,7 +72,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: redundancy.multiplier_middle
@@ -72,7 +84,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: redundancy.multiplier_upper
@@ -84,7 +96,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: redundancy.weekly_pay_cap
@@ -132,7 +144,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "Date the current cap and maximum apply from."
 
@@ -144,7 +156,7 @@
   effective_to: null
   source: src.govuk-redundancy-pay
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Tax
@@ -156,7 +168,7 @@
   effective_to: null
   source: src.govuk-redundancy-tax
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK wording covers statutory redundancy pay under this amount. It does not say how other payments share the threshold."
 
@@ -169,7 +181,7 @@
   effective_to: null
   source: src.govuk-notice-periods
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: notice.weeks_under_2_years
@@ -180,7 +192,7 @@
   effective_to: null
   source: src.govuk-notice-periods
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: notice.per_year_from_years
@@ -191,7 +203,7 @@
   effective_to: null
   source: src.govuk-notice-periods
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: notice.weeks_per_year
@@ -202,7 +214,7 @@
   effective_to: null
   source: src.govuk-notice-periods
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: notice.max_weeks
@@ -213,7 +225,7 @@
   effective_to: null
   source: src.govuk-notice-periods
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # The redundancy process
@@ -225,7 +237,7 @@
   effective_to: null
   source: src.govuk-alternative-employment
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: jobsearch.pay_cap_percent
@@ -236,7 +248,7 @@
   effective_to: null
   source: src.govuk-alternative-employment
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: alternative.trial_period_weeks
@@ -247,7 +259,7 @@
   effective_to: null
   source: src.govuk-alternative-employment
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Collective redundancy
@@ -259,7 +271,7 @@
   effective_to: null
   source: src.govuk-consultations
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: collective.window_days
@@ -270,7 +282,7 @@
   effective_to: null
   source: src.govuk-consultations
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: collective.consult_days_small
@@ -281,7 +293,7 @@
   effective_to: null
   source: src.govuk-consultations
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: collective.large_threshold
@@ -292,7 +304,7 @@
   effective_to: null
   source: src.govuk-consultations
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: collective.consult_days_large
@@ -303,7 +315,7 @@
   effective_to: null
   source: src.govuk-consultations
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: collective.org_wide_from
@@ -314,7 +326,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-03-31
   notes: "Acas gives the month only. Add the day once the commencement regulations set it."
 
@@ -326,7 +338,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Tribunal and unfair dismissal
@@ -337,10 +349,11 @@
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: 2026-09-30
-  source: src.acas-unfair-dismissal
+  source: src.acas-time-limits
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
+  notes: "Acas: if your problem happened before 1 October 2026 you have 3 months minus 1 day for most claims."
 
 - key: tribunal.time_limit_months
   value: 6
@@ -363,7 +376,7 @@
   effective_to: null
   source: src.business-time-limits
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: tribunal.scotland_contract_from
@@ -374,8 +387,20 @@
   effective_to: null
   source: src.business-time-limits
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
+
+- key: interim_relief.time_limit_days
+  value: 7
+  unit: days
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-time-limits
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-03-31
+  notes: "Acas: in some unfair dismissal situations you can apply for interim relief. The time limit is 7 days and you might not need to notify Acas."
 
 - key: unfair_dismissal.qualifying_months
   value: 24
@@ -422,7 +447,7 @@
   status: verified
   last_checked: 2026-12-19
   review_by: 2027-03-31
-  notes: "Compensatory award: the lower of this and 52 weeks' pay. Removed for effective dates of termination on or after 1 January 2027."
+  notes: "Compensatory award: the lower of this and 52 weeks' pay. Removed for effective dates of termination on or after 1 January 2027. To check when legislation.gov.uk is back: the date this figure started, because an older dismissal had a lower limit."
 
 - key: unfair_dismissal.award_limit_weeks
   value: 52
@@ -477,7 +502,7 @@
   effective_to: null
   source: src.bclp-unfair-dismissal
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
   notes: "BCLP's own example. Show only with BCLP named and the line about checking with Acas or a solicitor."
 
@@ -489,7 +514,7 @@
   effective_to: null
   source: src.bclp-unfair-dismissal
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: era2025.became_law
@@ -500,7 +525,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-12-31
 
 # Parents
@@ -512,7 +537,7 @@
   effective_to: null
   source: src.acas-pregnancy-redundancy
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: parents.leave_min_weeks
@@ -523,9 +548,32 @@
   effective_to: null
   source: src.acas-pregnancy-redundancy
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
-  notes: "Shared parental and neonatal care leave of this many continuous weeks or more extend protection to 18 months."
+  notes: "Shared parental leave, neonatal care leave or bereaved partner's paternity leave of this many continuous weeks or more extends protection to 18 months."
+
+- key: parents.miscarriage_before_weeks
+  value: 24
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-pregnancy-redundancy
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-04-05
+  notes: "Acas: after a miscarriage within the first 24 weeks of pregnancy, the protected period ends 2 weeks from the end of the pregnancy. After a stillbirth from 24 weeks it ends 18 months from the birth."
+
+- key: parents.miscarriage_protection_weeks
+  value: 2
+  unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.acas-pregnancy-redundancy
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-04-05
 
 - key: parents.day_one_leave_from
   value: 2026-04-06
@@ -535,7 +583,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: parents.spp_service_weeks
@@ -546,7 +594,7 @@
   effective_to: null
   source: src.govuk-paternity-eligibility
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Unions
@@ -558,7 +606,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-03-31
 
 - key: unions.join_notice_from
@@ -569,7 +617,7 @@
   effective_to: null
   source: src.acas-era-2025
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-01-31
   notes: "A law firm said no date was set. Acas, updated 4 December 2026, gives 1 January 2027."
 
@@ -582,7 +630,7 @@
   effective_to: null
   source: src.govuk-uc-savings
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: uc.savings_upper
@@ -593,7 +641,7 @@
   effective_to: null
   source: src.govuk-uc-savings
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: uc.tariff_step
@@ -604,7 +652,7 @@
   effective_to: null
   source: src.govuk-uc-savings
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: uc.tariff_amount
@@ -615,7 +663,7 @@
   effective_to: null
   source: src.govuk-uc-savings
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: uc.redundancy_pay_counts_as_savings
@@ -641,7 +689,7 @@
   effective_to: null
   source: src.govuk-uc-paid
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: it usually takes around 5 weeks to get the first payment."
 
@@ -653,7 +701,7 @@
   effective_to: null
   source: src.govuk-uc-advance
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: you must usually pay back the advance within 24 months, usually starting from the first payment."
 
@@ -666,7 +714,7 @@
   effective_to: null
   source: src.govuk-uc
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: Universal Credit is reduced by an amount equal to the other benefit's payment. The JSA eligibility page says New Style JSA reduces it."
 
@@ -679,7 +727,7 @@
   effective_to: null
   source: src.govuk-uc-wages
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "Work allowances of £427 or £710 a month apply to some people with a child or a health condition. The tool leaves them out."
 
@@ -692,7 +740,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: jsa.weekly_rate_under_25
@@ -703,7 +751,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: jsa.weekly_rate_25_plus
@@ -714,7 +762,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: jsa.age_threshold
@@ -725,7 +773,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: jsa.start_wait_days
@@ -736,7 +784,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: you may have to wait up to 7 days after applying for JSA to start."
 
@@ -748,7 +796,7 @@
   effective_to: null
   source: src.govuk-jsa
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: up to 2 weeks after JSA starts to get the first payment."
 
@@ -761,7 +809,7 @@
   effective_to: null
   source: src.govuk-jsa-eligibility
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: you cannot usually get New Style JSA if you work this many hours a week or more."
 
@@ -773,7 +821,7 @@
   effective_to: null
   source: src.govuk-jsa-eligibility
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "GOV.UK: usually Class 1 contributions for the previous 2 tax years. Claims on or after 3 January 2027 use 6 April 2024 to 5 April 2026. Both sets fall within this range."
 
@@ -785,7 +833,7 @@
   effective_to: null
   source: src.govuk-breathing-space
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Housing
@@ -797,7 +845,7 @@
   effective_to: null
   source: src.govuk-smi-amount
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: smi.wait_months
@@ -808,7 +856,7 @@
   effective_to: null
   source: src.govuk-smi-amount
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: smi.rate_percent
@@ -819,9 +867,21 @@
   effective_to: null
   source: src.govuk-smi-amount
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-03-31
-  notes: "GOV.UK says the rate might go up or down."
+  notes: "The share of the mortgage that SMI pays each year. GOV.UK says it might go up or down. It is not the interest charged on the SMI loan, which is smi.loan_interest_percent."
+
+- key: smi.loan_interest_percent
+  value: 5.1
+  unit: percent
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.govuk-smi-repaying
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-03-31
+  notes: "The interest added to an SMI loan. GOV.UK says it can go up or down, but not more than twice a year."
 
 # Debt
 - key: breathing_space.days
@@ -832,7 +892,7 @@
   effective_to: null
   source: src.govuk-breathing-space
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Helplines
@@ -844,8 +904,8 @@
   effective_to: null
   source: src.acas-helpline
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.acas_hours
   value: "Monday to Friday, 8am to 6pm"
@@ -855,8 +915,8 @@
   effective_to: null
   source: src.acas-helpline
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.samaritans_number
   value: "116 123"
@@ -866,8 +926,8 @@
   effective_to: null
   source: src.samaritans-contact
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.samaritans_hours
   value: "free, day or night, 365 days a year"
@@ -877,8 +937,8 @@
   effective_to: null
   source: src.samaritans-contact
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.citizens_advice_england_number
   value: "0800 144 8848"
@@ -888,8 +948,8 @@
   effective_to: null
   source: src.citizens-advice-england
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.citizens_advice_england_hours
   value: "usually 9am to 5pm, Monday to Friday"
@@ -899,8 +959,8 @@
   effective_to: null
   source: src.citizens-advice-england
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.citizens_advice_wales_number
   value: "0800 702 2020"
@@ -910,8 +970,8 @@
   effective_to: null
   source: src.citizens-advice-wales
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.citizens_advice_wales_hours
   value: "8am to 7pm, Monday to Friday, and 9am to 1pm on Saturdays"
@@ -921,8 +981,8 @@
   effective_to: null
   source: src.citizens-advice-wales
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.citizens_advice_scotland_number
   value: "0800 028 1456"
@@ -932,8 +992,8 @@
   effective_to: null
   source: src.citizens-advice-scotland
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
   notes: "The page gives no hours for this line."
 
 - key: helpline.nhs_111
@@ -944,8 +1004,8 @@
   effective_to: null
   source: src.nhs-urgent-mental-health
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
   notes: "Select the mental health option."
 
 - key: helpline.emergency
@@ -956,8 +1016,8 @@
   effective_to: null
   source: src.nhs-urgent-mental-health
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.breathing_space_number
   value: "0800 83 85 87"
@@ -967,8 +1027,8 @@
   effective_to: null
   source: src.breathing-space-scot
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.breathing_space_hours
   value: "6pm to 2am Monday to Thursday, and from 6pm Friday to 6am Monday"
@@ -978,8 +1038,8 @@
   effective_to: null
   source: src.breathing-space-scot
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.call_number
   value: "0800 132 737"
@@ -989,8 +1049,8 @@
   effective_to: null
   source: src.call-helpline
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.call_hours
   value: "24 hours a day, 7 days a week"
@@ -1000,8 +1060,8 @@
   effective_to: null
   source: src.call-helpline
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.shout_number
   value: "85258"
@@ -1011,8 +1071,8 @@
   effective_to: null
   source: src.shout
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.shout_hours
   value: "24/7"
@@ -1022,8 +1082,8 @@
   effective_to: null
   source: src.shout
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.report_fraud_number
   value: "0300 123 2040"
@@ -1033,8 +1093,8 @@
   effective_to: null
   source: src.govuk-phishing
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.police_scotland_number
   value: "101"
@@ -1044,8 +1104,8 @@
   effective_to: null
   source: src.police-scotland-contact
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.hmrc_phishing_email
   value: "phishing@hmrc.gov.uk"
@@ -1055,8 +1115,8 @@
   effective_to: null
   source: src.hmrc-phishing
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.hmrc_phishing_text
   value: "60599"
@@ -1066,8 +1126,8 @@
   effective_to: null
   source: src.hmrc-phishing
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
 
 - key: helpline.lra_number
   value: "03300 555 300"
@@ -1077,8 +1137,8 @@
   effective_to: null
   source: src.lra
   status: verified
-  last_checked: 2026-12-19
-  review_by: 2027-01-10
+  last_checked: 2027-01-01
+  review_by: 2027-02-10
   notes: "Workplace Information Service. No hours shown."
 
 # Settlement agreements
@@ -1090,7 +1150,7 @@
   effective_to: null
   source: src.acas-settlement
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "Acas recommends allowing at least this many days. It does not say calendar or working days."
 
@@ -1103,7 +1163,7 @@
   effective_to: null
   source: src.mygov-moratorium
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Pension scams
@@ -1115,9 +1175,21 @@
   effective_to: null
   source: src.tpr-scams
   status: verified
-  last_checked: 2026-12-19
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "TPR warns about offers to release pension cash before this age."
+
+- key: pensions.pension_wise_age
+  value: 50
+  unit: age
+  nations: [england, wales, scotland]
+  effective_from: null
+  effective_to: null
+  source: src.citizens-advice-scotland
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-04-05
+  notes: "Citizens Advice Scotland: Pension Wise is for people aged 50 or over with a defined contribution pension."
 
 # Employer insolvency
 - key: insolvency.apply_months
@@ -1128,7 +1200,7 @@
   effective_to: null
   source: src.govuk-insolvency-apply
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
   notes: "For redundancy pay. GOV.UK gives no deadline for statutory notice pay on this page."
 
@@ -1140,7 +1212,7 @@
   effective_to: null
   source: src.govuk-insolvency-amounts
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 - key: insolvency.max_holiday_weeks
@@ -1151,21 +1223,33 @@
   effective_to: null
   source: src.govuk-insolvency-amounts
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-04-05
 
 # Acas early conciliation
 - key: conciliation.max_weeks
-  value: 12
+  value: 26
   unit: weeks
+  nations: [england, wales, scotland]
+  effective_from: 2027-01-01
+  effective_to: null
+  source: src.acas-ec-process
+  status: verified
+  last_checked: 2027-01-01
+  review_by: 2027-03-31
+  notes: "Acas updated this page on 29 December 2026: from 1 January 2027 early conciliation can last up to 26 weeks. Until then the page said up to 12 weeks. It does not say which limit applies if you notified Acas before 1 January 2027. The same page says you might only have 3 months less 1 day to contact Acas. For a job that ended on or after 1 October 2026, section 111 says 6 months less 1 day. The site uses the Act."
+
+- key: conciliation.max_weeks_from
+  value: 2027-01-01
+  unit: date
   nations: [england, wales, scotland]
   effective_from: null
   effective_to: null
   source: src.acas-ec-process
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-03-31
-  notes: "The same Acas page says you might only have 3 months less 1 day to contact Acas. For a job that ended on or after 1 October 2026, section 111 says 6 months less 1 day. The site uses the Act."
+  notes: "The date from which Acas says early conciliation can last up to 26 weeks."
 
 - key: conciliation.claim_months_after
   value: 1
@@ -1175,7 +1259,7 @@
   effective_to: null
   source: src.acas-ec-process
   status: verified
-  last_checked: 2026-12-24
+  last_checked: 2027-01-01
   review_by: 2027-03-31
   notes: "Acas: at least 1 month from the date you received the certificate."
 

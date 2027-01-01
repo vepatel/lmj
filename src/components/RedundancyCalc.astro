@@ -1,4 +1,5 @@
 ---
+import Fact from './Fact.astro';
 import FactsData from './FactsData.astro';
 ---
 <section aria-labelledby="rp-h">
@@ -19,7 +20,7 @@ import FactsData from './FactsData.astro';
     </div>
     <div class="field">
       <label for="rp-pay">Weekly pay before tax</label>
-      <span class="hint" id="rp-pay-hint">Your pay for one week, before tax and other deductions.</span>
+      <span class="hint" id="rp-pay-hint">Your average pay for one week, before tax and other deductions, over the <Fact k="redundancy.weekly_pay_average_weeks" noref /> before you got your redundancy notice.</span>
       <div class="money"><input type="text" inputmode="decimal" id="rp-pay" name="pay" aria-describedby="rp-pay-hint" required></div>
     </div>
     <button class="btn" type="submit">Work out my redundancy pay</button>

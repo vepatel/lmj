@@ -28,7 +28,7 @@ const page = TOOL_PAGES['/key-dates/'];
     <p class="label">Short answer</p>
     <p>For most claims about losing your job, you must contact Acas within <Fact k="tribunal.time_limit_months" refs={R} /> of your last day, if that day was on or after <Fact k="tribunal.six_month_limit_from" refs={R} />.</p>
     <p>Before that date the limit was <Fact k="tribunal.time_limit_months" date="2026-09-30" refs={R} />. Enter your dates to see your own deadline.</p>
-    <p>If your job ends on or after <Fact k="unfair_dismissal.six_months_from" refs={R} />, different rules apply to unfair dismissal. See <a href="/changes/2027-01-01/">what changes on that date</a>.</p>
+    <p>If your job ends on or after <Fact k="unfair_dismissal.six_months_from" refs={R} />, different rules apply to unfair dismissal. See <a href="/changes/2027-01-01/">what changed on that date</a>.</p>
   </div>
 
   <form id="kd-form" novalidate data-md="This page has an interactive date calculator. Open the page in a browser to use it. Its rules are below.">
@@ -59,11 +59,11 @@ const page = TOOL_PAGES['/key-dates/'];
     <li>Unfair dismissal: most claims need <Fact k="unfair_dismissal.qualifying_months" date="2026-12-31" noref /> of service if your job ends before <Fact k="unfair_dismissal.six_months_from" noref />, and <Fact k="unfair_dismissal.qualifying_months" refs={R} /> if it ends on or after that date.</li>
     <li>If you contact Acas in time, the limit pauses during early conciliation, so it can be later than the tool shows.<Cite s="src.acas-time-limits" refs={R} /> For unfair dismissal, a tribunal can accept a late claim only if it was not reasonably practicable to claim in time.<Cite s="src.era-1996-s111" refs={R} /></li>
     <li>Statutory redundancy pay needs <Fact k="redundancy.qualifying_service_years" refs={R} /> of service. You have <Fact k="redundancy.claim_months" refs={R} /> from your last day to claim it.</li>
-    <li>Your first and last days of work both count as service.<Cite s="src.era-1996-s211" refs={R} /> If your employer gave less than the legal minimum notice, the missing notice can count too.<Cite s="src.era-1996-s97,src.era-1996-s145" refs={R} /></li>
+    <li>Your first and last days of work both count as service.<Cite s="src.era-1996-s211" refs={R} /> If your employer gave less than the legal minimum notice, the missing notice can count too.<Cite s="src.era-1996-s97,src.era-1996-s145" refs={R} /> This does not usually apply to gross misconduct.<Cite s="src.acas-law-changes" refs={R} /></li>
     <li>Statutory notice from your employer is <Fact k="notice.weeks_under_2_years" refs={R} /> once you have worked <Fact k="notice.min_service_months" noref />. From <Fact k="notice.per_year_from_years" noref /> of service it is <Fact k="notice.weeks_per_year" noref /> for each full year, up to <Fact k="notice.max_weeks" noref />.</li>
-    <li>Paid time off to look for work needs <Fact k="jobsearch.qualifying_years" refs={R} /> of service by the end of your notice.</li>
+    <li>If you are being made redundant, paid time off to look for work needs <Fact k="jobsearch.qualifying_years" refs={R} /> of service by the end of your notice.</li>
   </ul>
-  <p>If a month has no matching day, the tool shows the earlier date. Acas can confirm your date on <Fact k="helpline.acas_number" refs={R} />.</p>
+  <p>If a month has no matching day, the tool shows the earlier date for a time limit. For length of service, it counts the month only when that month has ended. The Acas helpline can explain how time limits work on <Fact k="helpline.acas_number" refs={R} />. Acas says you might need legal advice to work out your exact time limit.<Cite s="src.acas-time-limits" refs={R} /></p>
 
   <FactsData prefixes={['tribunal', 'unfair_dismissal', 'redundancy', 'notice', 'jobsearch']} />
   <script>
